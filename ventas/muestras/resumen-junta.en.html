@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; script-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Tepantli · Board summary</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--card:#f6f6f6;--bd:#d0d0d0;--rojo:#b00020;--amarillo:#8a6100;--verde:#1b7a3a}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#ececec;--mut:#aaa;--card:#202328;--bd:#3a3e45;--rojo:#ff7a8a;--amarillo:#f2c14e;--verde:#6fd391}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:8in;margin:0 auto;padding:.5in}
+h1{font-size:22px;margin:0 0 8px}
+h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:3px}
+.sem{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+.dot{font-size:30px;line-height:1}
+.rojo{color:var(--rojo)}.amarillo{color:var(--amarillo)}.verde{color:var(--verde)}
+.frase{margin:6px 0 4px;font-size:15px}
+.p{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.p h3{font-size:14px;margin:0 0 4px}
+.p dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:2px 8px}
+.p dt{font-weight:700}.p dd{margin:0}
+.chip{font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:10px;padding:0 7px;margin-left:6px}
+ul{margin:4px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--bd);padding:4px 6px;text-align:left;vertical-align:top}
+footer{margin-top:14px;font-size:12px;color:var(--mut)}
+.aviso{margin-top:8px;font-weight:700;border:1px solid var(--bd);padding:6px 10px;border-radius:6px}
+@media print{:root{--bg:#fff;--fg:#000;--mut:#333;--card:#fff;--bd:#999;--rojo:#b00020;--amarillo:#8a6100;--verde:#1b7a3a}main{padding:0;max-width:none}body{font-size:11pt}.p{padding:5px 9px;margin:5px 0}h1{font-size:19px}}
+.marca{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--fg)}
+.sub{color:var(--mut);margin:0 0 8px}ol{margin:4px 0;padding-left:22px}li{margin:3px 0}
+</style><style>/* imprimir-v1 */
+@page{margin:1.6cm 1.5cm;@top-left{content:"Tepantli · Board summary";font-size:9pt}@top-right{content:"Scan: 2026-12-15";font-size:9pt}@bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:9pt}}
+.solo-imprimir{display:none}
+@media print{
+ html,body{background:#fff!important;color:#000!important}
+ body{font-size:11pt;line-height:1.4;max-width:none;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main,.hoja{max-width:none;width:auto;margin:0;padding:0}
+ nav,button,input,select,textarea,script,noscript,.acciones,.saltar,.tabs,.filtros,.asistente,.asis-fila,.buscador,.mosca-campos,a.volver,.solo-pantalla{display:none!important}
+ .solo-imprimir{display:block;font-weight:700;border-bottom:1px solid #000;margin:0 0 6pt;padding-bottom:3pt}
+ table,tr,.p,.card,.semaforo,.sem,details,figure,svg,dl,.aviso,.kpi,.hoja>div{break-inside:avoid;page-break-inside:avoid}
+ h1,h2,h3{break-after:avoid;page-break-after:avoid}
+ thead{display:table-header-group} tfoot{display:table-footer-group}
+ p,td,th,li,dd,dt,summary,footer,small,label,.chico,.chip,.sub,.frase,.vacio,.nota{font-size:11pt}
+ .dot,.luz,.bola{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ a{color:#000;text-decoration:underline}
+ a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}
+}
+</style></head><body><p class="solo-imprimir">Tepantli · Board summary · Scan: 2026-12-15</p><main><p class="marca">Tepantli</p><h1>Board summary</h1><p class="sub">Online shop (demo) · scan of 2026-12-15</p><div class="sem rojo"><span class="dot" aria-hidden="true">●</span><span>RED</span></div><h2>Where we are</h2><p>8 topics (14 places in the code) were reviewed. The places, by level: 11 red, 3 yellow, 0 green.</p><h2>Why it matters</h2><p>RSA and elliptic curves are broken by a quantum computer. Data encrypted or signed with them today can be stored now and decrypted or forged later. NIST has already published the replacements (ML-KEM, ML-DSA, SLH-DSA).</p><h2>The 3 main points</h2><ol><li><b>Server and infrastructure configuration (programs such as nginx, Apache, Kubernetes, Terraform...)</b> (RED). Who handles it: The IT team</li><li><b>Elliptic-curve digital lock</b> (RED). Who handles it: The technical team</li><li><b>RSA digital lock</b> (RED). Who handles it: The technical team</li></ol><h2>Next steps</h2><ol><li>Approve the change plan: fixes are tested first on a copy and applied only with your approval.</li><li>Ask vendors (invoicing, bank, email) for their date and plan for post-quantum cryptography.</li><li>Rescan after each change and compare against this first result.</li><li>Have a qualified security expert review the report before using it as evidence for third parties.</li></ol><footer><p>Privacy: the scan ran on your own computer. Code and keys were not uploaded to any server.</p><div class="aviso">This is an inventory and migration plan. It is not a certification or a guarantee of regulatory compliance until reviewed and signed by a qualified security expert.</div><p>Reviewed by: ______________________</p></footer></main></body></html>

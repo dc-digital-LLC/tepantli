@@ -1,0 +1,22 @@
+{
+  "formato": "tepantli-firma-manifiesto/1",
+  "archivo_firmado": "MANIFIESTO.sha256",
+  "sha256_manifiesto": "88dca9e76529aa2fd69d59636d4777da51d0bf1afb63eb923f4641e9410b79cc",
+  "algoritmo": "Ed25519",
+  "familia": "Ed25519",
+  "postcuantica": false,
+  "biblioteca": "cryptography",
+  "llave_de_un_uso": true,
+  "llave_publica": "gLj/dOpLSNkgf96xAgjqcENg33yMLRdmWy42OzUvERs=",
+  "huella_llave_publica": "sha256:78ffec4e6af9ec4c89ac4c630095ba8f4dbe8c030daf91e5fba7848f3e9703a1",
+  "firma": "MCEfP9rwY0FTpgB61q5HX3fChB2QXnWQIDbIjkK/1yBd6rQtIZwbPxMV8yNAe9Bjn+LRfEKaNWKHa7vtvhLRDA==",
+  "fecha": "2026-12-15T13:00:00+00:00",
+  "nota": {
+    "es": "Firmado con Ed25519 (de la librería cryptography). Ed25519 NO es postcuántica: liboqs no estaba instalado en esta computadora.",
+    "en": "Signed with Ed25519 (from the cryptography library). Ed25519 is NOT post-quantum: liboqs was not installed on this computer."
+  },
+  "aviso": {
+    "es": "Firma del manifiesto hecha en la computadora de quien generó el paquete. Prueba que el manifiesto lo firmó quien tiene la llave con esta huella; compare la huella por otro medio. Es evidencia, no un certificado.",
+    "en": "Manifest signature made on the computer of whoever generated the package. It proves the manifest was signed by whoever holds the key with this fingerprint; compare the fingerprint through another channel. It is evidence, not a certificate."
+  }
+}

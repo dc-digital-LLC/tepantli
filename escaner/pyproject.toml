@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tepantli"
+version = "0.1.0"
+description = "Encuentra criptografía vieja (RSA, curvas elípticas, SHA-1) y ayuda a pasar a postcuántica."
+requires-python = ">=3.10"
+# Licencia: Apache-2.0 (O-014). Forma de tabla para que funcione con setuptools>=68
+# (la forma de texto SPDX pide setuptools>=77 y rompería la instalación sin red).
+license = {text = "Apache-2.0"}
+readme = "README.md"
+keywords = ["post-quantum", "tepantli", "postcuantica", "pqc", "cryptography", "scanner", "ML-KEM", "ML-DSA", "SLH-DSA", "CBOM"]
+# Autor: solo la empresa, sin correo ni datos personales.
+authors = [{name = "DC Corporation"}]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Natural Language :: Spanish",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+]
+# cryptography: Apache-2.0 OR BSD-3-Clause (ver documentación del proyecto (project docs))
+dependencies = ["cryptography>=42"]
+
+[project.urls]
+# Repo público del escáner (plan B, O-097).
+# Después de subir la 0.1.0 a PyPI estas direcciones ya no se pueden cambiar para esa versión.
+Homepage = "https://github.com/dc-digital-LLC/tepantli"
+Source = "https://github.com/dc-digital-LLC/tepantli"
+Issues = "https://github.com/dc-digital-LLC/tepantli/issues"
+Changelog = "https://github.com/dc-digital-LLC/tepantli/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pqc-scan = "tepantli.cli:main"
+tepantli = "tepantli.cli:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE"]
+
+[tool.setuptools.packages.find]
+include = ["tepantli*"]
+
+# Datos de tiempo de ejecución que viajan dentro del paquete (se leen con importlib.resources):
+# proveedores-mx.json, normas-eua.json, normas-mx.json y los esquemas CycloneDX (Apache-2.0, con su LICENSE).
+[tool.setuptools.package-data]
+tepantli = ["datos/*.json", "datos/guia-dueno-*.html", "datos/cyclonedx/*.json", "datos/cyclonedx/LICENSE"]
+"tepantli.migracion" = ["recetas_datos/*.toml"]
+
+[tool.pytest.ini_options]
+markers = ["slow: prueba lenta (por ejemplo, la instalación de punta a punta); omítela con -m 'not slow'"]

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Owner guide | Tepantli</title>
+<meta name="description" content="Two printable pages: what the A–E grade is, what to do with a red, who fixes it and what the report does not promise.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .75rem}.lead{font-size:1.2rem;color:var(--mut)}
+h2{font-size:1.4rem;margin:0 0 .5rem}section{padding:1.5rem 0;border-top:1px solid var(--bd)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;overflow-wrap:anywhere}
+footer{padding:2rem 1.25rem;color:var(--mut)}
+@media print{@page{margin:14mm}:root{--bg:#fff;--fg:#000;--mut:#333;--card:#eee;--bd:#999;--ac:#000}
+body{font-size:10pt;line-height:1.4}nav,.skip,footer{display:none}header,main{max-width:none;padding:0}
+h1{font-size:20pt;margin:0 0 4pt}.lead{font-size:11pt}h2{font-size:12pt;break-after:avoid;margin:10pt 0 3pt}
+p,ul,ol{margin:3pt 0}li{break-inside:avoid}.g2{break-before:page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../guia-dueno.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<h1>Owner guide</h1><p class="lead">Two pages to print (Letter or A4). Your code never leaves your computer.</p>
+<p><b>Inventory and migration plan; not a certification or a guarantee of legal compliance.</b></p>
+<!--guia:inicio-->
+<h2 id="grade">1. What the A–E grade is</h2>
+<p>The grade is a priority score the report shows next to the <b>traffic light</b>: <b>A</b> is very little exposure and <b>E</b> is very high. It helps you decide where to start; it is not for bragging and it signs nothing.</p>
+<p>It is calculated by adding risk points (fewer points is better):</p>
+<ul>
+<li>Each red <b>finding</b> adds quite a bit more than a yellow one.</li>
+<li>It adds a little more if open places have no guided fix or depend on a vendor.</li>
+<li>It also adds for each area that was not scanned (code, network): what is not looked at does not improve the score.</li>
+</ul>
+<p>There are two caps. A <b>critical</b> red (something already broken today: an RSA key under 2048 bits, SHA-1 or MD5, TLS 1.0 or 1.1, DES or RC4) stops the grade from going past <b>C</b>. A <b>high</b> red (quantum risk only, for example TLS without ML-KEM) adds points but sets no cap. If something was left unscanned, the grade does not go past <b>B</b> either. The full formula is written in your report.</p>
+<h2 id="red">2. What to do with a red</h2>
+<ol>
+<li>Start with the critical ones: they do not need a quantum computer to fail.</li>
+<li>Read the finding card: it says in plain words what happens if it is not fixed and who fixes it.</li>
+<li>Ask for a date. You do not need to understand cryptography; you need one responsible person and one day.</li>
+<li>After the change, scan again: the traffic light and the grade should improve. If they do not, the change did not work.</li>
+<li>Yellows get scheduled; greens need nothing.</li>
+</ol>
+<div class="g2"></div>
+<h2 id="who">3. Who fixes it</h2>
+<p>Each finding in the report carries one of two labels:</p>
+<ul>
+<li><b>You fix it</b>: it is in your code, your servers or your configuration. Your developer or systems person changes it (your developer's AI can also propose the change; you or they approve it).</li>
+<li><b>Your vendor fixes it</b>: it depends on someone else, such as your bank, your invoicing PAC, your email or the e.firma. Your part is to ask, keep the answer and decide what to do if it takes long.</li>
+</ul>
+<h2 id="ask">4. How to ask</h2>
+<p><b>Your developer:</b> “This report flags a red finding in [file or server]. Can you change it and tell me by when? When you finish, run <code>pqc-scan</code> again and send me the new result.” The full list of questions is in <a href="what-to-ask-your-developer.html">What to ask your developer</a>.</p>
+<p><b>Your vendor:</b> “Do you have a plan to use post-quantum cryptography in the service we use? By when? What must we change on our side, for example replace a key?” To build the questions by type of vendor, run:</p>
+<p><code>pqc-scan guia-proveedores --idioma en --por fase --html vendor-guide.html</code></p>
+<p>It creates a printable guide with the questions for each Mexican vendor (e.firma, invoicing, bank, email). Record each answer with <code>pqc-scan seguimiento</code>.</p>
+<h2 id="not">5. What the report does not promise</h2>
+<ul>
+<li>It is an inventory and a migration plan, nothing more: it vouches for nothing and promises no legal outcome.</li>
+<li>A good grade does not mean there is no risk: it only says what the scanner could see in what it scanned.</li>
+<li>Vendor data may be to be confirmed; confirm with each vendor.</li>
+<li>A security expert should review the plan before you show it to a customer, a bank or an authority.</li>
+<li>Your code, your results and your keys stay on your computer: the report is only a summary.</li>
+</ul>
+<!--guia:fin-->
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

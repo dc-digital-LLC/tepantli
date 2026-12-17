@@ -1,0 +1,646 @@
+{
+  "formato": "tepantli-evidencia/1",
+  "generador": {
+    "nombre": "Tepantli pqc-scan",
+    "version": "0.1.0"
+  },
+  "titulo": {
+    "es": "Evidencia para su auditor",
+    "en": "Evidence for your auditor"
+  },
+  "fecha_paquete": "2026-12-15T13:00:00+00:00",
+  "aviso": {
+    "es": "Esto es evidencia, no un certificado; confírmelo con su auditor. No afirma que su empresa satisfaga ninguna norma: muestra lo que el escáner encontró en lo que se escaneó.",
+    "en": "This is evidence, not a certificate; confirm it with your auditor. It does not state that your company meets any standard: it shows what the scanner found in what was scanned."
+  },
+  "escaneos": [
+    {
+      "objetivo": "tienda (demo)",
+      "fecha": "2026-12-15T12:00:00+00:00",
+      "tipo": "codigo",
+      "hallazgos": 14
+    }
+  ],
+  "escaneos_despues": [
+    {
+      "objetivo": "tienda (demo)",
+      "fecha": "2026-12-15T13:00:00+00:00",
+      "hallazgos": 11
+    }
+  ],
+  "totales": {
+    "verde": 0,
+    "amarillo": 3,
+    "rojo": 11,
+    "total": 14,
+    "por_clase": {
+      "cuantica": 7,
+      "debil_hoy": 2,
+      "otro": 5
+    },
+    "ya_no_aparecen": 7
+  },
+  "marcos": [
+    {
+      "id": "PCI-DSS-12.3.3",
+      "nombre": "PCI DSS v4.0 / v4.0.1 — req. 12.3.3",
+      "que_pide": {
+        "es": "Documentar y revisar al menos cada 12 meses las suites y protocolos criptográficos en uso: inventario al día (con propósito y dónde se usan), vigilar si siguen siendo viables y una estrategia escrita para responder a cambios. Práctica recomendada hasta el 31 de marzo de 2025; después, requisito.",
+        "en": "Document and review, at least every 12 months, the cryptographic cipher suites and protocols in use: an up-to-date inventory (with purpose and where used), monitoring of their continued viability, and a documented strategy to respond to changes. Best practice until March 31, 2025; a requirement after."
+      },
+      "aporta": {
+        "es": "El inventario: qué algoritmo y dónde (archivo y línea, o servidor).",
+        "en": "The inventory: which algorithm and where (file and line, or server)."
+      },
+      "falta": {
+        "es": "El propósito de cada uso, la revisión cada 12 meses, la vigilancia y la estrategia escrita: los pone la empresa.",
+        "en": "The purpose of each use, the 12-month review, the monitoring and the written strategy: the company provides them."
+      },
+      "fuente": "PCI DSS v4.0.1 (PCI SSC). Texto leído en fuentes secundarias; confirmar en pcisecuritystandards.org.",
+      "estado_fuente": "por confirmar"
+    },
+    {
+      "id": "ISO-27001-A.8.24",
+      "nombre": "ISO/IEC 27001:2022 — Anexo A 8.24 «Uso de criptografía» / Annex A 8.24 «Use of cryptography»",
+      "que_pide": {
+        "es": "Definir y aplicar reglas para el uso eficaz de la criptografía, incluida la gestión de llaves.",
+        "en": "Define and implement rules for the effective use of cryptography, including cryptographic key management."
+      },
+      "aporta": {
+        "es": "Dónde se usa criptografía y cuál es vieja: insumo para revisar las reglas internas.",
+        "en": "Where cryptography is used and which is legacy: input to review the internal rules."
+      },
+      "falta": {
+        "es": "La política de criptografía y la gestión de llaves (custodia, rotación, accesos) de la empresa.",
+        "en": "The company's cryptography policy and key management (custody, rotation, access)."
+      },
+      "fuente": "ISO/IEC 27001:2022 (norma de pago). Texto del control leído en fuentes secundarias; confirmar con la norma.",
+      "estado_fuente": "por confirmar"
+    },
+    {
+      "id": "NIST-IR-8547",
+      "nombre": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
+      "que_pide": {
+        "es": "Calendario para dejar los algoritmos vulnerables ante cuántica. Versión final del 27-oct-2026: RSA, ECDSA, EdDSA, DH y ECDH de cualquier tamaño aprobado quedan «deprecated» (obsoletos) después de 2030 y «disallowed» (no permitidos) después de 2035; no trae día exacto.",
+        "en": "Timeline to move off quantum-vulnerable algorithms. Final version of Oct 27, 2026: RSA, ECDSA, EdDSA, DH and ECDH of any approved size become «deprecated» after 2030 and «disallowed» after 2035; it gives no exact day."
+      },
+      "aporta": {
+        "es": "Cuáles hallazgos usan algoritmos vulnerables ante cuántica y cuáles ya no aparecen después del arreglo.",
+        "en": "Which findings use quantum-vulnerable algorithms and which no longer appear after the fix."
+      },
+      "falta": {
+        "es": "Las fechas internas de la empresa y lo que no se escaneó.",
+        "en": "The company's internal dates and whatever was not scanned."
+      },
+      "fuente": "https://csrc.nist.gov/pubs/ir/8547/final (doi 10.6028/NIST.IR.8547); tablas leídas el 2026-12-12, ver datos/normas-eua.json.",
+      "estado_fuente": "por confirmar"
+    },
+    {
+      "id": "CNSA-2.0",
+      "nombre": "NSA CNSA 2.0 (Commercial National Security Algorithm Suite 2.0)",
+      "que_pide": {
+        "es": "Solo para sistemas de seguridad nacional de EUA y sus proveedores: ML-KEM-1024, ML-DSA-87, AES-256 y SHA-384/512. Fechas publicadas: firma de software solo con CNSA 2.0 hacia 2030; navegadores, servidores y nube hacia 2033; todos esos sistemas resistentes a cuántica hacia 2035 (por confirmar en la hoja de la NSA).",
+        "en": "Only for US national security systems and their vendors: ML-KEM-1024, ML-DSA-87, AES-256 and SHA-384/512. Published dates: software signing exclusively with CNSA 2.0 by 2030; browsers, servers and cloud by 2033; all such systems quantum-resistant by 2035 (to be confirmed in the NSA sheet)."
+      },
+      "aporta": {
+        "es": "Qué algoritmo de CNSA 2.0 sería el reemplazo de referencia de cada hallazgo.",
+        "en": "Which CNSA 2.0 algorithm would be the reference replacement for each finding."
+      },
+      "falta": {
+        "es": "Saber si su empresa vende a sistemas de seguridad nacional de EUA (si no, es solo una referencia).",
+        "en": "Whether your company sells to US national security systems (if not, it is only a reference)."
+      },
+      "fuente": "NSA CNSA 2.0 CSA y FAQ (media.defense.gov). Fechas leídas en fuentes secundarias; por confirmar.",
+      "estado_fuente": "por confirmar"
+    }
+  ],
+  "no_cubrimos": [
+    {
+      "es": "Procesos, políticas y personas: solo vemos archivos y servidores que se escanearon.",
+      "en": "Processes, policies and people: we only see the files and servers that were scanned."
+    },
+    {
+      "es": "Lo que no se escaneó (otros repositorios, servidores, equipos o proveedores) no tiene evidencia aquí.",
+      "en": "Whatever was not scanned (other repositories, servers, devices or vendors) has no evidence here."
+    },
+    {
+      "es": "El propósito de cada uso de criptografía, la revisión cada 12 meses y la estrategia escrita que pide PCI DSS 12.3.3.",
+      "en": "The purpose of each cryptography use, the 12-month review and the written strategy that PCI DSS 12.3.3 asks for."
+    },
+    {
+      "es": "La gestión de llaves: custodia, rotación, quién tiene acceso, respaldos.",
+      "en": "Key management: custody, rotation, who has access, backups."
+    },
+    {
+      "es": "Módulos de hardware (HSM), terminales de pago y tarjetas.",
+      "en": "Hardware modules (HSM), payment terminals and cards."
+    },
+    {
+      "es": "La validación FIPS 140-3 de los módulos criptográficos.",
+      "en": "FIPS 140-3 validation of cryptographic modules."
+    },
+    {
+      "es": "Requisitos legales o contractuales de su empresa en México, EUA u otro país.",
+      "en": "Legal or contractual requirements for your company in Mexico, the US or elsewhere."
+    },
+    {
+      "es": "La opinión de su auditor (QSA en PCI, auditor de ISO 27001): este paquete no la sustituye.",
+      "en": "Your auditor's opinion (QSA for PCI, ISO 27001 auditor): this package does not replace it."
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "E-0001",
+      "nivel": "rojo",
+      "regla": "PQC-RSA-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "RSA",
+        "es": "RSA (cifrado y firmas)",
+        "en": "RSA (encryption / signatures)"
+      },
+      "algoritmo": "RSA-2048",
+      "donde": "app/pagos.py:9",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "sigue"
+    },
+    {
+      "id": "E-0002",
+      "nivel": "rojo",
+      "regla": "PQC-SHA1-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "SHA1",
+        "es": "Huella SHA-1 (rota hoy)",
+        "en": "SHA-1 hash (classically broken)"
+      },
+      "algoritmo": "SHA-1",
+      "donde": "app/pagos.py:14",
+      "contexto": "produccion",
+      "clase": "debil_hoy",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Ya es débil hoy; no depende del calendario cuántico.",
+          "en": "Already weak today; it does not depend on the quantum timeline."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia, donde aplique: AES-256 y SHA-384/512.",
+          "en": "Reference replacement, where it applies: AES-256 and SHA-384/512."
+        }
+      },
+      "despues": "sigue"
+    },
+    {
+      "id": "E-0003",
+      "nivel": "rojo",
+      "regla": "PQC-CLOUD-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "CLOUD",
+        "es": "Política de seguridad de la nube",
+        "en": "Cloud security policy"
+      },
+      "algoritmo": "Política TLS sin -PQ- (AWS)",
+      "donde": "infra/alb.tf:6",
+      "contexto": "produccion",
+      "clase": "otro",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        },
+        "CNSA-2.0": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0004",
+      "nivel": "rojo",
+      "regla": "PQC-IAC-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "IAC",
+        "es": "Configuración de servidores (programas como nginx, Apache, Kubernetes, Terraform...)",
+        "en": "Server and infrastructure configuration (programs such as nginx, Apache, Kubernetes, Terraform...)"
+      },
+      "algoritmo": "TLS 1.0",
+      "donde": "infra/nginx.conf:9",
+      "contexto": "produccion",
+      "clase": "debil_hoy",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Ya es débil hoy; no depende del calendario cuántico.",
+          "en": "Already weak today; it does not depend on the quantum timeline."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia, donde aplique: AES-256 y SHA-384/512.",
+          "en": "Reference replacement, where it applies: AES-256 and SHA-384/512."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0005",
+      "nivel": "rojo",
+      "regla": "PQC-ECC-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "ECC",
+        "es": "Curvas elípticas (ECDSA / ECDH)",
+        "en": "Elliptic-curve cryptography (ECDSA / ECDH)"
+      },
+      "algoritmo": "ECC P-256",
+      "donde": "infra/nginx.conf:11",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0006",
+      "nivel": "rojo",
+      "regla": "PQC-IAC-002",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "IAC",
+        "es": "Configuración de servidores (programas como nginx, Apache, Kubernetes, Terraform...)",
+        "en": "Server and infrastructure configuration (programs such as nginx, Apache, Kubernetes, Terraform...)"
+      },
+      "algoritmo": "Grupos TLS sin híbrido",
+      "donde": "infra/nginx.conf:11",
+      "contexto": "produccion",
+      "clase": "otro",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        },
+        "CNSA-2.0": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0007",
+      "nivel": "rojo",
+      "regla": "PQC-RSA-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "RSA",
+        "es": "RSA (cifrado y firmas)",
+        "en": "RSA (encryption / signatures)"
+      },
+      "algoritmo": "RSA",
+      "donde": "infra/sshd_config:5",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "sigue"
+    },
+    {
+      "id": "E-0008",
+      "nivel": "rojo",
+      "regla": "PQC-DH-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "DH",
+        "es": "Intercambio de llaves Diffie-Hellman",
+        "en": "Diffie-Hellman key exchange"
+      },
+      "algoritmo": "DH",
+      "donde": "infra/sshd_config:6",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0009",
+      "nivel": "rojo",
+      "regla": "PQC-ECC-002",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "ECC",
+        "es": "Curvas elípticas (ECDSA / ECDH)",
+        "en": "Elliptic-curve cryptography (ECDSA / ECDH)"
+      },
+      "algoritmo": "X25519",
+      "donde": "infra/sshd_config:6",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0010",
+      "nivel": "rojo",
+      "regla": "PQC-IAC-006",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "IAC",
+        "es": "Configuración de servidores (programas como nginx, Apache, Kubernetes, Terraform...)",
+        "en": "Server and infrastructure configuration (programs such as nginx, Apache, Kubernetes, Terraform...)"
+      },
+      "algoritmo": "Intercambio SSH sin híbrido",
+      "donde": "infra/sshd_config:6",
+      "contexto": "produccion",
+      "clase": "otro",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        },
+        "CNSA-2.0": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        }
+      },
+      "despues": "ya_no_aparece"
+    },
+    {
+      "id": "E-0011",
+      "nivel": "amarillo",
+      "regla": "PQC-DEP-001",
+      "categoria": "dependencia",
+      "familia": {
+        "codigo": "DEP",
+        "es": "Librería de terceros con criptografía vieja",
+        "en": "Third-party library with legacy cryptography"
+      },
+      "algoritmo": "librería pyOpenSSL",
+      "donde": "requirements.txt:2",
+      "contexto": "produccion",
+      "clase": "otro",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        },
+        "CNSA-2.0": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        }
+      },
+      "despues": "sigue"
+    },
+    {
+      "id": "E-0012",
+      "nivel": "amarillo",
+      "regla": "PQC-DEP-001",
+      "categoria": "dependencia",
+      "familia": {
+        "codigo": "DEP",
+        "es": "Librería de terceros con criptografía vieja",
+        "en": "Third-party library with legacy cryptography"
+      },
+      "algoritmo": "librería node-forge",
+      "donde": "web/package.json:7",
+      "contexto": "produccion",
+      "clase": "otro",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        },
+        "CNSA-2.0": {
+          "es": "Sin relación directa; revisar.",
+          "en": "No direct relation; review."
+        }
+      },
+      "despues": "sigue"
+    },
+    {
+      "id": "E-0013",
+      "nivel": "amarillo",
+      "regla": "PQC-AGIL-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "AGIL",
+        "es": "Costaría cambiar de método: está fijo en el código o llega por una variable",
+        "en": "Switching methods would be hard: it is hard-wired in the code or comes from a variable"
+      },
+      "algoritmo": "ec",
+      "donde": "web/servidor.js:4",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "sigue"
+    },
+    {
+      "id": "E-0014",
+      "nivel": "rojo",
+      "regla": "PQC-ECC-001",
+      "categoria": "codigo",
+      "familia": {
+        "codigo": "ECC",
+        "es": "Curvas elípticas (ECDSA / ECDH)",
+        "en": "Elliptic-curve cryptography (ECDSA / ECDH)"
+      },
+      "algoritmo": "ECC P-256",
+      "donde": "web/servidor.js:4",
+      "contexto": "produccion",
+      "clase": "cuantica",
+      "marcos": {
+        "PCI-DSS-12.3.3": {
+          "es": "Renglón del inventario (algoritmo y dónde). El propósito lo escribe la empresa.",
+          "en": "Inventory row (algorithm and where). The company writes the purpose."
+        },
+        "ISO-27001-A.8.24": {
+          "es": "Muestra dónde se usa criptografía; insumo para las reglas internas y la gestión de llaves.",
+          "en": "Shows where cryptography is used; input for internal rules and key management."
+        },
+        "NIST-IR-8547": {
+          "es": "Algoritmo vulnerable ante cuántica: en el calendario de transición (2030 obsoleto, 2035 no permitido, de cualquier tamaño).",
+          "en": "Quantum-vulnerable algorithm: on the transition timeline (2030 deprecated, 2035 disallowed, any size)."
+        },
+        "CNSA-2.0": {
+          "es": "Reemplazo de referencia: ML-KEM-1024 (llaves) o ML-DSA-87 (firmas).",
+          "en": "Reference replacement: ML-KEM-1024 (keys) or ML-DSA-87 (signatures)."
+        }
+      },
+      "despues": "sigue"
+    }
+  ],
+  "firma": {
+    "algoritmo": "Ed25519",
+    "familia": "Ed25519",
+    "postcuantica": false,
+    "biblioteca": "cryptography",
+    "llave_de_un_uso": true,
+    "huella_llave_publica": "sha256:78ffec4e6af9ec4c89ac4c630095ba8f4dbe8c030daf91e5fba7848f3e9703a1",
+    "archivo": "MANIFIESTO.firma.json",
+    "nota": {
+      "es": "Firmado con Ed25519 (de la librería cryptography). Ed25519 NO es postcuántica: liboqs no estaba instalado en esta computadora.",
+      "en": "Signed with Ed25519 (from the cryptography library). Ed25519 is NOT post-quantum: liboqs was not installed on this computer."
+    }
+  },
+  "privacidad": {
+    "es": "Generado en su computadora. No incluye código ni llaves: solo regla, algoritmo y ubicación.",
+    "en": "Generated on your computer. It includes no code or keys: only rule, algorithm and location."
+  }
+}

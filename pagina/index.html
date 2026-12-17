@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tepantli: tu código nunca sale de tu computadora</title>
+<meta name="description" content="Escáner gratis y de código abierto que encuentra criptografía vieja en tu código, sin sacar nada de tu computadora.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+.borrador{background:#14202b;color:#fff;text-align:center;padding:.6rem 1rem;font-weight:700}.logo{vertical-align:middle;margin-right:.4rem}pre{background:var(--card);border:1px solid var(--bd);border-radius:.5rem;padding:.75rem 1rem;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="borrador" role="note">BORRADOR, NO PUBLICAR</div>
+<!-- BORRADOR, NO PUBLICAR: página lista pero sin publicar. -->
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav aria-label="Idioma"><span><svg class="logo" viewBox="0 0 64 72" width="32" height="36" aria-hidden="true" focusable="false"><path d="M32 3 59 13v22c0 17-11 29-27 34C16 64 5 52 5 35V13z" fill="#0b5cad"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M15 26h34M15 38h34M15 50h34"/><path d="M26 26v12M40 38v12M26 50v6"/></g></svg>Tepantli</span><a href="glosario.html">Glosario</a><a href="en/index.html" hreflang="en">English</a></nav></header>
+<main id="main">
+<section style="border:0">
+<h1>Tu código nunca sale de tu computadora.</h1>
+<p class="lead">Encuentra dónde tu empresa usa criptografía que las computadoras cuánticas podrán romper, y prepara el cambio, sin subir nada a ningún servidor.</p>
+</section>
+<section id="distingue"><h2>Lo que hacemos por tu empresa</h2><ul><li><strong>Español sencillo, para el dueño.</strong> El resumen de una página explica cómo estás, los 3 problemas principales y qué hacer, sin tecnicismos. Hay versión en inglés.</li><li><strong>Proveedores de México.</strong> e.firma, PAC de facturación, banco y correo, con qué pedirle a cada uno. Lo que no tiene fuente se dice «por confirmar».</li><li><strong>El ciclo completo.</strong> Escanear, arreglo guiado con la IA de tu programador, aprobar, volver a revisar y recibir la prueba de que el hallazgo ya no está. Mira <a href="con-tu-ia.html">cómo funciona con tu IA</a>.</li><li><strong>Semáforo para empresas chicas y medianas.</strong> Verde, amarillo y rojo, con texto y no solo color.</li></ul></section>
+<section id="amenaza"><h2>La amenaza cuántica, en palabras sencillas</h2><p>Hoy tus datos viajan y se guardan protegidos con candados matemáticos (RSA, curvas elípticas). Una computadora cuántica lo bastante grande podría abrirlos.</p><p>Nadie sabe cuándo existirá. Pero alguien puede <strong>guardar ahora tus datos cifrados y descifrarlos después</strong>. Si tu información debe seguir en secreto por muchos años (contratos, datos de clientes, facturas), el riesgo empieza hoy.</p><p>La solución son nuevos candados, los estándares postcuánticos de NIST (ML-KEM, ML-DSA, SLH-DSA).</p></section>
+<section id="escaner"><h2>Qué hace el escáner</h2><ul><li><strong>Gratis y de código abierto:</strong> cualquiera puede revisar cómo funciona.</li><li><strong>Corre en tu computadora o en tu propio CI.</strong> Tu código nunca se sube ni se manda a una IA de afuera, salvo que tú lo actives.</li><li>Por defecto no manda nada a internet.</li><li>Solo mira: no cambia nada. Dice dónde hay criptografía vieja: en el código, en las dependencias, en certificados, en TLS y SSH, y también en la nube, en la malla de servicios (Istio, Consul, Linkerd), en Windows (Schannel/IIS) y en llaves OpenPGP.</li><li>Cualquiera (tu contador, un cliente, un auditor) puede comprobar sin internet que la carpeta de reportes no cambió con <code>pqc-scan verificar</code>; es integridad, no una certificación.</li><li>Si algún día conectas una cuenta, solo sale un resumen (qué algoritmo, archivo, línea y nivel de riesgo), nunca el código.</li></ul><p>Mira la lista completa en <a href="que-revisa.html">qué revisa el escáner</a>: lenguajes, archivos de configuración y servicios de red.</p></section>
+<section id="instalar"><h2>El comando de 1 minuto</h2><p>Con una copia de este repositorio y Python 3.10 o más nuevo, un solo comando instala y escanea una demo incluida. Solo mira; no cambia nada.</p><pre><code>bash instalar.sh pruebas/demo/tienda</code></pre><p>En Windows usa <code>instalar.ps1</code> (mira <a href="primeros-pasos.html">Primeros pasos</a>). Lo único que usa internet es <code>pip</code>, una vez, para bajar la librería <code>cryptography</code>; el escáner no manda nada. La instalación con <code>pip install tepantli</code> aún no está publicada.</p></section>
+<section id="paraquien"><h2>Para quién es</h2><p>Para empresas chicas y medianas de México y EUA que no tienen un equipo de seguridad: el dueño recibe un resumen en español sencillo (o en inglés) y el programador recibe la lista técnica. Sin consultores y sin subir tu código a ningún lado.</p></section>
+<section id="reporte"><h2>Cómo se ve el reporte</h2><p>Un resumen de una página para el dueño y la lista técnica para el programador, con semáforo en texto y color. Mira las muestras: el <a href="../ventas/muestras/reporte-dueno.es.html">reporte del dueño</a> y el <a href="../ventas/muestras/resumen-junta.es.html">resumen para la junta</a>, y la guía <a href="como-leer-tu-reporte.html">cómo leer tu reporte</a>.</p></section>
+<section id="semaforo"><h2>El semáforo y el resumen para el dueño</h2><p>Además de la lista técnica para el programador, el resumen de una página explica sin tecnicismos cómo estás, cuáles son los 3 problemas principales y qué hacer.</p><ul class="sem"><li class="card"><span class="dot g">Verde</span><br>Ya usas algo seguro.</li><li class="card"><span class="dot y">Amarillo</span><br>Hay que planear el cambio.</li><li class="card"><span class="dot r">Rojo</span><br>Atender primero.</li></ul></section>
+<section id="mexico"><h2>Proveedores de México</h2><p>Tu seguridad también depende de otros: la firma electrónica del SAT (e.firma), tu PAC de facturación, tu banco y tu correo. La app los revisa y te dice qué pedirle a cada uno.</p></section>
+<section id="guias"><h2>Guías para el dueño</h2><p>Una página corta por caso, en palabras sencillas: qué revisar, qué pedirle al proveedor y qué hace pqc-scan por ti. Solo dicen lo confirmado; lo demás va como «por confirmar».</p><ul><li><a href="guia-windows.html">Si tu empresa usa Windows</a></li><li><a href="guia-google-workspace.html">Si tu empresa usa Google Workspace</a></li><li><a href="guia-microsoft-365.html">Si tu empresa usa Microsoft 365</a></li><li><a href="guia-celulares.html">Si tu empresa usa iPhone y Android</a></li><li><a href="guia-banco.html">Si tu empresa trabaja con un banco mexicano</a></li><li><a href="guia-efirma.html">Si facturas con e.firma</a></li></ul></section>
+<section id="calculadora"><h2>Calculadora de riesgo (Mosca)</h2>
+<p>Si los años que los datos deben seguir secretos más los años que tardas en migrar superan los años que faltan para la computadora cuántica, ya vas tarde. Todo se calcula aquí, en tu navegador; no se envía nada.</p>
+<div class="card">
+<label for="a">Años que tus datos deben seguir secretos</label><input id="a" type="number" min="0" max="50" value="10">
+<label for="b">Años que tardarías en migrar</label><input id="b" type="number" min="0" max="30" value="3">
+<label for="c">Años hasta la computadora cuántica: <output id="cv">15</output></label><input id="c" type="range" min="1" max="40" value="15">
+<p><small>Nadie sabe la fecha. Mueve el deslizador para probar escenarios; es una guía, no una predicción.</small></p>
+<p id="res" role="status" aria-live="polite"></p>
+</div></section>
+<section id="auditor"><h2>Para su auditor</h2><p>Cuando un auditor, un cliente o una aseguradora pregunta «¿qué criptografía usan?», <code>pqc-scan evidencia</code> arma una carpeta con la respuesta, en su computadora y sin red.</p><ul><li><strong>Qué trae:</strong> los hallazgos en JSON y en CSV (español e inglés), un resumen legible, cuáles ya no aparecen después del arreglo (con <code>--despues</code>) y cada hallazgo relacionado con PCI DSS 4.0 req. 12.3.3, ISO/IEC 27001:2022 A.8.24, NIST IR 8547 y CNSA 2.0. Dice qué pide cada norma, qué aporta el paquete y qué falta (lo pone la empresa). Esas relaciones vienen de fuentes secundarias y están por confirmar.</li><li><strong>Manifiesto firmado:</strong> una lista de huellas de todos los archivos, firmada en su computadora. Con Ed25519 por defecto (no es postcuántica); con ML-DSA solo si ya tiene liboqs instalado. Cualquiera revisa que nada cambió con <code>pqc-scan verificar</code>, sin internet.</li><li><strong>Sin código:</strong> solo regla, algoritmo, archivo y línea.</li><li><strong>Lo que no cubrimos</strong> viene escrito en el mismo paquete.</li></ul><p><strong>Es evidencia de inventario, no una constancia oficial; confírmelo con su auditor.</strong></p></section>
+<section id="despachos"><h2>Para despachos de TI</h2><p>Si atiende a varias empresas, <code>pqc-scan app --proyectos CLIENTE=CARPETA --despacho "Su nombre" --logo logo.png</code> arma un panel por cliente.</p><ul><li>Cada cliente es un espacio aparte: la portada solo lista clientes (semáforo, cuántos hallazgos, último escaneo) sin sumar ni mezclar datos.</li><li>Cada carpeta de cliente lleva su propio manifiesto y se puede entregar sola, con el nombre y el logo del despacho (PNG, JPEG, GIF o WebP de hasta 256 KB).</li><li>El panel muestra la salud del escaneo: cuándo fue el último escaneo bueno y qué no se pudo leer, para no confundir «sin hallazgos» con «sin revisar».</li><li>Los datos y el código de cada cliente se quedan en su computadora.</li><li>Hay un kit para platicar con despachos (guion, preguntas, respuestas a objeciones). Las condiciones con socios no están decididas; esta página no habla de dinero.</li></ul></section>
+<section id="entrada"><h2>Preguntas de entrada</h2><p>Antes de escanear, <code>pqc-scan entrada</code> hace nueve preguntas de sí o no, en unos 5 minutos, para saber qué datos y qué firmas deben seguir seguros por más años. Todo es local: no pide correo, no usa red y no guarda las respuestas.</p><ol><li>¿Guardas facturas (CFDI), contabilidad o datos fiscales?</li><li>¿Guardas datos personales de clientes (nombre, correo, teléfono, domicilio)?</li><li>¿Guardas datos de nómina o de tus empleados?</li><li>¿Guardas datos de salud (expedientes, estudios, seguros médicos)?</li><li>¿Guardas datos bancarios o de pagos (cuentas, tarjetas, transferencias)?</li><li>¿Tienes secretos del negocio (fórmulas, diseños, código propio, listas de clientes)?</li><li>¿Guardas contratos o documentos legales que deben seguir en reserva?</li><li>¿Firmas facturas, contratos o documentos (e.firma, firma electrónica) que deben poder comprobarse años después?</li><li>¿Vendes o instalas aparatos o programas que deben confiar en tus actualizaciones firmadas por muchos años?</li></ol><p>Termina con una pregunta de contexto (quién administra sus servidores, sitio web y correo) y con el siguiente paso: correr el escáner. Los años de partida son valores nuestros, <strong>por confirmar con su contador o abogado</strong>. No es consejo legal.</p></section>
+<section id="pasos"><h2>Primeros pasos</h2><p>Dueño, programador o encargado de sistemas: elige tu camino en <a href="primeros-pasos.html">Primeros pasos</a>. Si eres dueño: <a href="que-pedirle-al-programador.html">qué pedirle a tu programador</a>.</p></section>
+<section id="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Mi código se sube a algún lado?</summary><p>No. El escáner corre en tu computadora o en tu servidor y por defecto no manda nada a internet.</p></details><details><summary>¿Cambia mis archivos?</summary><p>No. El primer escaneo solo mira.</p></details><details><summary>¿Necesito ser experto en seguridad?</summary><p>No. El resumen está escrito para el dueño, y tu programador puede usar su IA para hacer los cambios.</p></details><details><summary>¿Es para empresas chicas?</summary><p>Sí, está pensado para empresas chicas y medianas de México y EUA.</p></details><details><summary>¿Hay página en inglés?</summary><p>Sí, en <a href="en/index.html">English</a>.</p></details></section>
+<section id="aviso"><p class="aviso card">Inventario y plan de migración; no es una certificación ni garantía de cumplimiento legal.</p></section>
+</main>
+<footer><p>Borrador local, sin cookies, sin analítica y sin recursos externos.</p></footer>
+<script>
+(function(){
+var a=document.getElementById("a"),b=document.getElementById("b"),c=document.getElementById("c"),cv=document.getElementById("cv"),r=document.getElementById("res");
+function n(e){var v=parseFloat(e.value);return isFinite(v)&&v>=0?v:0}
+function calc(){
+var x=n(a),y=n(b),z=n(c);cv.textContent=z;
+var t=x+y;
+r.textContent=t>z?"Riesgo alto: " + t + " años necesarios contra " + z + " disponibles. Conviene empezar ya.":"Margen por ahora: " + t + " años necesarios contra " + z + " disponibles. Aun así, conviene tener un inventario.";
+}
+[a,b,c].forEach(function(e){e.addEventListener("input",calc)});calc();
+})();
+</script>
+</body>
+</html>

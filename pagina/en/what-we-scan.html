@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What the scanner checks | Tepantli</title>
+<meta name="description" content="Programming languages, configuration files and network services the scanner checks, with how many rules there are per family.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--bd)}th{color:var(--mut)}td.n{text-align:right;white-space:nowrap}
+.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../que-revisa.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>What the scanner checks</h1><p class="lead">Your code never leaves your computer. The scanner only looks: this list comes straight from its rules, so it is always up to date.</p>
+<p>Today there are <strong>388 rules</strong> in 31 families. Each row says what it looks for and how many rules it has.</p></section>
+<section id="lenguajes"><h2>Programming languages</h2><p>It looks for RSA, elliptic curves and other old cryptography in these files. 40 common rules apply to all of them, plus 61 rules of their own for specific languages (shown in the table).</p><div class="tabla"><table>
+<tr><th scope="col">Language</th><th scope="col">Extensions</th><th scope="col">Own rules</th></tr>
+<tr><td>Bash / Zsh</td><td><code>.bash .sh .zsh</code></td><td class="n">common</td></tr>
+<tr><td>C / C++ / Objective-C</td><td><code>.c .cc .cpp .cxx .h .hh .hpp .m .mm</code></td><td class="n">10</td></tr>
+<tr><td>C#</td><td><code>.cs</code></td><td class="n">7</td></tr>
+<tr><td>Clojure</td><td><code>.clj .cljc .cljs .edn</code></td><td class="n">1</td></tr>
+<tr><td>Dart</td><td><code>.dart</code></td><td class="n">2</td></tr>
+<tr><td>Delphi</td><td><code>.dpr .pas</code></td><td class="n">14</td></tr>
+<tr><td>Elixir</td><td><code>.ex .exs</code></td><td class="n">3</td></tr>
+<tr><td>Erlang</td><td><code>.erl .escript .hrl</code></td><td class="n">3</td></tr>
+<tr><td>Go</td><td><code>.go</code></td><td class="n">common</td></tr>
+<tr><td>Groovy / Gradle</td><td><code>.gradle .groovy</code></td><td class="n">4</td></tr>
+<tr><td>Java</td><td><code>.java</code></td><td class="n">5</td></tr>
+<tr><td>JavaScript / TypeScript</td><td><code>.cjs .cts .js .jsx .mjs .mts .ts .tsx</code></td><td class="n">common</td></tr>
+<tr><td>Jupyter</td><td><code>.ipynb</code></td><td class="n">common</td></tr>
+<tr><td>Kotlin</td><td><code>.kt .kts</code></td><td class="n">6</td></tr>
+<tr><td>Lua</td><td><code>.lua</code></td><td class="n">6</td></tr>
+<tr><td>Perl</td><td><code>.pl .pm .t</code></td><td class="n">4</td></tr>
+<tr><td>PHP</td><td><code>.php .phtml</code></td><td class="n">8</td></tr>
+<tr><td>PowerShell</td><td><code>.ps1</code></td><td class="n">common</td></tr>
+<tr><td>Python</td><td><code>.py .pyi .pyw</code></td><td class="n">common</td></tr>
+<tr><td>Ruby</td><td><code>.gemspec .rake .rb</code></td><td class="n">5</td></tr>
+<tr><td>Rust</td><td><code>.rs</code></td><td class="n">3</td></tr>
+<tr><td>Scala</td><td><code>.sbt .sc .scala</code></td><td class="n">4</td></tr>
+<tr><td>SQL</td><td><code>.sql</code></td><td class="n">common</td></tr>
+<tr><td>Swift</td><td><code>.swift</code></td><td class="n">5</td></tr>
+<tr><td>Vb6</td><td><code>.bas .cls .frm</code></td><td class="n">5</td></tr>
+<tr><td>Vbnet</td><td><code>.vb</code></td><td class="n">12</td></tr>
+<tr><td>Windows (bat / cmd)</td><td><code>.bat .cmd</code></td><td class="n">common</td></tr>
+<tr><td>Other</td><td><code>.bas .cls .dpr .erl .escript .frm .hrl .lua .pas .pl .pm .t .vb</code></td><td class="n">common</td></tr>
+</table></div></section>
+<section id="archivos"><h2>Configuration, cloud and dependencies</h2><p>Servers, cloud, Kubernetes, service mesh, scripts, mobile, SBOM, JWT and key stores.</p><p>Configuration and key file extensions it reads: <code>.bicep .caddyfile .cfg .cnf .conf .env .hcl .ini .ovpn .plist .properties .reg .service .tf .toml .xml .yaml .yml .zone .cer .crt .csr .key .pem .pub</code>.</p><p>Special file names: <code>.htaccess apache2.conf applicationhost.config authorized_keys caddyfile dockerfile httpd.conf id_dsa id_ecdsa id_ed25519 id_rsa java.security jenkinsfile known_hosts main.cf makefile master.cf nginx.conf openssl.cnf ssh_config sshd_config vagrantfile web.config</code>.</p><div class="tabla"><table>
+<tr><th scope="col">Family</th><th scope="col">What it looks for</th><th scope="col">Rules</th></tr>
+<tr><td>Weak symmetric encryption (DES, 3DES, RC4, RC2, IDEA, CAST5, RC5, Blowfish, ECB mode) and MD2/MD4 hashes</td><td>DES, 3DES, RC4, RC2, Blowfish and ECB mode in code in every language (only well-known calls and cipher names).</td><td class="n">10</td></tr>
+<tr><td>Encryption misuse in code (fixed IV or nonce, fixed salt, key written in the code)</td><td>Well-chosen encryption used wrongly in Python, Java, Node and Go: fixed IV or nonce, fixed salt and a key written in the code (the value is never shown).</td><td class="n">4</td></tr>
+<tr><td>Dependencies</td><td>Classical or draft cryptography libraries in your dependencies, SBOMs and Dockerfiles; post-quantum ones show in green.</td><td class="n">15</td></tr>
+<tr><td>Infrastructure as code (nginx, Apache, HAProxy, SSH, Kubernetes, Terraform, cloud)</td><td>nginx, Apache, HAProxy, sshd, openssl.cnf, Kubernetes, Terraform and cloud: old TLS protocols, weak ciphers and a missing ML-KEM group.</td><td class="n">18</td></tr>
+<tr><td>Mobile and containers (Android, iOS, Dockerfile, docker-compose, Helm)</td><td>Android, iOS, Dockerfile, docker-compose and Helm: unencrypted traffic, validation turned off and keys in configuration.</td><td class="n">13</td></tr>
+<tr><td>Services: mail, databases, Redis and Java</td><td>Mail (Postfix, Dovecot), databases, Redis and Java: TLS off or old, and a missing hybrid group.</td><td class="n">25</td></tr>
+<tr><td>Service mesh and proxies (Istio, Envoy, Linkerd, Consul, Traefik, Caddy)</td><td>Istio, Envoy, Linkerd, Traefik and Caddy: minimum TLS version, ciphers and key exchange groups.</td><td class="n">22</td></tr>
+<tr><td>Scripts and notebooks (Bash, PowerShell, Makefile, Dockerfile, SQL, Jupyter)</td><td>Bash, PowerShell, Makefile, SQL and Jupyter notebooks: commands that create old keys or turn off verification.</td><td class="n">8</td></tr>
+<tr><td>JWT and keys in app configuration (JWKS, Keycloak, Auth0)</td><td>JWT tokens and keys in your app configuration (JWKS, Keycloak, Auth0): signing algorithm; secrets are always hidden.</td><td class="n">10</td></tr>
+<tr><td>Key and certificate stores (PKCS#12, JKS, PEM, DER)</td><td>PKCS#12, JKS, PEM and DER files: which algorithm they hold (their private keys are never read).</td><td class="n">8</td></tr>
+<tr><td>VPN (strongSwan, OpenVPN, WireGuard)</td><td>VPN (strongSwan, OpenVPN, WireGuard)</td><td class="n">12</td></tr>
+<tr><td>Keys in cloud key services (AWS KMS, Google Cloud KMS, Azure Key Vault)</td><td>Keys in cloud key services (AWS KMS, Google Cloud KMS, Azure Key Vault)</td><td class="n">8</td></tr>
+<tr><td>Azure in Bicep and ARM templates (Application Gateway, Key Vault key policy)</td><td>Azure in Bicep and ARM templates (Application Gateway, Key Vault key policy)</td><td class="n">4</td></tr>
+<tr><td>DNSSEC in zone files and BIND (named.conf, dnssec-keygen)</td><td>DNSSEC in zone files and BIND (named.conf, dnssec-keygen)</td><td class="n">13</td></tr>
+<tr><td>OpenPGP keys in the repository (.asc, .gpg, .pgp)</td><td>OpenPGP keys in the repository (.asc, .gpg, .pgp)</td><td class="n">9</td></tr>
+<tr><td>Company PKI (Vault, cert-manager with its own CA, step-ca)</td><td>Company PKI (Vault, cert-manager with its own CA, step-ca)</td><td class="n">9</td></tr>
+<tr><td>Credentials and managed CAs in the cloud (AWS Private CA, Google CA Service, Azure Key Vault)</td><td>Credentials and managed CAs in the cloud (AWS Private CA, Google CA Service, Azure Key Vault)</td><td class="n">9</td></tr>
+<tr><td>TLS groups pinned in code (Go, Node, Python, Java)</td><td>TLS groups pinned in code (Go, Node, Python, Java)</td><td class="n">3</td></tr>
+<tr><td>Windows and IIS (Schannel: .reg files, TLS-module PowerShell, applicationHost.config)</td><td>Windows and IIS (Schannel: .reg files, TLS-module PowerShell, applicationHost.config)</td><td class="n">10</td></tr>
+<tr><td>Cryptographic agility (algorithm hard-wired in code or coming from a variable)</td><td>Cryptographic agility (algorithm hard-wired in code or coming from a variable)</td><td class="n">2</td></tr>
+<tr><td>Imported results (CBOM, testssl.sh, ssh-audit, sslyze: pqc-scan importar)</td><td>Imported results (CBOM, testssl.sh, ssh-audit, sslyze: pqc-scan importar)</td><td class="n">3</td></tr>
+</table></div></section>
+<section id="red"><h2>Network: servers and domains</h2><p>Only what you type (your own servers or with permission); by default it connects to nothing.</p><p>With STARTTLS it also checks: <code>smtp imap pop3 postgres mysql ldap ftp rdp</code>.</p><p>It also reads a capture of your own network traffic (<code>pqc-scan captura</code>, pcap or pcapng, including QUIC/HTTP3) without connecting to anything.</p><div class="tabla"><table>
+<tr><th scope="col">Family</th><th scope="col">What it looks for</th><th scope="col">Rules</th></tr>
+<tr><td>Servers: TLS</td><td>The TLS version each server accepts and whether it offers the hybrid ML-KEM exchange.</td><td class="n">19</td></tr>
+<tr><td>Servers: digital certificates (X.509)</td><td>Key and signature algorithm of the certificates, the chain and the days until expiry.</td><td class="n">12</td></tr>
+<tr><td>Servers: SSH</td><td>The SSH key exchange and host key: classical or already post-quantum.</td><td class="n">8</td></tr>
+<tr><td>Domain: DNSSEC</td><td>The DNSSEC algorithms of your domain (only with --dns).</td><td class="n">7</td></tr>
+<tr><td>Domain: mail (MX, STARTTLS, MTA-STS, TLS-RPT)</td><td>The domain's mail servers: STARTTLS, TLS version, ML-KEM, MTA-STS and TLS-RPT.</td><td class="n">7</td></tr>
+<tr><td>Domain: web headers (HSTS and HTTP/3)</td><td>A single HEAD request over HTTPS: the HSTS header and whether it advertises HTTP/3 (only with --web).</td><td class="n">6</td></tr>
+</table></div></section>
+<section id="otros"><h2>Alerts and providers</h2><p>Notices built from the checks above.</p><div class="tabla"><table>
+<tr><th scope="col">Family</th><th scope="col">What it looks for</th><th scope="col">Rules</th></tr>
+<tr><td>Alerts</td><td>Expired or soon-to-expire certificates and new vulnerable algorithms since the previous scan.</td><td class="n">12</td></tr>
+<tr><td>Providers</td><td>Known providers (e-invoicing, bank, mail, cloud) and whether they already have a post-quantum plan.</td><td class="n">1</td></tr>
+</table></div></section>
+<section id="aviso"><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p><p>This page is generated with <code>python pagina/generar_cobertura.py</code>. Every rule, one by one, is in <code>escaner/REGLAS.md</code>.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

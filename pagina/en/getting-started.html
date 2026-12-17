@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Getting started | Tepantli</title>
+<meta name="description" content="Three paths: owner, developer and systems administrator.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../primeros-pasos.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>Getting started</h1><p class="lead">Three paths, depending on who you are. Your code never leaves your computer, and the first scan only looks.</p>
+<p>The full list of commands and options is in <code>escaner/COMANDOS.md</code> (in Spanish, generated with <code>pqc-scan ayuda</code>).</p>
+<p>If you are an owner, also see the plain-words guides (<a href="guide-windows.html">Windows</a>, <a href="guide-google-workspace.html">Google Workspace</a>, <a href="guide-microsoft-365.html">Microsoft 365</a>, <a href="guide-phones.html">phones</a>, <a href="guide-bank.html">bank</a> and <a href="guide-efirma.html">e.firma</a>), and start with <a href="what-to-ask-your-developer.html">What to ask your developer</a>.</p>
+<p>What does it do with your code? Read <a href="privacy.html">How we protect your code</a>.</p>
+<p>Jump to: <a href="#owner">Owner</a> · <a href="#developer">Developer</a> · <a href="#sysadmin">Systems administrator</a></p></section>
+<section id="owner"><h2>I am an owner</h2>
+<ol><li><strong>Ask your developer for a scan:</strong> have them run <code>pqc-scan codigo .</code> in the project and share the one-page summary (<code>pqc-scan resumen RESULT.json</code>).</li>
+<li><strong>Read the dashboard:</strong> <code>pqc-scan app</code> builds a folder on your computer with the dashboard, the assistant and the reports. See <a href="how-to-read-your-report.html">How to read your report</a> and the <a href="glossary.html">glossary</a>.</li>
+<li><strong>Check your providers:</strong> <code>pqc-scan guia-proveedores</code> tells you what to ask your PAC, bank or email provider, and <code>pqc-scan correos</code> prepares drafts that are never sent automatically.</li></ol></section>
+<section id="developer"><h2>I am a developer</h2>
+<ol><li><strong>Install and scan</strong> (needs Python 3.10 or newer; from a copy of the repository):<pre class="card"><code>bash instalar.sh</code></pre>On Windows (PowerShell): <code>powershell -ExecutionPolicy Bypass -File .\instalar.ps1</code>. Both run <code>pqc-scan doctor</code> at the end to check that everything is ready, with no internet and no administrator rights. To see a real result with the included demo (under 5 minutes, a single command): <code>bash instalar.sh pruebas/demo/tienda</code>; on Windows, add <code>-Ruta pruebas\demo\tienda</code>.</li>
+<li><strong>Scan your project:</strong><pre class="card"><code>pqc-scan codigo .</code></pre>It only looks. To check only what is new in a PR: <code>pqc-scan codigo . --diff origin/main</code>.</li>
+<li><strong>Check before each commit:</strong> <code>pqc-scan gancho instalar</code> checks what you are about to commit (optional, no internet; <code>git commit --no-verify</code> skips it).</li>
+<li><strong>CI in one step:</strong> <code>pqc-scan ci --plantilla github</code> prints the template (also gitlab, jenkins, azure and bitbucket) that checks only what is new and fails on new reds.</li>
+<li><strong>GitHub Action:</strong> put the scanner in your CI (examples in <code>ci/</code>); write a code-free summary with <code>pqc-scan resumen-pr</code>.</li>
+<li><strong>With your AI:</strong><pre class="card"><code>claude mcp add --transport stdio pqc-scan -- pqc-scan mcp --raiz . --solo-lectura</code></pre>See the <a href="with-your-ai.html">With your AI guide</a>.</li>
+<li><strong>Fix with a diff first:</strong> <code>pqc-scan arreglar tls FILE</code> proposes the change; it changes nothing without your approval.</li>
+<li><strong>C/C++:</strong> <code>pqc-scan arreglar dependencias CMakeLists.txt</code> proposes raising OpenSSL to 3.5 (also <code>vcpkg.json</code>, <code>conanfile.txt</code> and <code>meson.build</code>) as a diff, with a copy and undo; exact versions and SHAs stay as guidance.</li>
+<li><strong>Your code, with the minimum version per language:</strong> <code>pqc-scan arreglar codigo server.go:42</code> shows the suggested diff to offer X25519MLKEM768 first; it never modifies the file.</li>
+<li><strong>CBOM:</strong> <code>pqc-scan codigo . --cbom cbom.cdx.json</code> writes CycloneDX 1.7 (add <code>--version-cbom 1.6</code> for the previous one); only file and line, never code.</li>
+<li><strong>Check that nobody changed the proof:</strong> <code>pqc-scan verificar reports.zip</code> (or the folder from <code>pqc-scan app</code>) works without internet and your accountant or an auditor can run it too; it says whether the files match the manifest or which file changed, and which rule version it was scanned with. It does not prove who made them (anyone who holds the folder can change both files and manifest; proving origin takes a signature) and it is not a certification. If your auditor <strong>expects</strong> a signature, use <code>pqc-scan verificar --exigir-firma reports.zip</code>: with no signature, an invalid one, or one that could not be checked (e.g. ML-DSA without liboqs installed) it exits non-zero. It is off by default.</li>
+<li><strong>Service mesh:</strong> <code>pqc-scan arreglar malla FILE</code> proposes (Istio and Consul Connect) putting X25519MLKEM768 first in the curve list, with a diff, a copy and undo.</li>
+<li><strong>In English:</strong> <code>pqc-scan --idioma en codigo .</code> (or <code>PQC_IDIOMA=en</code>) puts the help, the errors, the warnings and what <code>arreglar</code> says in English; the JSON and the rule ids do not change.</li></ol></section>
+<section id="sysadmin"><h2>I am a systems administrator</h2>
+<ol><li><strong>Check one of your domains:</strong><pre class="card"><code>pqc-scan dominio example.com</code></pre>Only your own domains or with the owner's permission. With <code>--web</code> it makes a single HEAD request over HTTPS and with <code>--correo</code> it checks the mail servers (only EHLO and STARTTLS). With <code>--dns</code> it also checks DNSSEC.</li>
+<li><strong>Check several servers:</strong> <code>pqc-scan red --lista servers.txt --reanudar .pqc/red-lista</code> (picks up where it stopped; with a pause between connections; only the ones you type).</li>
+<li><strong>Fix the configuration:</strong> <code>pqc-scan arreglar tls</code>, <code>pqc-scan arreglar ssh</code> and <code>pqc-scan arreglar java</code>, <code>pqc-scan arreglar vpn</code> and <code>pqc-scan arreglar pendientes</code> (one by one, with diff, backup and undo).</li>
+<li><strong>Services with direct TLS:</strong> <code>pqc-scan red broker.example.com:8883</code> checks MQTT (also AMQP on 5671, Kafka on 9093 and gRPC); it never sends a username or password.</li>
+<li><strong>Schedule:</strong> run a periodic check in your CI (example in <code>ci/revision-diaria.yml</code>) and save the result with <code>--historial</code>; <code>pqc-scan avance</code> shows what improved.</li>
+<li><strong>Build the list from your inventory:</strong> <code>pqc-scan red --desde inventario.ini</code> (also your <code>~/.ssh/config</code> or <code>known_hosts</code>) writes a CSV without connecting to anything; you review it and then run <code>pqc-scan red --lista lista-red.csv --confirmar-objetivos</code>.</li>
+<li><strong>Your to-do list:</strong> <code>pqc-scan tareas listar</code> shows the reds and yellows as tasks with a status, an owner and a date; <code>pqc-scan tareas cambiar</code> updates them and <code>pqc-scan tareas csv</code> opens them in Excel. The dashboard (<code>pqc-scan app</code>) shows «My to-do list» (the first 25; with more, it says «Showing 25 of N» and links to <code>tareas.html</code>) and includes <code>cuestionario.html</code>, which an expert should review before it is sent. In <code>tareas.html</code> and in the dashboard you can pick an owner and tick «Only overdue»; the CSV always has every row.</li>
+<li><strong>Security questionnaire:</strong> <code>pqc-scan cuestionario resultado.json --html cuestionario.html</code> answers a customer's or insurer's encryption questions with data; it is an inventory and a plan, not a promise of compliance.</li>
+<li><strong>Kubernetes without connecting:</strong> <code>pqc-scan red --desde ~/.kube/config</code> lists the servers and checks the certificates in the file; it never reads private keys, tokens or passwords. A <code>certificate-authority</code> or <code>client-certificate</code> path is read only if it is inside the kubeconfig's folder (<code>--raiz FOLDER</code> picks another one); if the cluster has <code>insecure-skip-tls-verify: true</code>, the rule <code>PQC-K8S-001</code> warns you and gives the fix. Your AI can ask for the same with the connector's <code>inventario_sin_red</code> tool (read-only). The owner summary (<code>pqc-scan resumen</code>) counts what was seen in «Servers and keys seen without connecting».</li>
+<li><strong>Python, Node and Java dependencies:</strong> <code>pqc-scan arreglar dependencias requirements.txt</code> (or <code>package.json</code>, <code>pom.xml</code>, <code>build.gradle</code>) proposes the change as a diff; it only changes what has a source and does not run pip, npm, mvn or gradle. It also reads <code>libs.versions.toml</code> and Gradle variables; <code>arreglar pendientes</code> and <code>arreglar plan</code> include them. It also covers NuGet (<code>*.csproj</code>, <code>packages.config</code>) and Cargo (<code>Cargo.toml</code>): only C# BouncyCastle and rustls with a plain version are proposed, with a diff and a copy; it does not run dotnet, nuget or cargo. Gradle variables are also looked up in the root build and in <code>buildSrc</code>. For Gradle, <code>arreglar</code> changes BouncyCastle where the version is written (<code>libs.versions.toml</code>, <code>gradle.properties</code> or <code>ext</code>), with a diff and a copy; if another library uses the same variable, it stays as guidance.</li>
+<li><strong>Import an nmap scan you already ran:</strong> <code>pqc-scan red --desde-nmap output.xml</code> takes the servers from the XML (it never runs nmap) and checks them with a pause and confirmation.</li>
+<li><strong>Group-by-group probe:</strong> <code>pqc-scan red server.example.com</code> now records which post-quantum groups the server accepts, which it rejects and which it prefers (one hello per group; it does not complete the connection or send data).</li>
+<li><strong>SSH host keys:</strong> <code>pqc-scan arreglar ssh sshd_config --llaves-host</code> only gives the guide to generate the new key and warn your clients; it generates nothing.</li></ol></section>
+<section id="aviso"><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

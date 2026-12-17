@@ -1,0 +1,22 @@
+# Receta integrada (O-050). Licencia de esta receta: MIT. Nota guiada: no cambia código.
+id = "node-crypto-generatekeypair-nota"
+titulo_es = "Node crypto: nota guiada en generateKeyPair/generateKeyPairSync('rsa' | 'ec')"
+titulo_en = "Node crypto: guided note on generateKeyPair/generateKeyPairSync('rsa' | 'ec')"
+descripcion_es = "Antepone una nota a cada generateKeyPair( o generateKeyPairSync( con 'rsa', 'rsa-pss' o 'ec'. NO cambia código ni genera llaves. La documentación de Node (nodejs.org/api/crypto.html, leída 2026-12-17) lista los tipos de llave 'ml-dsa-65' y 'ml-kem-768'; desde qué versión de Node y con qué OpenSSL funcionan está POR CONFIRMAR, y sus opciones y formatos son distintos a los de RSA, así que el cambio no es de una palabra: la nota manda a verificarlo en tu versión."
+descripcion_en = "Adds a note above every generateKeyPair( or generateKeyPairSync( call with 'rsa', 'rsa-pss' or 'ec'. It changes NO code and generates no keys. The Node documentation (nodejs.org/api/crypto.html, read 2026-12-17) lists the key types 'ml-dsa-65' and 'ml-kem-768'; since which Node version and with which OpenSSL they work is TO BE CONFIRMED, and their options and formats differ from RSA's, so the change is not one word: the note sends you to verify it on your version."
+licencia = "MIT"
+extensiones = [".js", ".mjs", ".cjs", ".ts"]
+buscar = '^(?!\s*(?://|\*|/\*))[^/]*\bgenerateKeyPair(?:Sync)?\(\s*[\x27"](?:rsa|rsa-pss|ec)[\x27"]'
+nota_es = "Llave RSA/EC: no es postcuántica. La documentación de Node lista 'ml-dsa-65' (firmar) y 'ml-kem-768' (acordar llave); confirma si tu versión de Node los trae y cambia opciones y formatos. No cambies llaves existentes sin plan de rotación."
+nota_en = "RSA/EC key: not post-quantum. The Node documentation lists 'ml-dsa-65' (signing) and 'ml-kem-768' (key agreement); confirm your Node version has them and that options and formats change. Do not replace existing keys without a rotation plan."
+comentario = "//"
+aviso_es = "Solo se agregaron comentarios. No se generó ni se rotó ninguna llave."
+aviso_en = "Only comments were added. No key was generated or rotated."
+
+[[ejemplo]]
+antes = "const { generateKeyPairSync } = require('crypto');\nconst par = generateKeyPairSync('rsa', { modulusLength: 2048 });\n"
+despues = "const { generateKeyPairSync } = require('crypto');\n// TEPANTLI-NOTA node-crypto-generatekeypair-nota: Llave RSA/EC: no es postcuántica. La documentación de Node lista 'ml-dsa-65' (firmar) y 'ml-kem-768' (acordar llave); confirma si tu versión de Node los trae y cambia opciones y formatos. No cambies llaves existentes sin plan de rotación.\nconst par = generateKeyPairSync('rsa', { modulusLength: 2048 });\n"
+
+[[ejemplo]]
+antes = "// crypto.generateKeyPair('ec', {})\n"
+despues = "// crypto.generateKeyPair('ec', {})\n"

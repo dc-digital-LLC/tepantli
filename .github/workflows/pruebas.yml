@@ -1,0 +1,100 @@
+# Corre las pruebas del escáner. En cada push y pull request: solo Linux (ubuntu, Python 3.10 y 3.13).
+# Windows y macOS SOLO a mano (workflow_dispatch, opción «otros»), con un solo Python (3.12) y tope de 30 min:
+# en un repo privado cada minuto de Windows cuenta x2 y de macOS x10 (O-040/O-044). Se corren antes de publicar.
+# Solo lee el repositorio. Las pruebas no usan red; solo pip, para instalar las dependencias.
+name: pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      otros:
+        description: "Sistemas extra (cuestan minutos: Windows x2, macOS x10). «ninguno» corre solo Linux."
+        type: choice
+        default: ninguno
+        options: [ninguno, windows, macos, ambos]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Pruebas (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.os == 'ubuntu-latest' && 20 || 30 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.otros == 'windows' && '[{"os":"windows-latest","python":"3.12"}]' || inputs.otros == 'macos' && '[{"os":"macos-latest","python":"3.12"}]' || inputs.otros == 'ambos' && '[{"os":"windows-latest","python":"3.12"},{"os":"macos-latest","python":"3.12"}]' || '[{"os":"ubuntu-latest","python":"3.10"},{"os":"ubuntu-latest","python":"3.13"}]') }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Construir la rueda
+        run: |
+          python -m pip install --quiet --disable-pip-version-check "build==1.6.1"
+          python -m build escaner --wheel --outdir dist
+      - name: Dejar cryptography y setuptools en el Python base (para la prueba de los 5 minutos)
+        # instalar.sh crea su entorno con el `python3` del PATH y --system-site-packages, sin red:
+        # ese Python base necesita ya tener cryptography. Se instala antes del entorno limpio.
+        run: |
+          python -m pip install --quiet --disable-pip-version-check "cryptography==51.0.1" "setuptools==84.2.1" "wheel==0.48.0"
+      - name: Instalar la rueda en un entorno limpio
+        run: |
+          python -m venv "$RUNNER_TEMP/limpio"
+          if [ -d "$RUNNER_TEMP/limpio/Scripts" ]; then BIN="$RUNNER_TEMP/limpio/Scripts"; else BIN="$RUNNER_TEMP/limpio/bin"; fi
+          echo "BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN/python" -m pip install --quiet --disable-pip-version-check dist/*.whl "pytest==9.2.0" "pytest-timeout==2.4.0" "pyyaml==6.0.5" "setuptools==84.2.1" "wheel==0.48.0"
+      - name: Correr la suite
+        run: |
+          cd escaner
+          # -v solo en Windows y macOS: así, aunque se cancele el trabajo, el log dice qué prueba se colgó y cuáles fallaron.
+          # faulthandler_timeout=300: una prueba colgada vuelca su traza a los 5 min.
+          if [ "$RUNNER_OS" = "Linux" ]; then V="-q"; else V="-v"; fi
+          # pytest-timeout (MIT, solo de CI, no va en el paquete): 300 s por prueba. En Windows no hay señales, así que
+          # usa el método thread (vuelca las trazas de todos los hilos y termina el proceso); en Linux y macOS, la
+          # señal: solo falla esa prueba y la corrida sigue hasta el resumen.
+          if [ "$RUNNER_OS" = "Windows" ]; then M=thread; else M=signal; fi
+          PYTHONPATH=. "$BIN/python" -m pytest $V -rfEs --tb=short --durations=15 -o faulthandler_timeout=300 --timeout=300 --timeout-method=$M
+      - name: Escanear la demo con la rueda instalada
+        run: |
+          "$BIN/pqc-scan" codigo pruebas/demo/tienda || test $? -eq 1   # 1 = hay hallazgos rojos; la demo los trae a propósito
+
+  windows-instalar:
+    name: instalar.ps1 en Windows
+    # Solo a mano, con «otros» = windows o ambos (Windows cuenta x2 en minutos de Actions; O-044).
+    if: github.event_name == 'workflow_dispatch' && (inputs.otros == 'windows' || inputs.otros == 'ambos')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Correr instalar.ps1 y medir el tiempo
+        shell: pwsh
+        env:
+          PQC_VENV: ${{ runner.temp }}\pqc-scan-venv
+          PQC_SIN_PIPX: "1"
+        run: |
+          $t0 = Get-Date
+          $salida = & powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Ruta pruebas\demo\tienda 2>&1 | Out-String
+          $codigo = $LASTEXITCODE
+          $seg = ((Get-Date) - $t0).TotalSeconds
+          Write-Host $salida
+          Write-Host "Tardo $seg s"
+          if ($codigo -ne 0) { throw "instalar.ps1 salio con $codigo" }
+          if ($seg -ge 300) { throw "tardo $seg s; la promesa es menos de 5 minutos" }
+          if ($salida -notmatch 'Sem.foro: (ROJO|AMARILLO|VERDE)') { throw 'no se ve el semaforo en la salida' }
+          if ($salida -notmatch 'PQC-RSA-001') { throw 'no se ve el hallazgo esperado de la demo' }
+          if (-not (Test-Path (Join-Path $env:PQC_VENV 'Scripts\pqc-scan.exe'))) { throw 'no quedo pqc-scan.exe' }

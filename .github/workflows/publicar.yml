@@ -1,0 +1,93 @@
+# Sube el paquete `tepantli` a PyPI cuando se crea una etiqueta vX.Y.Z.
+# Usa Trusted Publishing de PyPI: GitHub entrega una identidad de un solo uso (OIDC)
+# y PyPI la cambia por un permiso que dura minutos. No hay contraseñas ni tokens
+# guardados en el repositorio ni en sus secretos.
+# Requisito (lo hace el titular en pypi.org): publisher pendiente para el proyecto
+# `tepantli` con este repositorio, el workflow `publicar.yml` y el entorno `pypi`.
+# S52-03: dos trabajos. `construir` corre las pruebas y arma el paquete SIN permiso de identidad (id-token); `publicar`
+# tiene `id-token: write` pero no baja ni corre código del repo: solo toma el paquete ya construido y lo sube.
+# Recomendado en GitHub (lo hace el titular): entorno `pypi` con revisor obligatorio y regla de etiquetas `v*`.
+name: publicar
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  construir:
+    name: Probar y construir
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read          # sin id-token: aquí corren las pruebas y las dependencias de CI
+    outputs:
+      sumas: ${{ steps.sumas.outputs.sumas }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Revisar que el commit de la etiqueta está en main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::El commit de la etiqueta $GITHUB_REF_NAME no está en main: no se publica."; exit 1
+          fi
+      - name: Revisar que la etiqueta coincide con la versión
+        run: |
+          version=$(python3 -c "import tomllib;print(tomllib.load(open('escaner/pyproject.toml','rb'))['project']['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con la versión $version de escaner/pyproject.toml"; exit 1
+          fi
+      - name: Probar
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet "pytest==9.2.0" "pyyaml==6.0.5" "cryptography==51.0.1"
+          cd escaner && PYTHONPATH=. ../.venv/bin/python -m pytest -q
+      - name: Construir y revisar el paquete
+        run: |
+          python3 -m pip install --quiet "build==1.6.1" "twine==7.0.0"
+          python3 -m build escaner --outdir dist
+          python3 -m twine check --strict dist/*
+      - name: Anotar las sumas del paquete
+        id: sumas
+        run: echo "sumas=$(cd dist && sha256sum -- * | base64 -w0)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+
+  publicar:
+    name: Subir a PyPI
+    needs: construir
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # solo para pedir la identidad OIDC que PyPI acepta
+      actions: read     # solo para bajar el paquete de esta misma corrida (sin acción nueva: `gh run download`)
+    steps:
+      - name: Bajar el paquete que construyó el trabajo anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMAS: ${{ needs.construir.outputs.sumas }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name dist --dir dist
+          # el paquete tiene que ser el mismo que se probó: las sumas se comparan con las que anotó `construir`
+          (cd dist && echo "$SUMAS" | base64 -d | sha256sum -c --strict -)
+          test "$(ls dist | wc -l)" = "$(echo "$SUMAS" | base64 -d | wc -l)"
+      - name: Subir con Trusted Publishing
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet "twine==7.0.0"
+          aud=$(curl -fsS https://pypi.org/_/oidc/audience | python3 -c "import json,sys;print(json.load(sys.stdin)['audience'])")
+          oidc=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$aud" | python3 -c "import json,sys;print(json.load(sys.stdin)['value'])")
+          tok=$(python3 -c "import json,sys;print(json.dumps({'token':sys.argv[1]}))" "$oidc" | curl -fsS -X POST https://pypi.org/_/oidc/mint-token -H "Content-Type: application/json" -d @- | python3 -c "import json,sys;print(json.load(sys.stdin)['token'])")
+          echo "::add-mask::$tok"
+          TWINE_USERNAME=__token__ TWINE_PASSWORD="$tok" python3 -m twine upload --non-interactive dist/*

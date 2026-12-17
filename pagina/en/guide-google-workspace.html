@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>If your company uses Google Workspace | Tepantli</title>
+<meta name="description" content="Short guide for the owner: what to check, what to ask the provider and what pqc-scan does for you.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../guia-google-workspace.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>If your company uses Google Workspace</h1><p class="lead">What to check and what to ask, in plain words. Your code never leaves your computer.</p></section>
+<section id="s1"><h2>What to check</h2><ul><li>Google says that google.com and *.googleapis.com already use ML-KEM in hybrid mode (Google Cloud roadmap).</li><li>For Gmail there is no confirmation: what we read from Google about Gmail encryption does not mention post-quantum groups.</li><li>Google lists, with no date, enabling post-quantum cryptography for Workspace client-side encryption (CSE) and external key managers (EKM).</li></ul></section><section id="s2"><h2>What to ask the provider</h2><p>Write to Google (or to your Workspace reseller) with this question from our provider data:</p><blockquote class="card" data-proveedor="google-workspace">Hello, we use Google Workspace. Does Gmail (SMTP, IMAP and web) already negotiate TLS with hybrid X25519MLKEM768 key exchange with external servers and with our clients, and will there be a date for client-side encryption (CSE) with post-quantum cryptography? Thank you very much.</blockquote><p>Provider data as of 2026-12-13.</p></section><section id="s3"><h2>What pqc-scan does for you</h2><ul><li><code>pqc-scan dominio TUDOMINIO.com --correo</code>: checks your domain's mail servers (EHLO and STARTTLS only, at most 3) and says whether they offer the hybrid exchange.</li><li><code>pqc-scan guia-proveedores</code>: the printable guide to what to ask each type of provider.</li><li><code>pqc-scan seguimiento listar</code>: tracks who answered and who did not.</li><li>It only checks domains that are yours or that you have permission to check.</li></ul></section><section id="s4"><h2>What is still to be confirmed</h2><ul><li>Whether Gmail offers the hybrid exchange today: to be confirmed.</li><li>The date of client-side encryption with post-quantum cryptography: to be confirmed.</li></ul></section>
+<section id="aviso"><p>Other guides: <a href="guide-windows.html">If your company uses Windows</a> · <a href="guide-microsoft-365.html">If your company uses Microsoft 365</a> · <a href="guide-phones.html">If your company uses iPhone and Android</a> · <a href="guide-bank.html">If your company works with a Mexican bank</a> · <a href="guide-efirma.html">If you invoice with the e.firma</a></p><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

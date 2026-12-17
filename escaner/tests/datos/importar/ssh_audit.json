@@ -1,0 +1,4 @@
+{"banner": {"raw": "SSH-2.0-OpenSSH_9.6", "protocol": "2.0", "software": "OpenSSH_9.6"}, "target": "203.0.113.12:22",
+ "kex": [{"algorithm": "curve25519-sha256", "notes": {}}, {"algorithm": "diffie-hellman-group14-sha1", "notes": {"fail": ["weak"]}}],
+ "key": [{"algorithm": "ssh-ed25519", "notes": {}}, {"algorithm": "rsa-sha2-512", "keysize": 3072, "notes": {}}],
+ "enc": [], "mac": []}

@@ -1,0 +1,6 @@
+# El sdist lleva el código, README, LICENSE y NOTICE; no las pruebas (algunas usan
+# datos internos) ni archivos de trabajo.
+prune tests
+prune pqc_scan.egg-info
+prune tepantli.egg-info
+global-exclude *.pyc __pycache__ *.pyz

@@ -1,0 +1,20 @@
+# Receta integrada (R27.3, O-050). Licencia de esta receta: MIT.
+id = "py-hashlib-sha1-md5"
+titulo_es = "Python: hashlib.sha1( y hashlib.md5( pasan a hashlib.sha256("
+titulo_en = "Python: hashlib.sha1( and hashlib.md5( become hashlib.sha256("
+descripcion_es = "Cambia las llamadas directas a hashlib.sha1( y hashlib.md5( por hashlib.sha256(. Las líneas con usedforsecurity=False (sumas de verificación que no protegen nada) no se tocan. No cubre hashlib.new(\"md5\"), `from hashlib import md5` ni hmac."
+descripcion_en = "Changes direct calls to hashlib.sha1( and hashlib.md5( into hashlib.sha256(. Lines with usedforsecurity=False (checksums that protect nothing) are left alone. It does not cover hashlib.new(\"md5\"), `from hashlib import md5` or hmac."
+licencia = "MIT"
+extensiones = [".py", ".pyw"]
+buscar = '\bhashlib\.(?:sha1|md5)\((?![^)\n]*usedforsecurity\s*=\s*False)'
+reemplazar = "hashlib.sha256("
+aviso_es = "El resumen cambia de largo (SHA-256 mide 64 caracteres en hexadecimal): si guardas resúmenes en una base de datos, los comparas con los de otro sistema o los usas como nombre de archivo, hay que migrarlos también. Revisa los cambios y corre tus pruebas."
+aviso_en = "The digest length changes (SHA-256 is 64 hex characters): if you store digests in a database, compare them with another system's or use them as file names, they must be migrated too. Review the changes and run your tests."
+
+[[ejemplo]]
+antes = "h = hashlib.sha1(data).hexdigest()\nm = hashlib.md5(b'x')\n"
+despues = "h = hashlib.sha256(data).hexdigest()\nm = hashlib.sha256(b'x')\n"
+
+[[ejemplo]]
+antes = "c = hashlib.md5(blob, usedforsecurity=False)\n"
+despues = "c = hashlib.md5(blob, usedforsecurity=False)\n"

@@ -1,0 +1,22 @@
+# Receta integrada (O-050). Licencia de esta receta: MIT. Nota guiada: no cambia código.
+id = "py-cryptography-rsa-ec-nota"
+titulo_es = "Python cryptography: nota guiada en rsa/ec.generate_private_key("
+titulo_en = "Python cryptography: guided note on rsa/ec.generate_private_key("
+descripcion_es = "Antepone una nota de comentario a cada rsa.generate_private_key( y ec.generate_private_key( (llaves RSA y de curva elíptica, que no son postcuánticas). NO cambia código, NO genera ni rota llaves: en esta receta no hay un reemplazo PQC confirmado dentro de cryptography (por confirmar en tu versión, sin fuente leída esta ronda), así que solo marca el lugar y dice qué decidir: firmar (ML-DSA), acordar llave o cifrar (ML-KEM) o un modo híbrido clásico+PQC con una biblioteca que tú apruebes."
+descripcion_en = "Adds a comment note above every rsa.generate_private_key( and ec.generate_private_key( (RSA and elliptic-curve keys, which are not post-quantum). It changes NO code and generates or rotates NO keys: this recipe has no confirmed PQC replacement inside cryptography (to be confirmed for your version, no source read this round), so it only marks the spot and says what to decide: signing (ML-DSA), key agreement or encryption (ML-KEM), or a classical+PQC hybrid with a library you approve."
+licencia = "MIT"
+extensiones = [".py", ".pyw"]
+buscar = '^(?!\s*#)[^#]*\b(?:rsa|ec)\.generate_private_key\('
+nota_es = "Llave RSA/EC: no es postcuántica. Decide el uso (firmar: ML-DSA; acordar llave o cifrar: ML-KEM; o híbrido) y confirma qué biblioteca lo ofrece. No generes ni cambies llaves existentes sin plan de rotación."
+nota_en = "RSA/EC key: not post-quantum. Decide the use (signing: ML-DSA; key agreement or encryption: ML-KEM; or hybrid) and confirm which library offers it. Do not generate or replace existing keys without a rotation plan."
+comentario = "#"
+aviso_es = "Solo se agregaron comentarios. El código sigue usando RSA/EC hasta que lo cambies tú, con tus pruebas y la rotación de llaves planeada."
+aviso_en = "Only comments were added. The code still uses RSA/EC until you change it yourself, with your tests and a planned key rotation."
+
+[[ejemplo]]
+antes = "from cryptography.hazmat.primitives.asymmetric import rsa\n\ndef nueva():\n    return rsa.generate_private_key(public_exponent=65537, key_size=2048)\n"
+despues = "from cryptography.hazmat.primitives.asymmetric import rsa\n\ndef nueva():\n    # TEPANTLI-NOTA py-cryptography-rsa-ec-nota: Llave RSA/EC: no es postcuántica. Decide el uso (firmar: ML-DSA; acordar llave o cifrar: ML-KEM; o híbrido) y confirma qué biblioteca lo ofrece. No generes ni cambies llaves existentes sin plan de rotación.\n    return rsa.generate_private_key(public_exponent=65537, key_size=2048)\n"
+
+[[ejemplo]]
+antes = "# ec.generate_private_key(ec.SECP256R1()) ya no se usa\n"
+despues = "# ec.generate_private_key(ec.SECP256R1()) ya no se usa\n"

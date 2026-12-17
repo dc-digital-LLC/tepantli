@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.pqc/
+panel-tepantli.html
+pqc.json
+build/
+dist/
+*.pyz

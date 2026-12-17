@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>If your company uses Windows | Tepantli</title>
+<meta name="description" content="Short guide for the owner: what to check, what to ask the provider and what pqc-scan does for you.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../guia-windows.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>If your company uses Windows</h1><p class="lead">What to check and what to ask, in plain words. Your code never leaves your computer.</p></section>
+<section id="s1"><h2>What to check</h2><ul><li>Windows 11 24H2 or later and Windows Server 2025 already know how to use the post-quantum hybrid key exchange (X25519MLKEM768) in TLS, but it ships turned off and only works with TLS 1.3.</li><li>It is turned on with a group policy or PowerShell commands that your systems administrator runs; it does not turn on by itself.</li><li>Write down which computers and servers have those Windows versions and which do not.</li></ul></section><section id="s2"><h2>What to ask the provider</h2><p>Ask your systems administrator or your support company, in writing: “Which servers have Windows 11 24H2 or later or Windows Server 2025, who decides to turn on the hybrid exchange, and do we test it on a test server before?” This question is ours; it does not come from the provider data.</p><p>If your servers are in Azure, use this question from our provider data:</p><blockquote class="card" data-proveedor="azure">Hello, we use Microsoft Azure. In which of your services is TLS with hybrid key exchange (for example X25519MLKEM768) available, and what do we need to update on our side to use it? Thanks.</blockquote><p>Provider data as of 2026-12-13.</p></section><section id="s3"><h2>What pqc-scan does for you</h2><ul><li><code>pqc-scan arreglar iis</code>: a text guide for IIS and Windows; it does not touch the registry or IIS.</li><li><code>pqc-scan red SERVIDOR:443</code>: checks from the outside whether one of your servers already offers the hybrid group.</li><li><code>pqc-scan codigo .</code>: reads Schannel .reg files and warns about old protocols (rules PQC-SCH-*).</li><li>It never changes anything on its own: it shows and you decide.</li></ul></section><section id="s4"><h2>What is still to be confirmed</h2><ul><li>Exactly which 2026 updates are needed: to be confirmed (Microsoft's pages do not agree on the number).</li><li>Other Windows versions: to be confirmed; there is no confirmed source.</li></ul></section>
+<section id="aviso"><p>Other guides: <a href="guide-google-workspace.html">If your company uses Google Workspace</a> · <a href="guide-microsoft-365.html">If your company uses Microsoft 365</a> · <a href="guide-phones.html">If your company uses iPhone and Android</a> · <a href="guide-bank.html">If your company works with a Mexican bank</a> · <a href="guide-efirma.html">If you invoice with the e.firma</a></p><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "herramienta": "pqc-scan",
+  "version": "0.1.0",
+  "fecha": "2026-12-15T12:00:00+00:00",
+  "tipo": "red",
+  "objetivo": "127.0.0.1 (laboratorio de la demo)",
+  "resumen": {
+    "verde": 4,
+    "amarillo": 1,
+    "rojo": 0,
+    "semaforo": "amarillo",
+    "total": 5
+  },
+  "hallazgos": [
+    {
+      "regla": "PQC-TLS-KEX-001",
+      "nivel": "verde",
+      "categoria": "tls",
+      "algoritmo": "X25519MLKEM768",
+      "explicacion_es": "El servidor acepta el intercambio híbrido X25519MLKEM768 (postcuántico).",
+      "arreglo_es": "Nada que hacer.",
+      "explicacion_en": "The server accepts the hybrid X25519MLKEM768 key exchange.",
+      "arreglo_en": "Nothing to do.",
+      "objetivo": "127.0.0.1:8443",
+      "evidencia": {
+        "version": "TLSv1.3",
+        "cifrado": "TLS_AES_256_GCM_SHA384",
+        "bits_cifrado": 256,
+        "sonda": "el servidor eligió X25519MLKEM768",
+        "grupo": "X25519MLKEM768",
+        "grupo_codigo": "0x11EC",
+        "grupo_tipo": "hibrido"
+      }
+    },
+    {
+      "regla": "PQC-CERT-PQ-001",
+      "nivel": "verde",
+      "categoria": "certificado",
+      "algoritmo": "ML-DSA-65",
+      "explicacion_es": "El certificado usa ML-DSA-65, una firma postcuántica de NIST.",
+      "arreglo_es": "Nada que hacer. Verifica que tus clientes y tu autoridad certificadora lo soporten.",
+      "explicacion_en": "The certificate uses ML-DSA-65, a NIST post-quantum signature.",
+      "arreglo_en": "Nothing to do. Check that your clients and CA support it.",
+      "objetivo": "127.0.0.1:8443",
+      "evidencia": {
+        "posicion": "hoja",
+        "oid_llave": "2.16.840.1.101.3.4.3.18",
+        "oid_firma": "2.16.840.1.101.3.4.3.18",
+        "familia_llave": "pq",
+        "firma_postcuantica": true,
+        "sujeto": "CN=localhost",
+        "emisor": "CN=Tepantli laboratorio CA (solo prueba)",
+        "algoritmo_firma": "ML-DSA-65",
+        "vence": "2026-12-16T12:00:00+00:00",
+        "eslabon": 0,
+        "laboratorio": true
+      }
+    },
+    {
+      "regla": "PQC-CERT-PQ-001",
+      "nivel": "verde",
+      "categoria": "certificado",
+      "algoritmo": "ML-DSA-65",
+      "explicacion_es": "El certificado (raíz) usa ML-DSA-65, una firma postcuántica de NIST.",
+      "arreglo_es": "Nada que hacer. Verifica que tus clientes y tu autoridad certificadora lo soporten.",
+      "explicacion_en": "The certificate (root) uses ML-DSA-65, a NIST post-quantum signature.",
+      "arreglo_en": "Nothing to do. Check that your clients and CA support it.",
+      "objetivo": "127.0.0.1:8443",
+      "evidencia": {
+        "posicion": "raiz",
+        "oid_llave": "2.16.840.1.101.3.4.3.18",
+        "oid_firma": "2.16.840.1.101.3.4.3.18",
+        "familia_llave": "pq",
+        "firma_postcuantica": true,
+        "sujeto": "CN=Tepantli laboratorio CA (solo prueba)",
+        "emisor": "CN=Tepantli laboratorio CA (solo prueba)",
+        "algoritmo_firma": "ML-DSA-65",
+        "vence": "2026-12-16T12:00:00+00:00",
+        "eslabon": 1,
+        "laboratorio": true
+      }
+    },
+    {
+      "regla": "PQC-SSH-KEX-001",
+      "nivel": "verde",
+      "categoria": "ssh",
+      "algoritmo": "mlkem768x25519-sha256",
+      "explicacion_es": "El servidor SSH ofrece intercambio postcuántico híbrido: mlkem768x25519-sha256.",
+      "arreglo_es": "Nada que hacer. Asegura que sea el primero de la lista.",
+      "explicacion_en": "The SSH server offers hybrid post-quantum key exchange: mlkem768x25519-sha256.",
+      "arreglo_en": "Nothing to do. Make sure it is first in the list.",
+      "objetivo": "127.0.0.1:2222",
+      "evidencia": {
+        "banner": "SSH-2.0-Tepantli_demo_saludo_de_prueba",
+        "clasificacion_kex": {
+          "mlkem768x25519-sha256": {
+            "pq": "hibrido",
+            "nist": 3
+          }
+        },
+        "clasificacion_host_key": {
+          "ssh-ed25519": {
+            "pq": "no_pq"
+          }
+        },
+        "kex": [
+          "mlkem768x25519-sha256"
+        ]
+      }
+    },
+    {
+      "regla": "PQC-SSH-HOSTKEY-003",
+      "nivel": "amarillo",
+      "categoria": "ssh",
+      "algoritmo": "ssh-ed25519",
+      "explicacion_es": "El servidor ofrece intercambio híbrido, pero solo llaves de host clásicas (ssh-ed25519). Lo que se envía queda protegido; la autenticación del servidor no: una computadora cuántica podría falsificarlo.",
+      "arreglo_es": "Con OpenSSH 10.6+ agrega una llave `mldsa44-ed25519` (tú la generas: `ssh-keygen -t mldsa44-ed25519 -f /etc/ssh/ssh_host_mldsa44_ed25519_key -N \"\"`), déjala junto a la clásica y avisa a tus clientes del cambio de huella (known_hosts).",
+      "explicacion_en": "The server offers hybrid key exchange but only classical host keys (ssh-ed25519). Traffic is protected; server authentication is not: a quantum computer could impersonate the server.",
+      "arreglo_en": "With OpenSSH 10.6+ add an `mldsa44-ed25519` host key (you generate it) next to the classical one and tell your clients about the new fingerprint (known_hosts).",
+      "objetivo": "127.0.0.1:2222",
+      "evidencia": {
+        "banner": "SSH-2.0-Tepantli_demo_saludo_de_prueba",
+        "clasificacion_kex": {
+          "mlkem768x25519-sha256": {
+            "pq": "hibrido",
+            "nist": 3
+          }
+        },
+        "clasificacion_host_key": {
+          "ssh-ed25519": {
+            "pq": "no_pq"
+          }
+        },
+        "host_key": [
+          "ssh-ed25519"
+        ],
+        "kex": [
+          "mlkem768x25519-sha256"
+        ]
+      }
+    }
+  ],
+  "laboratorio": {
+    "origen_es": "Resultado guardado del laboratorio local (127.0.0.1). TLS: servidor real `openssl s_server` con OpenSSL 3.5, X25519MLKEM768 y certificado de PRUEBA ML-DSA-65. SSH: saludo de prueba de la demo (no es OpenSSH) con los algoritmos de sshd_config de la tienda. Puertos y fechas fijados para la muestra.",
+    "origen_en": "Saved result from the local lab (127.0.0.1). TLS: a real `openssl s_server` with OpenSSL 3.5, X25519MLKEM768 and a TEST ML-DSA-65 certificate. SSH: the demo's test greeting (not OpenSSH) with the shop's sshd_config algorithms. Ports and dates fixed for the sample.",
+    "openssl": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+    "modo_openssl": "nativo",
+    "revision_tls": "completo",
+    "ssh": "saludo de prueba (no es OpenSSH)"
+  }
+}

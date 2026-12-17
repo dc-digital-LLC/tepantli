@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Frequently asked questions | Tepantli</title>
+<meta name="description" content="Plain answers about the quantum threat, privacy and what the scanner does.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../preguntas.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>Frequently asked questions</h1><p class="lead">Your code never leaves your computer.</p></section><section id="faq"><details><summary>What is a quantum computer and why does it matter today?</summary><p>It is a kind of computer that, once large enough, could solve the math problems that protect RSA and elliptic curves today. Nobody knows when that will be.</p><p>It matters now because of <strong>harvest now, decrypt later</strong>: someone can copy your encrypted data today and open it when that computer exists. If your data must stay secret for many years, the risk has already started.</p></details><details><summary>Does my code leave my computer?</summary><p>No. The scanner runs on your computer or your own server, and by default it sends nothing to the internet. If you ever connect an app account, only a summary leaves (algorithm, file, line and risk level), never the code.</p></details><details><summary>Does the first scan change anything?</summary><p>No. It only looks and tells you where old cryptography is. You decide on the changes, and if you use your AI, it makes them with your permission.</p></details><details><summary>What are ML-KEM and ML-DSA?</summary><p>They are the new locks that NIST (the US standards agency) standardized for the quantum era. <strong>ML-KEM</strong> agrees on keys in secret (it replaces RSA and Diffie-Hellman in connections). <strong>ML-DSA</strong> is for signatures (it replaces RSA and elliptic-curve signatures). <strong>SLH-DSA</strong> is another, more conservative signature.</p></details><details><summary>What about my PAC, e.firma and bank (Mexico)?</summary><p>Your security also depends on them, and you do not control their change. The app reviews them and tells you what to ask each one (for example, whether their site already accepts post-quantum connections and what their plan is). Meanwhile you do not have to change your e.firma: that decision belongs to the SAT.</p></details><details><summary>By when do I need to change?</summary><p>According to NIST IR 8547, RSA, ECDSA, EdDSA, Diffie-Hellman and ECDH become deprecated after 2030 and disallowed after 2035. These dates are for the US government, but providers follow them as a reference. Source: NIST IR 8547, csrc.nist.gov/pubs/ir/8547/final.</p></details><details><summary>Does this certify me?</summary><p>No. It is an inventory and a migration plan, not a certification or a guarantee of legal compliance. No report claims that until a security expert signs it.</p></details><details><summary>How long does it take?</summary><p>One command and under 5 minutes to see your first real result. Today installation is done from the repository; the one-line command will arrive once the project is published.</p></details><details><summary>Do I need to be an expert?</summary><p>No. The owner summary is in plain words, and the developer can use their AI to make the changes (see the <a href="with-your-ai.html">With your AI guide</a>).</p></details></section>
+<section id="aviso"><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

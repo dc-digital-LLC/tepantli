@@ -1,0 +1,22 @@
+# Receta integrada (O-050). Licencia de esta receta: MIT. Nota guiada: no cambia código.
+id = "java-keypairgenerator-rsa-ec-nota"
+titulo_es = "Java: nota guiada en KeyPairGenerator.getInstance(\"RSA\" / \"EC\")"
+titulo_en = "Java: guided note on KeyPairGenerator.getInstance(\"RSA\" / \"EC\")"
+descripcion_es = "Antepone una nota a cada KeyPairGenerator.getInstance(\"RSA\") o (\"EC\"). NO cambia código ni genera llaves: cambiar el nombre del algoritmo cambia los parámetros (initialize), los certificados y el formato de la llave, y para cifrar con ML-KEM Java usa una API distinta (no es un cambio de una palabra). Si tu versión de Java ya trae ML-DSA o ML-KEM está por confirmar (sin fuente leída esta ronda); la nota manda a decidirlo con la documentación de tu JDK o con un modo híbrido."
+descripcion_en = "Adds a note above every KeyPairGenerator.getInstance(\"RSA\") or (\"EC\"). It changes NO code and generates no keys: changing the algorithm name changes the parameters (initialize), the certificates and the key format, and encrypting with ML-KEM in Java uses a different API (it is not a one-word change). Whether your Java version already ships ML-DSA or ML-KEM is to be confirmed (no source read this round); the note sends you to decide it with your JDK documentation or a hybrid mode."
+licencia = "MIT"
+extensiones = [".java"]
+buscar = '^(?!\s*(?://|\*|/\*))[^/]*\bKeyPairGenerator\.getInstance\(\s*"(?:RSA|EC)"'
+nota_es = "Llave RSA/EC: no es postcuántica. Confirma en la documentación de tu JDK si hay ML-DSA (firmar) o ML-KEM (acordar llave) y cómo se usa; o planea un modo híbrido. No cambies solo el nombre del algoritmo."
+nota_en = "RSA/EC key: not post-quantum. Check your JDK documentation for ML-DSA (signing) or ML-KEM (key agreement) and how to use it; or plan a hybrid mode. Do not just change the algorithm name."
+comentario = "//"
+aviso_es = "Solo se agregaron comentarios. Nada de llaves se generó ni se rotó."
+aviso_en = "Only comments were added. No keys were generated or rotated."
+
+[[ejemplo]]
+antes = "class K {\n    KeyPair nueva() throws Exception {\n        KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\");\n        g.initialize(2048);\n        return g.generateKeyPair();\n    }\n}\n"
+despues = "class K {\n    KeyPair nueva() throws Exception {\n        // TEPANTLI-NOTA java-keypairgenerator-rsa-ec-nota: Llave RSA/EC: no es postcuántica. Confirma en la documentación de tu JDK si hay ML-DSA (firmar) o ML-KEM (acordar llave) y cómo se usa; o planea un modo híbrido. No cambies solo el nombre del algoritmo.\n        KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\");\n        g.initialize(2048);\n        return g.generateKeyPair();\n    }\n}\n"
+
+[[ejemplo]]
+antes = "// KeyPairGenerator.getInstance(\"EC\") era antes\n"
+despues = "// KeyPairGenerator.getInstance(\"EC\") era antes\n"

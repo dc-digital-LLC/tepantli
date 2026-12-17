@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tepantli: your code never leaves your computer</title>
+<meta name="description" content="Free, open-source scanner that finds old cryptography in your code without anything leaving your computer.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+.borrador{background:#14202b;color:#fff;text-align:center;padding:.6rem 1rem;font-weight:700}.logo{vertical-align:middle;margin-right:.4rem}pre{background:var(--card);border:1px solid var(--bd);border-radius:.5rem;padding:.75rem 1rem;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="borrador" role="note">DRAFT, DO NOT PUBLISH</div>
+<!-- DRAFT, DO NOT PUBLISH: page ready but unpublished. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Language"><span><svg class="logo" viewBox="0 0 64 72" width="32" height="36" aria-hidden="true" focusable="false"><path d="M32 3 59 13v22c0 17-11 29-27 34C16 64 5 52 5 35V13z" fill="#0b5cad"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M15 26h34M15 38h34M15 50h34"/><path d="M26 26v12M40 38v12M26 50v6"/></g></svg>Tepantli</span><a href="glossary.html">Glossary</a><a href="../index.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0">
+<h1>Your code never leaves your computer.</h1>
+<p class="lead">Find where your company uses cryptography that quantum computers will be able to break, and plan the change, without uploading anything to any server.</p>
+</section>
+<section id="distingue"><h2>What we do for your company</h2><ul><li><strong>Plain language, for the owner.</strong> The one-page summary explains where you stand, the 3 main problems and what to do, without jargon. A Spanish version is available.</li><li><strong>Mexican providers.</strong> e.firma, invoicing PAC, bank and email, with what to ask each one. Whatever has no source is marked "to be confirmed".</li><li><strong>The full cycle.</strong> Scan, guided fix with your developer's AI, approve, re-check and get the proof that the finding is gone. See <a href="with-your-ai.html">how it works with your AI</a>.</li><li><strong>A traffic light for small and mid-sized companies.</strong> Green, yellow and red, with text and not only color.</li></ul></section>
+<section id="amenaza"><h2>The quantum threat, in plain words</h2><p>Today your data travels and is stored behind mathematical locks (RSA, elliptic curves). A large enough quantum computer could open them.</p><p>Nobody knows when one will exist. But someone can <strong>store your encrypted data now and decrypt it later</strong>. If your information must stay secret for many years (contracts, customer data, invoices), the risk starts today.</p><p>The fix is new locks: the NIST post-quantum standards (ML-KEM, ML-DSA, SLH-DSA).</p></section>
+<section id="escaner"><h2>What the scanner does</h2><ul><li><strong>Free and open source:</strong> anyone can inspect how it works.</li><li><strong>Runs on your computer or your own CI.</strong> Your code is never uploaded or sent to an outside AI unless you turn that on.</li><li>By default it sends nothing to the internet.</li><li>It only looks: it changes nothing. It shows where old cryptography is: in code, dependencies, certificates, TLS and SSH, and also in the cloud, the service mesh (Istio, Consul, Linkerd), Windows (Schannel/IIS) and OpenPGP keys.</li><li>Anyone (your accountant, a customer, an auditor) can check without internet that the reports folder did not change with <code>pqc-scan verificar</code>; it is integrity, not a certification.</li><li>If you ever connect an account, only a summary leaves (which algorithm, file, line and risk level), never the code.</li></ul><p>See the full list in <a href="what-we-scan.html">what the scanner checks</a>: languages, configuration files and network services.</p></section>
+<section id="instalar"><h2>The 1-minute command</h2><p>With a copy of this repository and Python 3.10 or newer, a single command installs and scans a bundled demo. It only looks; it changes nothing.</p><pre><code>bash instalar.sh pruebas/demo/tienda</code></pre><p>On Windows use <code>instalar.ps1</code> (see <a href="getting-started.html">Getting started</a>). The only thing that uses the internet is <code>pip</code>, once, to download the <code>cryptography</code> library; the scanner sends nothing. Installing with <code>pip install tepantli</code> is not published yet.</p></section>
+<section id="paraquien"><h2>Who it is for</h2><p>Small and mid-size companies in Mexico and the US without a security team: the owner gets a plain-language summary (in Spanish or English) and the developer gets the technical list. No consultants, and your code is never uploaded anywhere.</p></section>
+<section id="reporte"><h2>What the report looks like</h2><p>A one-page summary for the owner and the technical list for the developer, with a traffic light in text and color. See the samples: the <a href="../../ventas/muestras/reporte-dueno.en.html">owner report</a> and the <a href="../../ventas/muestras/resumen-junta.en.html">board summary</a>, and the guide <a href="how-to-read-your-report.html">how to read your report</a>.</p></section>
+<section id="semaforo"><h2>The traffic light and the owner summary</h2><p>Besides the technical list for the developer, a one-page summary explains in plain language where you stand, the 3 main problems and what to do.</p><ul class="sem"><li class="card"><span class="dot g">Green</span><br>You already use something safe.</li><li class="card"><span class="dot y">Yellow</span><br>Plan the change.</li><li class="card"><span class="dot r">Red</span><br>Handle first.</li></ul></section>
+<section id="mexico"><h2>Mexican providers</h2><p>Your security also depends on others: the SAT electronic signature (e.firma), your invoicing PAC, your bank and your email. The app reviews them and tells you what to ask each one.</p></section>
+<section id="guias"><h2>Guides for the owner</h2><p>One short page per case, in plain words: what to check, what to ask the provider and what pqc-scan does for you. They only say what is confirmed; the rest is marked “to be confirmed”.</p><ul><li><a href="guide-windows.html">If your company uses Windows</a></li><li><a href="guide-google-workspace.html">If your company uses Google Workspace</a></li><li><a href="guide-microsoft-365.html">If your company uses Microsoft 365</a></li><li><a href="guide-phones.html">If your company uses iPhone and Android</a></li><li><a href="guide-bank.html">If your company works with a Mexican bank</a></li><li><a href="guide-efirma.html">If you invoice with the e.firma</a></li></ul></section>
+<section id="calculadora"><h2>Risk calculator (Mosca)</h2>
+<p>If the years your data must stay secret plus the years you need to migrate exceed the years left until the quantum computer, you are already late. Everything is computed here in your browser; nothing is sent.</p>
+<div class="card">
+<label for="a">Years your data must stay secret</label><input id="a" type="number" min="0" max="50" value="10">
+<label for="b">Years you would need to migrate</label><input id="b" type="number" min="0" max="30" value="3">
+<label for="c">Years until the quantum computer: <output id="cv">15</output></label><input id="c" type="range" min="1" max="40" value="15">
+<p><small>Nobody knows the date. Move the slider to try scenarios; it is a guide, not a prediction.</small></p>
+<p id="res" role="status" aria-live="polite"></p>
+</div></section>
+<section id="auditor"><h2>For your auditor</h2><p>When an auditor, a customer or an insurer asks "what cryptography do you use?", <code>pqc-scan evidencia</code> builds a folder with the answer, on your computer and without a network.</p><ul><li><strong>What it holds:</strong> the findings as JSON and CSV (Spanish and English), a readable summary, which ones no longer show up after the fix (with <code>--despues</code>), and each finding mapped to PCI DSS 4.0 req. 12.3.3, ISO/IEC 27001:2022 A.8.24, NIST IR 8547 and CNSA 2.0. It says what each standard asks, what the package provides and what is missing (the company supplies that). Those mappings come from secondary sources and are still to be confirmed.</li><li><strong>Signed manifest:</strong> a list of fingerprints of every file, signed on your computer. Ed25519 by default (not post-quantum); ML-DSA only if liboqs is already installed. Anyone can check that nothing changed with <code>pqc-scan verificar</code>, offline.</li><li><strong>No code:</strong> only the rule, algorithm, file and line.</li><li><strong>What we do not cover</strong> is written in the same package.</li></ul><p><strong>It is evidence, not a certificate; confirm it with your auditor.</strong></p></section>
+<section id="despachos"><h2>For IT firms</h2><p>If you serve several companies, <code>pqc-scan app --proyectos CLIENT=FOLDER --despacho "Your name" --logo logo.png</code> builds one dashboard per client.</p><ul><li>Each client is a separate space: the front page only lists clients (traffic light, finding count, last scan) without adding up or mixing data.</li><li>Each client folder carries its own manifest and can be handed over alone, with the firm's name and logo (PNG, JPEG, GIF or WebP up to 256 KB).</li><li>The dashboard shows scan health: when the last good scan was and what could not be read, so "no findings" is never confused with "not checked".</li><li>Each client's data and code stay on their own computer.</li><li>There is a kit for talking with firms (call script, questions, answers to objections). Partner terms are not decided; this page does not talk about money.</li></ul></section>
+<section id="entrada"><h2>Entry questions</h2><p>Before scanning, <code>pqc-scan entrada</code> asks nine yes-or-no questions, in about 5 minutes, to learn which data and signatures must stay safe for more years. It is all local: no email, no network, and the answers are not saved.</p><ol><li>Do you keep invoices (CFDI), accounting or tax data?</li><li>Do you keep customers' personal data (name, email, phone, address)?</li><li>Do you keep payroll or employee data?</li><li>Do you keep health data (records, tests, medical insurance)?</li><li>Do you keep banking or payment data (accounts, cards, transfers)?</li><li>Do you have trade secrets (formulas, designs, own code, customer lists)?</li><li>Do you keep contracts or legal documents that must stay confidential?</li><li>Do you sign invoices, contracts or documents (e-signature) that must be verifiable years later?</li><li>Do you sell or install devices or software that must trust your signed updates for many years?</li></ol><p>It ends with one context question (who runs your servers, website and email) and the next step: run the scanner. The starting years are our own values, <strong>to be confirmed with your accountant or lawyer</strong>. This is not legal advice.</p></section>
+<section id="steps"><h2>Getting started</h2><p>Owner, developer or systems administrator: pick your path in <a href="getting-started.html">Getting started</a>. If you are an owner: <a href="what-to-ask-your-developer.html">what to ask your developer</a>.</p></section>
+<section id="faq"><h2>Frequently asked questions</h2><details><summary>Does my code get uploaded anywhere?</summary><p>No. The scanner runs on your computer or server and by default sends nothing to the internet.</p></details><details><summary>Does it change my files?</summary><p>No. The first scan only looks.</p></details><details><summary>Do I need to be a security expert?</summary><p>No. The summary is written for the owner, and your developer can use their AI to make the changes.</p></details><details><summary>Is it for small companies?</summary><p>Yes, it is designed for small and medium companies in Mexico and the US.</p></details><details><summary>Is there a Spanish page?</summary><p>Yes, in <a href="../index.html">Español</a>.</p></details></section>
+<section id="aviso"><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics, no external resources.</p></footer>
+<script>
+(function(){
+var a=document.getElementById("a"),b=document.getElementById("b"),c=document.getElementById("c"),cv=document.getElementById("cv"),r=document.getElementById("res");
+function n(e){var v=parseFloat(e.value);return isFinite(v)&&v>=0?v:0}
+function calc(){
+var x=n(a),y=n(b),z=n(c);cv.textContent=z;
+var t=x+y;
+r.textContent=t>z?"High risk: " + t + " years needed against " + z + " available. Start soon.":"Some margin for now: " + t + " years needed against " + z + " available. Still, keep an inventory.";
+}
+[a,b,c].forEach(function(e){e.addEventListener("input",calc)});calc();
+})();
+</script>
+</body>
+</html>

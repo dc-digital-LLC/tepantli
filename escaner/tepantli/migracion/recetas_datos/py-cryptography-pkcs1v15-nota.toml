@@ -1,0 +1,18 @@
+# Receta integrada (O-050). Licencia de esta receta: MIT. Nota guiada: no cambia código.
+id = "py-cryptography-pkcs1v15-nota"
+titulo_es = "Python cryptography: nota guiada en padding.PKCS1v15("
+titulo_en = "Python cryptography: guided note on padding.PKCS1v15("
+descripcion_es = "Antepone una nota a cada padding.PKCS1v15( (relleno de RSA). NO cambia código: cambiar el relleno rompe la compatibilidad con quien reciba o verifique el dato, y el relleno no vuelve postcuántico a RSA. La nota dice que el camino de fondo es ML-KEM (cifrar) o ML-DSA (firmar), y que mientras tanto se evalúe OAEP/PSS de acuerdo con la otra parte. Sin reemplazo PQC confirmado en cryptography (por confirmar)."
+descripcion_en = "Adds a note above every padding.PKCS1v15( (RSA padding). It changes NO code: changing the padding breaks compatibility with whoever receives or verifies the data, and padding does not make RSA post-quantum. The note says the real path is ML-KEM (encryption) or ML-DSA (signing), and that meanwhile OAEP/PSS can be evaluated in agreement with the other party. No confirmed PQC replacement in cryptography (to be confirmed)."
+licencia = "MIT"
+extensiones = [".py", ".pyw"]
+buscar = '^(?!\s*#)[^#]*\bpadding\.PKCS1v15\('
+nota_es = "Relleno PKCS#1 v1.5 de RSA: el relleno no lo hace postcuántico. Plan: ML-KEM (cifrar) o ML-DSA (firmar) o híbrido; mientras tanto evalúa OAEP/PSS de acuerdo con la otra parte. No lo cambies solo."
+nota_en = "RSA PKCS#1 v1.5 padding: padding does not make it post-quantum. Plan: ML-KEM (encryption) or ML-DSA (signing) or hybrid; meanwhile evaluate OAEP/PSS in agreement with the other party. Do not change it on its own."
+comentario = "#"
+aviso_es = "Solo se agregaron comentarios; el comportamiento no cambia."
+aviso_en = "Only comments were added; behavior does not change."
+
+[[ejemplo]]
+antes = "sig = key.sign(data, padding.PKCS1v15(), hashes.SHA256())\n"
+despues = "# TEPANTLI-NOTA py-cryptography-pkcs1v15-nota: Relleno PKCS#1 v1.5 de RSA: el relleno no lo hace postcuántico. Plan: ML-KEM (cifrar) o ML-DSA (firmar) o híbrido; mientras tanto evalúa OAEP/PSS de acuerdo con la otra parte. No lo cambies solo.\nsig = key.sign(data, padding.PKCS1v15(), hashes.SHA256())\n"

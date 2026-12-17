@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# el paquete de muestra va firmado; sus bytes (CRLF del CSV) no se tocan
+ventas/muestras/evidencia-auditor/** -text

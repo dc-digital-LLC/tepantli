@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-13",
+  "nota": "Solo fuentes oficiales o de la propia organización. Lo no confirmado va en por_confirmar. No es asesoría legal ni dice que alguien cumpla o esté certificado.",
+  "resumen_busqueda": {
+    "obligacion_publica_postcuantica": false,
+    "texto": "Al 2026-12-13 (revisado de nuevo en R19.34; igual que el 2026-12-11) no se encontró, en fuentes oficiales abiertas, ninguna obligación pública en México de migrar a criptografía postcuántica (Banxico, CNBV, SAT). Lo que sí hay es un llamado de la industria (Asociación de Internet MX, Consejo Consultivo Quantum Safe México) para una estrategia nacional. Los temas del SAT y de los bancos dependen de lo que cada proveedor y autoridad ofrezca.",
+    "limites": "La búsqueda se hizo con buscador web y lectura automática de páginas; CNBV bloqueó la lectura y el Plan Nacional de Ciberseguridad no se pudo abrir. Ver por_confirmar en cada punto y la lista de pendientes por confirmar (pending-items list)."
+  },
+  "requisitos": [
+    {
+      "id": "aimx-consejo-quantum-safe",
+      "nombre": "Consejo Consultivo Quantum Safe México (AIMX)",
+      "autoridad": "Asociación de Internet MX (AIMX)",
+      "tipo": "guía de la industria (no obligatoria)",
+      "estado": "verificado",
+      "que_pide": "El Consejo (instalado el 2026-09-23 por la Asociación de Internet MX) generará análisis, criterios, buenas prácticas y recomendaciones generales para autoridades, reguladores, industria y academia, para que México se prepare de forma anticipada y ordenada ante el cómputo cuántico. El comunicado (PDF leído el 2026-12-11) no fija fechas, no crea obligaciones para nadie, no nombra algoritmos (ni ML-KEM ni NIST) y no nombra a ningún regulador. El 2026-12-09/10 AIMX y el Consejo pidieron acelerar la transición a criptografía poscuántica con una estrategia nacional coordinada (según el sitio de AIMX y notas de prensa).",
+      "aplica_a": "Autoridades, reguladores, empresas y academia (recomendación, sin plazo).",
+      "fecha": "2026-09-23",
+      "fechas_clave": [
+        {
+          "fecha": "2026-09-23",
+          "que": "Comunicado de AIMX: instalación del Consejo Consultivo Quantum Safe México"
+        },
+        {
+          "fecha": "2026-12-10",
+          "que": "Nota de AIMX: llamado urgente a acelerar la transición (titular visto; detalle por confirmar)"
+        }
+      ],
+      "por_confirmar": [
+        "El texto del llamado del 2026-12-09/10 en el sitio de AIMX (solo se leyó el titular y notas de prensa).",
+        "Si el Consejo ya publicó una guía o recomendación concreta para facturas y pagos: no se encontró.",
+        "Revisado 2026-12-13 (R19.34): nota de Crónica del 2026-12-09 (prensa, no oficial): AIMX pide una 'estrategia nacional', sin fechas ni obligaciones, y no nombra a CNBV, Banxico ni SAT. El texto original en asociaciondeinternet.mx sigue sin leerse completo."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.asociaciondeinternet.mx/comunicado-de-prensa-aimx-instala-consejo-consultivo-quantum-safe-mexico",
+          "titulo": "AIMX: Comunicado de Prensa, instala Consejo Consultivo Quantum Safe México (23 sep 2026)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "referencias_periodisticas": [
+        "https://expansion.mx/tecnologia/2026/09/22/mexico-consejo-riesgos-computo-cuantico-seguridad-digital",
+        "https://www.nmas.com.mx/ciencia-tecnologia/emiten-llamado-para-acelerar-transicion-a-criptografia-poscuantica-en-mexico-ante-riesgos-de-ia/"
+      ]
+    },
+    {
+      "id": "sat-anexo-29-rmf-2026",
+      "nombre": "SAT: e.firma, CSD y sello del CFDI (algoritmo y llave que pide la normativa hoy)",
+      "autoridad": "SAT",
+      "tipo": "normativa vigente",
+      "estado": "verificado",
+      "que_pide": "La normativa federal sobre credenciales digitales (Disposiciones generales de la Ley de Firma Electrónica Avanzada, DOF 2016-10-21, con la Secretaría de Economía, la Secretaría de la Función Pública y el SAT) pide: credencial firmada con SHA256 con RSA; llave de al menos 2048 bits para particulares y de 4096 bits para las autoridades certificadoras (disposición TERCERA fr. III y VI; CUARTA 3.3). El estándar de documentos digitales del SAT (Anexo 21 de la RMF 2015, DOF 2015-03-10) describe el sello así: digestión SHA256 de la cadena original y cifrado con RSA con la llave privada de la credencial de sello digital; ese texto no dice el tamaño de la llave. Una credencial digital de la autoridad certificadora del SAT publicada por Banxico (vigente hasta 2027-05-03) es RSA de 4096 bits con sha256WithRSAEncryption. En resumen: la facturación y la firma con el SAT dependen hoy de RSA con SHA-256. El cambio de algoritmo lo decide el SAT, no la empresa. El Anexo 29 RMF 2026 (DOF 2026-01-09) no menciona criptografía cuántica ni postcuántica y no hay obligación postcuántica del SAT.",
+      "aplica_a": "Quien emite CFDI y firma con CSD o e.firma.",
+      "fecha": "2026-01-09",
+      "fechas_clave": [
+        {
+          "fecha": "2015-03-10",
+          "que": "DOF: estándar de documentos digitales del SAT (SHA256 y RSA para el sello)"
+        },
+        {
+          "fecha": "2016-10-21",
+          "que": "DOF: Disposiciones generales de la Ley de Firma Electrónica Avanzada (SHA256 con RSA; 2048 y 4096 bits)"
+        },
+        {
+          "fecha": "2026-01-09",
+          "que": "Publicación del Anexo 29 RMF 2026 en el DOF"
+        }
+      ],
+      "por_confirmar": [
+        "El tamaño exacto de llave de la e.firma y del CSD que el SAT emite hoy: se revisaron de nuevo el Anexo 29 RMF 2026 (no trae «bits», «2048», «RSA», «SHA» ni «algoritmo»; remite a «la especificación técnica que el SAT les proporcione»), la ficha del trámite del CSD (CertiSAT Web: solo habla de .sdg, clave privada y requerimiento) y la ficha de renovación de la e.firma; ninguna da el tamaño. El mínimo normativo sigue siendo 2048 bits (DOF 2016). Los PDF del SAT sobre la estructura de la credencial de e.firma y la guía SOLCEDI no se pueden leer con el lector automático (redirecciones sin fin y bloqueo de robots).",
+        "El apéndice de generación del sello del Anexo 20 vigente: el lector no lo muestra; la guía solo dice «sello digital generado con la credencial de sello digital». Lo que sí está confirmado es SHA256 con RSA (DOF 2015 y 2016).",
+        "Si el SAT ha anunciado algún calendario postcuántico: no se encontró ninguno.",
+        "Revisado 2026-12-13 (R19.34): sin reglas ni anexos nuevos del SAT sobre algoritmos; la búsqueda solo devolvió el Anexo 10 de la RMF 2026 (no relacionado con criptografía)."
+      ],
+      "fuentes": [
+        {
+          "url": "https://sidof.segob.gob.mx/notas/docFuente/5457756",
+          "titulo": "DOF: Disposiciones generales de la Ley de Firma Electrónica Avanzada (2016-10-21)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://dof.gob.mx/miscelanea_2015/SHCP_10032015_01.pdf",
+          "titulo": "DOF: Anexo 21 de la RMF 2015, documentos digitales y sello (2015-03-10)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.banxico.org.mx/servicios/d/%7B6D0AB334-11B4-7D8C-9BFC-088616D845C0%7D.txt",
+          "titulo": "Banxico: certificado de la Autoridad Certificadora del SAT-IES",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo_29_RMF2026-09012026.pdf",
+          "titulo": "SAT: Anexo 29 de la RMF 2026 (DOF 9 ene 2026)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.sat.gob.mx/gobmx/Paginas/SAT-07-010.html",
+          "titulo": "SAT: Cómo tramitar un certificado de sello digital (CSD)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.sat.gob.mx/gobmx/Paginas/ficha_108_cff.html",
+          "titulo": "SAT: Solicitud de certificado de sello digital (ficha 108/CFF)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://www.sat.gob.mx/gobmx/Paginas/ficha_106_cff.html",
+          "titulo": "SAT: Renovación del certificado de e.firma (ficha 106/CFF)",
+          "fecha_consulta": "2026-12-12"
+        }
+      ],
+      "dueno": "Hoy la factura electrónica y la firma ante el SAT usan RSA con SHA-256 según la normativa oficial; cuándo y cómo cambia lo decide el SAT, no su empresa."
+    },
+    {
+      "id": "banxico-sistemas-de-pago",
+      "nombre": "Banxico: SPEI e Infraestructura Extendida de Seguridad (firma y cifrado)",
+      "autoridad": "Banco de México",
+      "tipo": "normativa y estrategia",
+      "estado": "por confirmar",
+      "que_pide": "Banxico describe firma digital con RSA: el documento de WEBSEC (IES) usa digestión SHA-512, firma RSA con RSASSA-PSS (y la anterior PKCS#1 v1.5), cifrado AES-128 en modo CBC y cifrado asimétrico RSA con RSAES-OAEP. El documento de divulgación de SPEI (2016-03-28) dice que las instrucciones de pago y los avisos de liquidación van firmados digitalmente, que las comunicaciones viajan cifradas, usa claves RSA (PKCS #1) y credenciales digitales X.509v3. Ninguno de esos documentos da el tamaño de la llave RSA ni menciona criptografía cuántica o postcuántica. Las Reglas del SPEI (Circular 14/2017, texto compilado hasta la Circular 9/2026) definen la credencial digital y remiten a la Circular-Telefax 6/2005 (IES); en la parte leída no fijan algoritmo. No hay obligación postcuántica encontrada. El WEBSEC solo dice que «en algún momento» podrían surgir algoritmos más robustos. Reglas del SPEI (Circular 14/2017, texto compilado hasta la Circular 9/2026), leídas completas el 2026-12-12: piden certificado digital vigente a nombre del operador (regla 53a), solicitud firmada digitalmente (57a), procedimientos para cifrar la información sensible en el aplicativo SPEI (58a, fr. I, A, d, 5) y cifrar la comunicación (58a, fr. I, C, c; regla 9a Bis 3), enlaces protegidos «mediante protocolos y algoritmos de cifrado de datos» (58a, fr. I, A, f, 9) y una huella digital por cada solicitud de envío «conforme al Apéndice Y del Manual» (58a, fr. IV, B, c). Ninguna regla nombra algoritmo ni longitud de llave ni menciona lo cuántico: el detalle técnico queda en los Apéndices M e Y del Manual del SPEI. El resumen de requisitos de seguridad del SPEI (2018-05-16) tampoco los nombra.",
+      "aplica_a": "Instituciones de crédito y participantes de SPEI.",
+      "fecha": "2021-12",
+      "fechas_clave": [
+        {
+          "fecha": "2016-03-28",
+          "que": "Divulgación de SPEI (RSA, X.509v3, firma digital)"
+        },
+        {
+          "fecha": "2026-06-17",
+          "que": "Circular 9/2026, última reforma incluida en el texto compilado de las Reglas del SPEI"
+        }
+      ],
+      "por_confirmar": [
+        "Algoritmo y tamaño de llave que exigen hoy los Apéndices M e Y del Manual del SPEI y la IES de Banxico: las reglas los remiten al Manual y el Manual no está en las páginas abiertas que se pudieron leer. (Banxico documenta en WEBSEC RSA con SHA-512; no da el tamaño de llave.)",
+        "Los borradores de circular de 2026 y las tablas de credenciales digitales de la IES no se revisaron en detalle.",
+        "Revisado 2026-12-13 (R19.34): sin circulares nuevas de Banxico sobre criptografía postcuántica; el Manual del SPEI sigue sin leerse."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.banxico.org.mx/spei/d/%7B2CDDAD93-CCA1-C20C-4E27-E601067FC892%7D.pdf",
+          "titulo": "Banxico: Resumen de requerimientos de seguridad informática del SPEI (2018)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://www.banxico.org.mx/servicios/d/%7B8DCA7432-6547-A806-BCBF-9E686BED35CC%7D.pdf",
+          "titulo": "Banxico: aplicativo WEBSEC (IES)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.banxico.org.mx/sistemas-de-pago/d/%7B89B6CCF0-6070-7389-3DD5-B27AC4ECD9D1%7D.pdf",
+          "titulo": "Banxico: SPEI, divulgación del marco de principios (2016)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.banxico.org.mx/marco-normativo/normativa-emitida-por-el-banco-de-mexico/circular-14-2017/%7BA06FBFEE-06BB-F249-32FC-25B334B2A744%7D.pdf",
+          "titulo": "Banxico: Circular 14/2017, Reglas del SPEI (texto compilado)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.banxico.org.mx/sistemas-de-pago/d/{A9287AEE-664E-324B-9599-4FF89B6D7791}.pdf",
+          "titulo": "Banxico: Estrategia de Pagos (dic 2021)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.banxico.org.mx/ConsultaRegulacionWeb/downloadFile?fileId=%7BCD2AA382-C309-6EE0-5A8B-332DBDB6AB6E%7D",
+          "titulo": "Banxico: borrador de circular, 19 mar 2026",
+          "fecha_consulta": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "cnbv-disposiciones-seguridad-informacion",
+      "nombre": "CNBV: disposiciones de seguridad de la información (instituciones de crédito)",
+      "autoridad": "CNBV",
+      "tipo": "normativa vigente",
+      "estado": "por confirmar",
+      "que_pide": "Las Disposiciones de carácter general aplicables a las instituciones de crédito (CNBV) definen «cifrado» como el mecanismo que deben usar las instituciones para proteger la confidencialidad de la información (Art. 1, fr. XXXI). En la parte leída no se fija algoritmo ni tamaño de llave ni se menciona lo cuántico. No hay obligación postcuántica encontrada.",
+      "aplica_a": "Instituciones de crédito.",
+      "fecha": "",
+      "fechas_clave": [],
+      "por_confirmar": [
+        "Los artículos de seguridad de la información de las Disposiciones para instituciones de crédito no se pueden leer con el lector automático: el sitio de la CNBV entrega solo los primeros 500 mil caracteres del documento (llega hasta el Artículo 2 Bis 118, capitalización) y las copias en gob.mx y en la presentación de la CNBV fallan o terminan en el mismo punto. Falta una revisión humana de esos artículos.",
+        "Disposiciones de la CNBV para otras entidades (fintech, casas de bolsa) no se revisaron.",
+        "Revisado 2026-12-13 (R19.34): sin disposiciones nuevas de la CNBV sobre criptografía postcuántica en la búsqueda; los artículos siguen sin poder leerse."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20instituciones%20de%20cr%C3%A9dito.pdf",
+          "titulo": "CNBV: Disposiciones aplicables a las instituciones de crédito",
+          "fecha_consulta": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "plan-nacional-ciberseguridad-2025-2030",
+      "nombre": "Plan Nacional de Ciberseguridad 2025-2030 y Programa Sectorial de la ATDT",
+      "autoridad": "Agencia de Transformación Digital y Telecomunicaciones (ATDT)",
+      "tipo": "plan nacional",
+      "estado": "por confirmar",
+      "que_pide": "El Plan Nacional de Ciberseguridad (ATDT, diciembre 2025) sigue sin poder abrirse con el lector automático, así que no se afirma qué dice sobre lo cuántico. Lo que sí se leyó: el Programa Sectorial de la ATDT 2025-2030 (DOF 2025-09-19, primeros 100 mil de 163 mil caracteres) habla de ciberseguridad (coordinación, detección temprana, capacidades de las dependencias, «ciberseguridad desde el diseño») y no menciona criptografía, cifrado, cuántica ni poscuántica en esa parte. La iniciativa de Ley General para la Coordinación de la Ciberseguridad (Gaceta Parlamentaria, 2026-01-07) cita el Plan sin hablar de criptografía. No hay obligación postcuántica encontrada.",
+      "aplica_a": "Administración pública federal.",
+      "fecha": "2025-12",
+      "fechas_clave": [
+        {
+          "fecha": "2025-09-19",
+          "que": "DOF: Programa Sectorial de la ATDT 2025-2030"
+        },
+        {
+          "fecha": "2025-12-17",
+          "que": "DOF: Política General de Ciberseguridad para la Administración Pública Federal (ATDT); sin mención de criptografía postcuántica en la nota leída"
+        }
+      ],
+      "por_confirmar": [
+        "Si el Plan Nacional de Ciberseguridad menciona criptografía poscuántica o cuántica: el PDF de la ATDT y el comunicado de gob.mx siguen sin abrir (error del sitio, 2026-12-12). Tampoco se leyeron las líneas de acción (secciones 7 y 8) del Programa Sectorial, que quedan fuera de la parte visible.",
+        "CERT-MX / Guardia Nacional: la búsqueda en gob.mx no devolvió ningún aviso ni guía sobre criptografía poscuántica.",
+        "Revisado 2026-12-13 (R19.34): el PDF de la ATDT sigue sin abrir. Hallazgo nuevo: 'Política General de Ciberseguridad para la Administración Pública Federal' (ATDT, DOF 2025-12-17); la nota del DOF no menciona criptografía postcuántica ni algoritmos y su texto completo está en un PDF que no se leyó. Aplica a la administración pública federal, no a empresas privadas. Ninguna fuente oficial abierta trae guía postcuántica."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.portal.atdt.gob.mx/wp-content/uploads/2026/01/Plan_Nacional_de_Ciberseguridad-2.pdf",
+          "titulo": "ATDT: Plan Nacional de Ciberseguridad (dic 2025), no abierto",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://cosac.sems.gob.mx/certificacion/wp-content/uploads/2018/07/Programa-ATDT-2025-2030.pdf",
+          "titulo": "DOF: Programa Sectorial de la ATDT 2025-2030 (2025-09-19)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/ene/20260107-II-1-2.pdf",
+          "titulo": "Gaceta Parlamentaria: iniciativa de Ley General para la Coordinación de la Ciberseguridad (2026-01-07)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://dof.gob.mx/nota_detalle.php?codigo=5776454&fecha=17/12/2025",
+          "titulo": "DOF 2025-12-17: Política General de Ciberseguridad de la APF",
+          "fecha_consulta": "2026-12-13"
+        }
+      ]
+    }
+  ]
+}

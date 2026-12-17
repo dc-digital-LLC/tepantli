@@ -1,0 +1,6 @@
+# Huellas SHA-256 de los archivos de esta carpeta. Sirve solo para detectar si algo cambió (sha256sum -c MANIFIESTO.sha256); no es una firma ni una certificación ni una garantía, y no prueba quién lo hizo (quien tenga la carpeta puede cambiar archivos y manifiesto; para probar origen hace falta una firma).
+2715a0902490157d4ee7ab55aae607ea6e0ec44da46e0c138cbe009bc2c6f295  RESUMEN.es.md
+dcc55cc29434e3aa775e853f14e12eceb6f07dcc9ca6ffb60feece14bf60138c  SUMMARY.en.md
+906a934b4e3f18401b68e2bcfae4524a6d45c999107375b17fccd25141d4318f  evidence.csv
+77215fcc089f1e9d7e6cfa281997fa981ffa137f027ec6057880f95d2ab4fcca  evidencia.csv
+7910ae5c890e58b9c295fcad61b2c8a6a573789bb1e58fa0cdcce5dd435a2862  evidencia.json

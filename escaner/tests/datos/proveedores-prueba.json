@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-11",
+  "_nota": "DATOS DE PRUEBA INVENTADOS para las pruebas automáticas. NO usar en reportes reales. Los proveedores 'Ficticio' no existen y sus dominios usan .example (reservado). SAT y AWS aparecen solo para probar la detección con ClientePrueba: su estado_pq es 'desconocido' a propósito (no es una afirmación sobre ellos).",
+  "proveedores": [
+    {
+      "id": "sat-prueba", "nombre": "SAT (dato de prueba)", "tipo": "gobierno",
+      "dominios": ["sat.gob.mx"], "paquetes": [], "palabras": ["CFDI", "CSD", "e.firma"],
+      "estado_pq": "desconocido", "resumen_pq": "DATO DE PRUEBA.", "fuentes": []
+    },
+    {
+      "id": "aws-prueba", "nombre": "AWS (dato de prueba)", "tipo": "nube",
+      "dominios": ["amazonaws.com"], "paquetes": ["boto3", "@aws-sdk/client-s3"], "palabras": ["AWS", "ELBSecurityPolicy"],
+      "estado_pq": "desconocido", "resumen_pq": "DATO DE PRUEBA.", "fuentes": []
+    },
+    {
+      "id": "pac-ficticio", "nombre": "PAC Ficticio", "tipo": "pac",
+      "dominios": ["pac-ficticio.example"], "paquetes": ["pac-ficticio-sdk"], "palabras": ["timbrado ficticio"],
+      "estado_pq": "sin_plan", "resumen_pq": "DATO DE PRUEBA INVENTADO.", "fuentes": []
+    },
+    {
+      "id": "banco-ficticio", "nombre": "Banco Ficticio", "tipo": "banco",
+      "dominios": ["banco-ficticio.example"], "paquetes": ["banco-ficticio"], "palabras": [],
+      "estado_pq": "en_camino", "resumen_pq": "DATO DE PRUEBA INVENTADO.",
+      "fuentes": [{"url": "https://banco-ficticio.example/pq", "titulo": "Fuente inventada de prueba", "fecha": "2026-12-11"}]
+    },
+    {
+      "id": "correo-ficticio", "nombre": "Correo Ficticio", "tipo": "correo",
+      "dominios": ["correo-ficticio.example"], "paquetes": [], "palabras": [],
+      "estado_pq": "listo", "resumen_pq": "DATO DE PRUEBA INVENTADO.",
+      "fuentes": [{"url": "https://correo-ficticio.example/pq", "titulo": "Fuente inventada de prueba", "fecha": "2026-12-11"}]
+    },
+    {
+      "id": "erp-ficticio", "nombre": "ERP Ficticio", "tipo": "erp",
+      "dominios": ["erp-ficticio.example"], "paquetes": [], "palabras": [],
+      "estado_pq": "listo", "resumen_pq": "DATO DE PRUEBA INVENTADO: dice listo pero no trae fuente, debe bajar a desconocido.",
+      "fuentes": []
+    }
+  ]
+}

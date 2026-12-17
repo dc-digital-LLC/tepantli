@@ -1,0 +1,10 @@
+{"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1,
+ "components": [
+  {"type": "cryptographic-asset", "bom-ref": "a1", "name": "RSA-2048", "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "signature"}}},
+  {"type": "cryptographic-asset", "bom-ref": "a2", "name": "ML-KEM", "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "kem", "parameterSetIdentifier": "768"}}},
+  {"type": "cryptographic-asset", "bom-ref": "a3", "name": "AES-256-GCM", "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "ae"}}},
+  {"type": "cryptographic-asset", "bom-ref": "a4", "name": "SHA-1", "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "hash"}}},
+  {"type": "cryptographic-asset", "bom-ref": "a5", "name": "AlgoRaro-9000", "cryptoProperties": {"assetType": "algorithm"}},
+  {"type": "cryptographic-asset", "bom-ref": "a6", "name": "RSA-2048-algo", "cryptoProperties": {"assetType": "algorithm"}},
+  {"type": "library", "name": "openssl"}
+ ]}

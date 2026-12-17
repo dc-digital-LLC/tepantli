@@ -1,0 +1,48 @@
+# Ejemplo: revisa cada pull request con pqc-scan. Si el PR agrega criptografía
+# vieja (RSA, curvas elípticas, SHA-1, MD5, TLS viejo...) el check sale en rojo
+# con la explicación y el arreglo en el resumen del job y en las líneas del PR.
+#
+# En otro repositorio usa:  uses: TU-CUENTA/tepantli/.github/actions/pqc-scan@REEMPLAZA-CON-EL-SHA  (fíjala por SHA, nunca @main)
+name: pqc-scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  criptografia:
+    name: Criptografía postcuántica
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0   # necesario para comparar contra la rama base
+
+      - name: pqc-scan
+        uses: ./.github/actions/pqc-scan
+        with:
+          ruta: "."
+          falla-en: rojo
+          # En ESTE repositorio el propio escáner y sus pruebas mencionan RSA,
+          # SHA-1, etc. a propósito; por eso se excluyen. En tu proyecto
+          # normalmente no necesitas esta línea.
+          excluir: "escaner/** .github/** ci/** pruebas/** reportes/**"
+
+      # Opcional (apagado): para ver los hallazgos en Code scanning, agrega arriba `sarif: "true"`
+      # y un paso con github/codeql-action/upload-sarif (fijado por SHA, con
+      # `security-events: write`) y `sarif_file: pqc.sarif`. Ver escaner/README.md, "SARIF".
+
+      - name: Guardar reporte
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pqc-scan
+          path: |
+            pqc.json
+            pqc-cbom.json
+            pqc-resumen.md
+          if-no-files-found: ignore

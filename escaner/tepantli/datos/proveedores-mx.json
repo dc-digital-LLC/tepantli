@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-13",
+  "proveedores": [
+    {
+      "id": "sat",
+      "nombre": "SAT",
+      "tipo": "gobierno",
+      "dominios": [
+        "sat.gob.mx",
+        "cfdiau.sat.gob.mx",
+        "portalcfdi.facturaelectronica.sat.gob.mx"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "CFDI",
+        "CSD",
+        "e.firma",
+        "efirma",
+        "FIEL",
+        "sat.gob.mx",
+        "Anexo 20"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. El SAT define cómo se firman CFDI (CSD, e.firma); un cambio depende de él, no del contribuyente. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica. Existe un artículo académico sobre firma postcuántica para facturas electrónicas de México (Computación y Sistemas, vol. 25 núm. 4, https://www.cys.cic.ipn.mx/ojs/index.php/CyS/article/view/4048), que no es una declaración del SAT ni una fuente del proveedor.",
+      "fuentes": [],
+      "contacto_publico": "https://www.sat.gob.mx",
+      "pregunta_sugerida": "Hola, ¿el SAT ha publicado o publicará un aviso sobre el uso de firmas postcuánticas en la e.firma, los sellos de CFDI y los servicios web? Agradeceríamos saber dónde dar seguimiento a los avisos oficiales. Gracias.",
+      "pregunta_sugerida_en": "Hello, has the SAT published or will it publish a notice on post-quantum signatures for the e.firma, CFDI seals and web services? We would appreciate knowing where to follow official notices. Thank you.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "facturama",
+      "nombre": "Facturama",
+      "tipo": "pac",
+      "dominios": [
+        "facturama.mx",
+        "api.facturama.mx"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "facturama"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "Estatus de autorización no confirmado en esta ronda: no se pudo leer la lista oficial del SAT. Verificar por RFC en la lista del SAT antes de recomendar. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). No aparece en el PDF oficial del SAT de PAC (versión antigua, sin año, de febrero; https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173552641&ssbinary=true), ni en la lista de revocados de un tercero (https://www.satfacil.com.mx/pac-revocado, 2026-11-26). Sin confirmar: verificar por nombre/RFC en la lista vigente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de Facturama. ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Facturama. Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "finkok",
+      "nombre": "Finkok",
+      "tipo": "pac",
+      "dominios": [
+        "finkok.com",
+        "facturacion.finkok.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "finkok"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "satfacil.com.mx (actualizado 2026-11-26) lo lista como revocado en 2019 (nombre/RFC pudo cambiar). Verificar por RFC en la lista oficial del SAT. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). FINKOK, RFC FIN1203015JA, figura en el PDF oficial antiguo del SAT, y satfacil.com.mx (https://www.satfacil.com.mx/pac-revocado) lo lista como revocado el 2019-07-12 (revocación 0049). Mismo RFC: no es un caso de nombre repetido. Dato de un tercero y de un PDF antiguo: NO es la lista vigente ni una fuente oficial de estatus; hasta leer la lista vigente del SAT queda sin confirmar (no afirmar ni que está autorizado ni que sigue revocado). Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado. Existe una página del SAT en gob.mx titulada \"FINKOK\" (https://www.gob.mx/sat/acciones-y-programas/finkok) que apareció en la búsqueda; no se pudo abrir (error del sitio), así que su contenido no se conoce.",
+      "pregunta_sugerida": "Hola, somos clientes de Finkok. ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Finkok. Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "sw-sapien",
+      "nombre": "SW Sapien (smarterweb)",
+      "tipo": "pac",
+      "dominios": [
+        "sw.com.mx",
+        "services.sw.com.mx",
+        "developers.sw.com.mx"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "sw sapien",
+        "smarterweb",
+        "services.sw.com.mx"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "SW publica que desde el 2025-10-23 exige TLS 1.2 o superior y recomienda TLS 1.2 o superior; no menciona TLS 1.3 ni criptografía postcuántica. Sin declaración pública sobre criptografía postcuántica al 2026-12-11. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://developers.sw.com.mx/knowledge-base/15-octubre-2025-sw%E2%93%A1-dejara-de-ser-compatible-con-versiones-1-1-o-menor-de-tls/",
+          "titulo": "SW: compatibilidad TLS 1.2 o mayor en producción (2025-10-23)",
+          "fecha": "2026-12-11"
+        },
+        {
+          "url": "https://developers.sw.com.mx/knowledge-base/https-y-tls-1-2/",
+          "titulo": "SW: HTTPS y TLS 1.2 (actualizada 2025-10-23)",
+          "fecha": "2026-12-11"
+        }
+      ],
+      "nota_sat": "Estatus de autorización no confirmado en esta ronda: no se pudo leer la lista oficial del SAT. Verificar por RFC en la lista del SAT antes de recomendar. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). 'SW SmarterWeb', RFC LSO1306189R5, figura en el PDF oficial antiguo del SAT (https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173552641&ssbinary=true); no aparece como revocado en https://www.satfacil.com.mx/pac-revocado. Sin confirmar que siga vigente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de SW Sapien (smarterweb). ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of SW Sapien (smarterweb). Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "solucion-factible",
+      "nombre": "Solución Factible",
+      "tipo": "pac",
+      "dominios": [
+        "solucionfactible.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "solucionfactible",
+        "solución factible"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "Estatus de autorización no confirmado en esta ronda: no se pudo leer la lista oficial del SAT. Verificar por RFC en la lista del SAT antes de recomendar. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). 'Solución Factible', RFC SFE0807172W8, figura en el PDF oficial antiguo del SAT (https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173552641&ssbinary=true); no aparece como revocado en https://www.satfacil.com.mx/pac-revocado. Sin confirmar que siga vigente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de Solución Factible. ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Solución Factible. Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "edicom",
+      "nombre": "Edicom",
+      "tipo": "pac",
+      "dominios": [
+        "edicomgroup.com",
+        "edicom.mx"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "edicom"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "Edicom se presenta como PAC autorizado en su blog (2026-09-23), pero es página propia; verificar en la lista del SAT. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). 'Edicom', RFC EME000602QR9, figura en el PDF oficial antiguo del SAT (https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173552641&ssbinary=true); no aparece como revocado en https://www.satfacil.com.mx/pac-revocado. Sin confirmar que siga vigente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de Edicom. ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Edicom. Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "diverza",
+      "nombre": "Diverza",
+      "tipo": "pac",
+      "dominios": [
+        "diverza.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "diverza"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "Estatus de autorización no confirmado en esta ronda: no se pudo leer la lista oficial del SAT. Verificar por RFC en la lista del SAT antes de recomendar. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). 'Diverza', RFC DIA031002LZ2, figura en el PDF oficial antiguo del SAT (https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173552641&ssbinary=true); no aparece como revocado en https://www.satfacil.com.mx/pac-revocado. Sin confirmar que siga vigente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de Diverza. ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Diverza. Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "facturacion-moderna",
+      "nombre": "Facturación Moderna",
+      "tipo": "pac",
+      "dominios": [
+        "facturacionmoderna.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "facturacion moderna",
+        "facturacionmoderna"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "satfacil.com.mx lo lista como revocado el 2022-04-20. Si aparece en un proyecto, pedir al cliente cambiar de PAC. Ronda 5 (2026-12-11): la lista oficial del SAT sigue sin poder leerse desde aquí (la herramienta no obtuvo permiso para abrir omawww.sat.gob.mx); la confirmación por RFC sigue pendiente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de Facturación Moderna. ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Facturación Moderna. Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "prodigia",
+      "nombre": "Prodigia (PAC usado por Facturapi)",
+      "tipo": "pac",
+      "dominios": [
+        "prodigia.com.mx"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "prodigia"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "Estatus de autorización no confirmado en esta ronda: no se pudo leer la lista oficial del SAT. Verificar por RFC en la lista del SAT antes de recomendar. R7 (2026-12-11): la lista vigente del SAT no se pudo leer (omawww.sat.gob.mx responde 'robots.txt no se pudo leer'). 'PRODIGIA', RFC PPD101129EA3, figura en el PDF oficial antiguo del SAT (https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173552641&ssbinary=true) y https://www.satfacil.com.mx/pac-revocado (2026-11-26) dice que está en la lista autorizada del SAT, sin mostrarla. No aparece como revocado. Sin confirmar en la lista vigente. Ronda 14 (2026-12-12): se intentó otra vez leer la lista vigente del SAT (omawww.sat.gob.mx en http y https, sat.gob.mx y gob.mx/sat); sigue bloqueada (\"no se pudo leer el robots.txt\" o error del sitio). Sin cambios: no se afirma ni autorizado ni revocado.",
+      "pregunta_sugerida": "Hola, somos clientes de Prodigia (PAC usado por Facturapi). ¿Podrían decirnos si su API de timbrado y su portal ya aceptan TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y si tienen publicado un plan para las firmas postcuánticas cuando el SAT las defina? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we are customers of Prodigia (PAC usado por Facturapi). Could you tell us whether your stamping API and portal already accept TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and whether you have published a plan for post-quantum signatures once the SAT defines them? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "bbva-mexico",
+      "nombre": "BBVA México (Grupo BBVA)",
+      "tipo": "banco",
+      "dominios": [
+        "bbva.mx",
+        "bbva.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "bbva",
+        "bancomer"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "El grupo BBVA publicó un plan de transformación criptográfica (inventario, agilidad criptográfica y gobierno). La fuente es del grupo, no dice nada específico de BBVA México ni de sus APIs de empresa. R19.37 (2026-12-13): un artículo de BBVA México (2026-09-24) habla del tema en general y no describe ningún sistema propio; Expansión (2026-12-03, prensa) dice que BBVA \"cuenta desde 2024 con una oficina de Transformación Cuántica\" (organización, no un despliegue de TLS).",
+      "fuentes": [
+        {
+          "url": "https://www.bbva.com/es/innovacion/bbva-se-adelanta-a-las-amenazas-cuanticas-con-un-plan-pionero-para-transformar-su-ciberseguridad/",
+          "titulo": "BBVA se adelanta a las amenazas cuánticas con un plan pionero para transformar su ciberseguridad",
+          "fecha": "2025-03-17"
+        },
+        {
+          "url": "https://expansion.mx/tecnologia/2026/12/03/que-es-criptografia-poscuantica-contrasenas-bancos-bitcoin",
+          "titulo": "Expansión (prensa): qué es la criptografía poscuántica",
+          "fecha": "2026-12-03",
+          "cita": "\"cuenta desde 2024 con una oficina de Transformación Cuántica\""
+        }
+      ],
+      "contacto_publico": "https://www.bbva.mx",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de BBVA México (Grupo BBVA). ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of BBVA México (Grupo BBVA). Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "santander-mexico",
+      "nombre": "Santander México (Grupo Santander)",
+      "tipo": "banco",
+      "dominios": [
+        "santander.com.mx",
+        "santander.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "santander"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Grupo Santander dice que participa en esfuerzos globales postcuánticos (Quantum Safe Financial Forum, FS-ISAC, NIST), pero no anuncia fecha ni plan de migración propio; nada específico de Santander México. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://www.santander.com/en/press-room/press-releases/2025/02/santander-commitment-to-cybersecurity-in-a-post-quantum-cryptography-world",
+          "titulo": "Santander's commitment to cybersecurity in a post-quantum cryptography world",
+          "fecha": "2025-02-12"
+        }
+      ],
+      "contacto_publico": "https://www.santander.com.mx",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de Santander México (Grupo Santander). ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of Santander México (Grupo Santander). Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "banorte",
+      "nombre": "Banorte",
+      "tipo": "banco",
+      "dominios": [
+        "banorte.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "banorte"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.banorte.com",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de Banorte. ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of Banorte. Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "citibanamex",
+      "nombre": "Citi / Banamex",
+      "tipo": "banco",
+      "dominios": [
+        "banamex.com",
+        "citibanamex.com",
+        "citi.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "banamex",
+        "citibanamex"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.banamex.com",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de Citi / Banamex. ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of Citi / Banamex. Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "hsbc-mexico",
+      "nombre": "HSBC México (Grupo HSBC)",
+      "tipo": "banco",
+      "dominios": [
+        "hsbc.com.mx",
+        "hsbc.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "hsbc"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "HSBC (grupo) dice haber movilizado un programa de amenaza cuántica en todo el grupo: priorizar servicios críticos, mapear activos criptográficos y construir capacidades. Fuente a nivel grupo; no menciona HSBC México ni fechas. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://www.hsbc.com/news-and-views/views/hsbc-views/increasing-focus-on-quantum-timelines-demands-a-disciplined-response",
+          "titulo": "Increasing focus on quantum timelines demands a disciplined response",
+          "fecha": "2026-08-27"
+        }
+      ],
+      "contacto_publico": "https://www.hsbc.com.mx",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de HSBC México (Grupo HSBC). ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of HSBC México (Grupo HSBC). Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "scotiabank-mexico",
+      "nombre": "Scotiabank México",
+      "tipo": "banco",
+      "dominios": [
+        "scotiabank.com.mx",
+        "scotiabank.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "scotiabank"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.scotiabank.com.mx",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de Scotiabank México. ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of Scotiabank México. Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "inbursa",
+      "nombre": "Inbursa",
+      "tipo": "banco",
+      "dominios": [
+        "inbursa.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "inbursa"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.inbursa.com",
+      "pregunta_sugerida": "Hola, somos clientes empresariales de Inbursa. ¿Su banca en línea y su API ya ofrecen TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen un plan público para la criptografía postcuántica? Les agradeceríamos una liga a su documentación.",
+      "pregunta_sugerida_en": "Hello, we are business customers of Inbursa. Do your online banking and API already offer TLS with hybrid key exchange (for example X25519MLKEM768), and do you have a public post-quantum plan? We would appreciate a link to your documentation.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "mercado-pago",
+      "nombre": "Mercado Pago",
+      "tipo": "pagos",
+      "dominios": [
+        "mercadopago.com.mx",
+        "mercadopago.com",
+        "api.mercadopago.com"
+      ],
+      "paquetes": [
+        "mercadopago"
+      ],
+      "palabras": [
+        "mercadopago",
+        "mercado pago",
+        "MP_ACCESS_TOKEN"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.mercadopago.com.mx/developers",
+      "pregunta_sugerida": "Hola, usamos Mercado Pago para cobrar. ¿Su API y su panel ya aceptan TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen fecha publicada para la criptografía postcuántica? Gracias por su ayuda.",
+      "pregunta_sugerida_en": "Hello, we use Mercado Pago to take payments. Do your API and dashboard already accept TLS with hybrid key exchange (for example X25519MLKEM768), and have you published a post-quantum date? Thanks for your help.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "conekta",
+      "nombre": "Conekta",
+      "tipo": "pagos",
+      "dominios": [
+        "conekta.com",
+        "api.conekta.io",
+        "conekta.io"
+      ],
+      "paquetes": [
+        "conekta"
+      ],
+      "palabras": [
+        "conekta"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.conekta.com",
+      "pregunta_sugerida": "Hola, usamos Conekta para cobrar. ¿Su API y su panel ya aceptan TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen fecha publicada para la criptografía postcuántica? Gracias por su ayuda.",
+      "pregunta_sugerida_en": "Hello, we use Conekta to take payments. Do your API and dashboard already accept TLS with hybrid key exchange (for example X25519MLKEM768), and have you published a post-quantum date? Thanks for your help.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "clip",
+      "nombre": "Clip",
+      "tipo": "pagos",
+      "dominios": [
+        "clip.mx",
+        "api.payclip.com",
+        "payclip.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "payclip",
+        "clip.mx"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.clip.mx",
+      "pregunta_sugerida": "Hola, usamos Clip para cobrar. ¿Su API y su panel ya aceptan TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen fecha publicada para la criptografía postcuántica? Gracias por su ayuda.",
+      "pregunta_sugerida_en": "Hello, we use Clip to take payments. Do your API and dashboard already accept TLS with hybrid key exchange (for example X25519MLKEM768), and have you published a post-quantum date? Thanks for your help.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "openpay",
+      "nombre": "Openpay (BBVA)",
+      "tipo": "pagos",
+      "dominios": [
+        "openpay.mx",
+        "api.openpay.mx",
+        "sandbox-api.openpay.mx"
+      ],
+      "paquetes": [
+        "openpay"
+      ],
+      "palabras": [
+        "openpay"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.openpay.mx",
+      "pregunta_sugerida": "Hola, usamos Openpay (BBVA) para cobrar. ¿Su API y su panel ya aceptan TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen fecha publicada para la criptografía postcuántica? Gracias por su ayuda.",
+      "pregunta_sugerida_en": "Hello, we use Openpay (BBVA) to take payments. Do your API and dashboard already accept TLS with hybrid key exchange (for example X25519MLKEM768), and have you published a post-quantum date? Thanks for your help.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "stripe",
+      "nombre": "Stripe",
+      "tipo": "pagos",
+      "dominios": [
+        "stripe.com",
+        "api.stripe.com",
+        "js.stripe.com"
+      ],
+      "paquetes": [
+        "stripe",
+        "com.stripe:stripe-java",
+        "github.com/stripe/stripe-go"
+      ],
+      "palabras": [
+        "stripe",
+        "sk_live",
+        "pk_live"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "Stripe dice que muchos sistemas internos ya usan criptografía postcuántica y que espera ofrecer intercambio de llaves postcuántico para clientes compatibles en su panel y API a más tardar el 2026-12-31. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://stripe.com/blog/pqc",
+          "titulo": "Securing internet commerce with post-quantum cryptography (PQC)",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "contacto_publico": "https://support.stripe.com",
+      "pregunta_sugerida": "Hola, usamos Stripe para cobrar. ¿Su API y su panel ya aceptan TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen fecha publicada para la criptografía postcuántica? Gracias por su ayuda.",
+      "pregunta_sugerida_en": "Hello, we use Stripe to take payments. Do your API and dashboard already accept TLS with hybrid key exchange (for example X25519MLKEM768), and have you published a post-quantum date? Thanks for your help.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "aspel",
+      "nombre": "Aspel",
+      "tipo": "erp",
+      "dominios": [
+        "aspel.com.mx",
+        "aspel.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "aspel",
+        "aspel sae",
+        "aspel noi"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "pregunta_sugerida": "Hola, usamos Aspel. ¿Su producto ya trae una versión de TLS y de bibliotecas criptográficas con soporte híbrido (por ejemplo X25519MLKEM768), y dónde se publica su plan postcuántico? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use Aspel. Does your product ship TLS and crypto libraries with hybrid support (for example X25519MLKEM768), and where is your post-quantum plan published? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "contpaqi",
+      "nombre": "CONTPAQi",
+      "tipo": "erp",
+      "dominios": [
+        "contpaqi.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "contpaqi",
+        "contpaq i",
+        "contpaq"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "nota_sat": "satfacil.com.mx (2026-11-26) lista 'CONTPAQ i (Másfacturación)' como PAC revocado el 2026-11-20: si el cliente timbra con él, debe cambiar de PAC.",
+      "pregunta_sugerida": "Hola, usamos CONTPAQi. ¿Su producto ya trae una versión de TLS y de bibliotecas criptográficas con soporte híbrido (por ejemplo X25519MLKEM768), y dónde se publica su plan postcuántico? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use CONTPAQi. Does your product ship TLS and crypto libraries with hybrid support (for example X25519MLKEM768), and where is your post-quantum plan published? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "sap-business-one",
+      "nombre": "SAP Business One",
+      "tipo": "erp",
+      "dominios": [
+        "sap.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "sap business one",
+        "sapb1",
+        "service layer"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "pregunta_sugerida": "Hola, usamos SAP Business One. ¿Su producto ya trae una versión de TLS y de bibliotecas criptográficas con soporte híbrido (por ejemplo X25519MLKEM768), y dónde se publica su plan postcuántico? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use SAP Business One. Does your product ship TLS and crypto libraries with hybrid support (for example X25519MLKEM768), and where is your post-quantum plan published? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "odoo",
+      "nombre": "Odoo",
+      "tipo": "erp",
+      "dominios": [
+        "odoo.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "odoo"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "pregunta_sugerida": "Hola, usamos Odoo. ¿Su producto ya trae una versión de TLS y de bibliotecas criptográficas con soporte híbrido (por ejemplo X25519MLKEM768), y dónde se publica su plan postcuántico? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use Odoo. Does your product ship TLS and crypto libraries with hybrid support (for example X25519MLKEM768), and where is your post-quantum plan published? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "alegra",
+      "nombre": "Alegra",
+      "tipo": "erp",
+      "dominios": [
+        "alegra.com",
+        "api.alegra.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "alegra"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "pregunta_sugerida": "Hola, usamos Alegra. ¿Su producto ya trae una versión de TLS y de bibliotecas criptográficas con soporte híbrido (por ejemplo X25519MLKEM768), y dónde se publica su plan postcuántico? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use Alegra. Does your product ship TLS and crypto libraries with hybrid support (for example X25519MLKEM768), and where is your post-quantum plan published? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "aws",
+      "nombre": "Amazon Web Services (AWS)",
+      "tipo": "nube",
+      "dominios": [
+        "amazonaws.com",
+        "aws.amazon.com",
+        "cloudfront.net"
+      ],
+      "paquetes": [
+        "boto3",
+        "aws-sdk",
+        "@aws-sdk/client-s3",
+        "software.amazon.awssdk",
+        "github.com/aws/aws-sdk-go-v2"
+      ],
+      "palabras": [
+        "amazonaws",
+        "aws_",
+        "ELBSecurityPolicy",
+        "cloudfront",
+        "ssl_policy"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "AWS ofrece intercambio de llaves híbrido con ML-KEM en los endpoints de KMS, ACM y Secrets Manager (regiones comerciales, no FIPS); el cliente debe actualizar su SDK/cliente TLS para usarlo (ej. AWS SDK Java v2 >= 2.30.22). No todos los servicios lo tienen. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager",
+          "titulo": "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager",
+          "fecha": "2025-04-07"
+        }
+      ],
+      "contacto_publico": "https://aws.amazon.com/security/post-quantum-cryptography",
+      "pregunta_sugerida": "Hola, usamos Amazon Web Services (AWS). ¿En cuáles de sus servicios ya está disponible TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y qué debemos actualizar del lado nuestro para usarlo? Gracias.",
+      "pregunta_sugerida_en": "Hello, we use Amazon Web Services (AWS). In which of your services is TLS with hybrid key exchange (for example X25519MLKEM768) available, and what do we need to update on our side to use it? Thanks.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "google-cloud",
+      "nombre": "Google Cloud",
+      "tipo": "nube",
+      "dominios": [
+        "googleapis.com",
+        "cloud.google.com",
+        "gstatic.com"
+      ],
+      "paquetes": [
+        "google-cloud-storage",
+        "@google-cloud/storage",
+        "cloud.google.com/go"
+      ],
+      "palabras": [
+        "googleapis",
+        "gcloud",
+        "google cloud",
+        "cloud kms"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "Google dice que ML-KEM protege por defecto el cifrado de red de Google Cloud y sus servicios nativos; Cloud KMS con ML-KEM está en vista previa y tiene ML-DSA y SLH-DSA; las APIs públicas siguen en migración. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://cloud.google.com/blog/products/identity-security/how-were-helping-customers-prepare-for-a-quantum-safe-future",
+          "titulo": "PQC in plaintext: How we're helping customers prepare for a quantum-safe future",
+          "fecha": "2025-10-30"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/identity-security/announcing-quantum-safe-key-encapsulation-mechanisms-in-cloud-kms",
+          "titulo": "Announcing quantum-safe Key Encapsulation Mechanisms in Cloud KMS",
+          "fecha": "2025-10-07"
+        }
+      ],
+      "contacto_publico": "https://cloud.google.com/support",
+      "pregunta_sugerida": "Hola, usamos Google Cloud. ¿En cuáles de sus servicios ya está disponible TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y qué debemos actualizar del lado nuestro para usarlo? Gracias.",
+      "pregunta_sugerida_en": "Hello, we use Google Cloud. In which of your services is TLS with hybrid key exchange (for example X25519MLKEM768) available, and what do we need to update on our side to use it? Thanks.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "azure",
+      "nombre": "Microsoft Azure",
+      "tipo": "nube",
+      "dominios": [
+        "azure.com",
+        "azurewebsites.net",
+        "windows.net",
+        "azure-api.net"
+      ],
+      "paquetes": [
+        "azure-identity",
+        "@azure/identity",
+        "azure-storage-blob",
+        "@azure/storage-blob"
+      ],
+      "palabras": [
+        "azure",
+        "azurewebsites"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "Microsoft inició el despliegue por fases de X25519MLKEM768 en conexiones entrantes de App Service y Functions (sin cambios del cliente, oportunista); no cubre todo (ej. Functions en Container Apps). R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html",
+          "titulo": "Preparing Azure App Service and Azure Functions TLS for post-quantum cryptography",
+          "fecha": "2026-11-09"
+        }
+      ],
+      "contacto_publico": "https://azure.microsoft.com/support",
+      "pregunta_sugerida": "Hola, usamos Microsoft Azure. ¿En cuáles de sus servicios ya está disponible TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y qué debemos actualizar del lado nuestro para usarlo? Gracias.",
+      "pregunta_sugerida_en": "Hello, we use Microsoft Azure. In which of your services is TLS with hybrid key exchange (for example X25519MLKEM768) available, and what do we need to update on our side to use it? Thanks.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "cloudflare",
+      "nombre": "Cloudflare",
+      "tipo": "nube",
+      "dominios": [
+        "cloudflare.com",
+        "workers.dev",
+        "pages.dev",
+        "cloudflare-dns.com"
+      ],
+      "paquetes": [
+        "cloudflare",
+        "github.com/cloudflare/cloudflare-go"
+      ],
+      "palabras": [
+        "cloudflare",
+        "cf-ray",
+        "wrangler"
+      ],
+      "estado_pq": "listo",
+      "resumen_pq": "Cloudflare dice que los sitios y APIs servidos por TLS 1.3 soportan intercambio de llaves híbrido X25519MLKEM768; la protección aplica solo si el cliente también lo soporta. Origen y túneles: híbrido si el origen también lo soporta. Firmas ML-DSA/certificados aún no son general. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography",
+          "titulo": "Post-quantum cryptography (Cloudflare docs)",
+          "fecha": "2026-12-07"
+        }
+      ],
+      "contacto_publico": "https://developers.cloudflare.com/support",
+      "pregunta_sugerida": "Hola, usamos Cloudflare. ¿En cuáles de sus servicios ya está disponible TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y qué debemos actualizar del lado nuestro para usarlo? Gracias.",
+      "pregunta_sugerida_en": "Hello, we use Cloudflare. In which of your services is TLS with hybrid key exchange (for example X25519MLKEM768) available, and what do we need to update on our side to use it? Thanks.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "digitalocean",
+      "nombre": "DigitalOcean",
+      "tipo": "hosting",
+      "dominios": [
+        "digitalocean.com",
+        "digitaloceanspaces.com",
+        "ondigitalocean.app"
+      ],
+      "paquetes": [
+        "digitalocean",
+        "python-digitalocean",
+        "github.com/digitalocean/godo"
+      ],
+      "palabras": [
+        "digitalocean",
+        "droplet",
+        "doctl"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "DigitalOcean dice que soporta cifrados 'PQC-safe' en todos sus dominios, incluido el CDN de Spaces, y que alineará su trabajo con ML-KEM y ML-DSA; sin calendario. El texto no nombra el algoritmo exacto. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean",
+          "titulo": "How DigitalOcean is Preparing for Post-Quantum Cryptography",
+          "fecha": "2026-12-03"
+        }
+      ],
+      "contacto_publico": "https://www.digitalocean.com/support",
+      "pregunta_sugerida": "Hola, alojamos nuestro sitio con DigitalOcean. ¿Sus servidores o su CDN ya ofrecen TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen una fecha para el correo, SSH y los certificados? Gracias de antemano.",
+      "pregunta_sugerida_en": "Hello, we host our site with DigitalOcean. Do your servers or CDN already offer TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and do you have a date for email, SSH and certificates? Thanks in advance.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "hostinger",
+      "nombre": "Hostinger",
+      "tipo": "hosting",
+      "dominios": [
+        "hostinger.com",
+        "hostinger.mx",
+        "hstgr.io"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "hostinger"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "Hostinger dice que su CDN usa intercambio de llaves postcuántico desde 2025-11; correo, SSH, FTP y certificados aún no. Calendario público: hosting e internas 2027-06-30; SSH, certificados y firmas de correo 2027-09-30; resto 2027-12-31. R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://www.hostinger.com/blog/?p=11584",
+          "titulo": "Where Hostinger stands on post-quantum encryption",
+          "fecha": "2026-12-04"
+        }
+      ],
+      "contacto_publico": "https://www.hostinger.mx",
+      "pregunta_sugerida": "Hola, alojamos nuestro sitio con Hostinger. ¿Sus servidores o su CDN ya ofrecen TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen una fecha para el correo, SSH y los certificados? Gracias de antemano.",
+      "pregunta_sugerida_en": "Hello, we host our site with Hostinger. Do your servers or CDN already offer TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and do you have a date for email, SSH and certificates? Thanks in advance.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "godaddy",
+      "nombre": "GoDaddy",
+      "tipo": "hosting",
+      "dominios": [
+        "godaddy.com",
+        "secureserver.net"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "godaddy",
+        "secureserver"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "GoDaddy dice que la mayoría de clientes no necesita cambiar su certificado a uno PQC hoy y que vigilará NIST y CA/Browser Forum, sin fechas ni productos. No es un plan con fecha: se deja desconocido. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin cambios.",
+      "fuentes": [
+        {
+          "url": "https://www.godaddy.com/resources/skills/what-website-owners-should-know-about-pqc-certificates",
+          "titulo": "PQC certificates: What website owners should know about the future of SSL/TLS security",
+          "fecha": "2026-09-02"
+        }
+      ],
+      "contacto_publico": "https://www.godaddy.com/help",
+      "pregunta_sugerida": "Hola, alojamos nuestro sitio con GoDaddy. ¿Sus servidores o su CDN ya ofrecen TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen una fecha para el correo, SSH y los certificados? Gracias de antemano.",
+      "pregunta_sugerida_en": "Hello, we host our site with GoDaddy. Do your servers or CDN already offer TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and do you have a date for email, SSH and certificates? Thanks in advance.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "google-workspace",
+      "nombre": "Google Workspace (Gmail)",
+      "tipo": "correo",
+      "dominios": [
+        "google.com",
+        "gmail.com",
+        "googlemail.com",
+        "aspmx.l.google.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "google workspace",
+        "gsuite",
+        "gmail",
+        "aspmx.l.google.com",
+        "smtp.gmail.com"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "Alcance limitado. Google dice (hoja de ruta de Google Cloud, 2026-08-11) que google.com y *.googleapis.com ya usan ML-KEM en modo híbrido y lista, sin fecha, habilitar la orquestación postcuántica para el cifrado del lado del cliente (CSE) y los administradores externos de llaves (EKM) de Workspace. Su ayuda de administrador sobre los cifrados de TLS SMTP de Gmail (actualizada en mayo de 2025) no menciona grupos postcuánticos en la parte leída. Cloudflare (tercero) cita a Google Workspace como proveedor con intercambio de llaves híbrido, pero no se encontró una fuente oficial de Google que lo diga de Gmail.",
+      "fuentes": [
+        {
+          "url": "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap",
+          "titulo": "Google Cloud: hoja de ruta de criptografía postcuántica (menciona Workspace CSE y EKM)",
+          "fecha": "2026-08-11",
+          "cita": "\"Enable PQC orchestration for Google Workspace Client-side Encryption (CSE) and External Key Managers (EKM).\""
+        },
+        {
+          "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/ciphers-for-gmail-smtp-tls-connections?hl=en",
+          "titulo": "Google Workspace Admin: cifrados de conexiones TLS SMTP de Gmail (lista de mayo de 2025)",
+          "fecha": "2026-12-13",
+          "cita": "\"This list of ciphers for TLS negotiation was updated in May 2025.\" (no lista grupos postcuánticos en la parte leída)"
+        },
+        {
+          "url": "https://developers.cloudflare.com/changelog/post/2026-08-17-post-quantum-key-exchange-mx/",
+          "titulo": "Cloudflare (tercero): correo con intercambio de llaves híbrido X25519MLKEM768",
+          "fecha": "2026-08-17",
+          "cita": "\"...a provider that supports post-quantum hybrid key agreement (like Google Workspace)\""
+        }
+      ],
+      "contacto_publico": "https://support.google.com/a",
+      "pregunta_sugerida": "Hola, usamos Google Workspace. ¿Gmail (SMTP, IMAP y web) ya negocia TLS con intercambio de llaves híbrido X25519MLKEM768 con servidores externos y con nuestros clientes, y habrá una fecha para el cifrado del lado del cliente (CSE) con criptografía postcuántica? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use Google Workspace. Does Gmail (SMTP, IMAP and web) already negotiate TLS with hybrid X25519MLKEM768 key exchange with external servers and with our clients, and will there be a date for client-side encryption (CSE) with post-quantum cryptography? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "microsoft-365",
+      "nombre": "Microsoft 365 (Exchange Online)",
+      "tipo": "correo",
+      "dominios": [
+        "outlook.com",
+        "office365.com",
+        "microsoft.com",
+        "protection.outlook.com",
+        "office.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "office365",
+        "microsoft 365",
+        "protection.outlook.com",
+        "smtp.office365.com"
+      ],
+      "estado_pq": "en_camino",
+      "resumen_pq": "Alcance limitado. Microsoft dice que Windows ya tiene intercambio de llaves híbrido postcuántico en su TLS (Windows 11 24H2 o posterior y Windows Server 2025) y que su meta es pasar productos y servicios a criptografía postcuántica para 2029. La página oficial de Exchange Online sobre TLS (última actualización 2023-11-27) no menciona criptografía postcuántica, así que no hay fuente de que el correo de Microsoft 365 la ofrezca hoy.",
+      "fuentes": [
+        {
+          "url": "https://microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts",
+          "titulo": "Microsoft Security Blog: Microsoft avanza en seguridad a prueba de cuánticos",
+          "fecha": "2026-06-30",
+          "cita": "\"the goal is to transition products and services to PQC by 2029\""
+        },
+        {
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619",
+          "titulo": "Microsoft: preparando el futuro postcuántico con TLS en Windows",
+          "fecha": "2026-11-11",
+          "cita": "Windows introdujo \"post-quantum hybrid key exchange\" en su pila TLS; aplica a Windows 11 24H2 y posterior y a Windows Server 2025"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/exchange-online-uses-tls-to-secure-email-connections",
+          "titulo": "Microsoft Learn: cómo Exchange Online usa TLS para el correo (última actualización 2023-11-27)",
+          "fecha": "2026-12-13",
+          "cita": "\"By default, Exchange Online always uses opportunistic TLS.\" (no menciona criptografía postcuántica)"
+        }
+      ],
+      "contacto_publico": "https://learn.microsoft.com/microsoft-365",
+      "pregunta_sugerida": "Hola, usamos Microsoft 365. ¿Exchange Online (SMTP, IMAP, Outlook en la web) ya ofrece TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y dónde podemos ver la fecha prevista? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use Microsoft 365. Does Exchange Online (SMTP, IMAP, Outlook on the web) already offer TLS with hybrid key exchange (for example X25519MLKEM768), and where can we see the planned date? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "zoho",
+      "nombre": "Zoho Mail / Workplace",
+      "tipo": "correo",
+      "dominios": [
+        "zoho.com",
+        "zoho.com.mx",
+        "zohomail.com",
+        "zoho.eu"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "zoho",
+        "smtp.zoho.com"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada en esta ronda (2026-12-11) sobre su plan postcuántico. Ronda 5: sin declaración pública al 2026-12-11 (búsqueda en sus dominios oficiales sin resultados sobre criptografía postcuántica). R19.37 (2026-12-13): revisado de nuevo; sin fuente pública nueva sobre TLS híbrido o criptografía postcuántica. Las mediciones de terceros sobre su correo no se usan aquí por no ser fuente del proveedor.",
+      "fuentes": [],
+      "contacto_publico": "https://www.zoho.com/mail/help",
+      "pregunta_sugerida": "Hola, usamos el correo de Zoho Mail / Workplace. ¿Su servicio de correo (SMTP, IMAP y web) ya negocia TLS con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y dónde podemos ver su plan postcuántico? Muchas gracias.",
+      "pregunta_sugerida_en": "Hello, we use Zoho Mail / Workplace for email. Does your mail service (SMTP, IMAP and web) already negotiate TLS with hybrid key exchange (for example X25519MLKEM768), and where can we see your post-quantum plan? Thank you very much.",
+      "revisado": "2026-12-13"
+    },
+    {
+      "id": "neubox",
+      "nombre": "Neubox",
+      "tipo": "hosting",
+      "dominios": [
+        "neubox.com"
+      ],
+      "paquetes": [],
+      "palabras": [
+        "neubox"
+      ],
+      "estado_pq": "desconocido",
+      "resumen_pq": "Sin fuente pública encontrada (revisado 2026-12-13, R19.37) sobre TLS híbrido o criptografía postcuántica.",
+      "fuentes": [],
+      "contacto_publico": "https://www.neubox.com",
+      "pregunta_sugerida": "Hola, alojamos nuestro sitio con Neubox. ¿Sus servidores o su CDN ya ofrecen TLS 1.3 con intercambio de llaves híbrido (por ejemplo X25519MLKEM768) y tienen una fecha para el correo, SSH y los certificados? Gracias de antemano.",
+      "pregunta_sugerida_en": "Hello, we host our site with Neubox. Do your servers or CDN already offer TLS 1.3 with hybrid key exchange (for example X25519MLKEM768), and do you have a date for email, SSH and certificates? Thanks in advance.",
+      "revisado": "2026-12-13"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+# Plantilla de GitLab CI para pqc-scan (Tepantli).
+#
+# Uso en tu .gitlab-ci.yml:
+#   include:
+#     - local: ci/gitlab/pqc-scan.gitlab-ci.yml          # si copias el archivo a tu repo
+#   # o, si tienes el repositorio de Tepantli espejeado en tu GitLab:
+#   #  - project: "grupo/tepantli"
+#   #    file: "ci/gitlab/pqc-scan.gitlab-ci.yml"
+#
+# En merge requests revisa SOLO las líneas nuevas (contra CI_MERGE_REQUEST_DIFF_BASE_SHA)
+# y falla el pipeline si hay rojo. En la rama principal hace un escaneo completo.
+# Además genera `pqc-resumen-pr.md` (semáforo, conteos y rojos NUEVOS contra la rama base,
+# sin código) y el reporte de Code Quality para que los rojos salgan en el MR. La base se
+# escanea con `git archive` local: sin red extra y sin tokens.
+#
+# Variables de GitLab que usa (documentación: docs.gitlab.com/ci/variables/predefined_variables):
+#   CI_MERGE_REQUEST_DIFF_BASE_SHA     (base de la comparación; GitLab 13.7+, pipelines de MR)
+#   CI_MERGE_REQUEST_TARGET_BRANCH_SHA (alterna; confirmado: viene VACÍA en pipelines de MR normales y
+#                                       solo se llena en pipelines de resultados combinados)
+#   CI_MERGE_REQUEST_TARGET_BRANCH_NAME, CI_COMMIT_BRANCH, CI_DEFAULT_BRANCH, CI_PIPELINE_SOURCE
+# Si no hay ninguna de las dos de base, solo se hace el escaneo completo (sin "rojos nuevos").
+# Formato de Code Quality (confirmado): arreglo JSON; cada objeto con description, check_name,
+# fingerprint, severity (info|minor|major|critical|blocker), location.path (sin "./") y
+# location.lines.begin. Fuentes (consultadas el 2026-12-11):
+#   https://docs.gitlab.com/ci/testing/code_quality
+#   https://archives.docs.gitlab.com/16.2/ee/ci/variables/predefined_variables.html
+#   https://gitlab.com/gitlab-org/gitlab/-/issues/28252
+#
+# Solo lee el repositorio: no cambia archivos y no manda nada fuera del runner.
+
+variables:
+  PQC_RUTA: "."                 # carpeta a revisar
+  PQC_FALLA_EN: "rojo"          # rojo | amarillo
+  PQC_EXCLUIR: ""               # globs separados por espacio (también se lee .pqcignore)
+  # De dónde instalar el escáner: carpeta local o especificación pip
+  # (p. ej. "git+https://gitlab.ejemplo.com/grupo/tepantli.git#subdirectory=escaner").
+  PQC_ESCANER: "./escaner"
+  PQC_IDIOMA: "es"              # idioma del resumen: es | en
+  PQC_EXCEPCIONES: ""           # ruta de excepciones.json desde la raíz (opcional): avisa si vencen y las vencidas dejan de ocultar
+
+pqc-scan:
+  stage: test
+  image: python:3.12            # trae git; la variante -slim no
+  variables:
+    GIT_DEPTH: "0"              # historial completo para poder comparar
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - python -m pip install --quiet --disable-pip-version-check "$PQC_ESCANER"
+    - |
+      set +e
+      set -f  # que el shell no expanda los globs de PQC_EXCLUIR
+      args="codigo $PQC_RUTA --json pqc.json --cbom pqc-cbom.json --markdown pqc-resumen.md --codequality gl-code-quality.json --falla-en $PQC_FALLA_EN"
+      if [ "$PQC_RUTA" != "." ]; then args="$args --prefijo $PQC_RUTA"; fi
+      exc_pr=""
+      if [ -n "$PQC_EXCEPCIONES" ]; then
+        if [ -f "$PQC_EXCEPCIONES" ]; then exc_pr="--excepciones $PQC_EXCEPCIONES"; args="$args $exc_pr"
+        else echo "Aviso: no existe el archivo de excepciones $PQC_EXCEPCIONES; se ignora."; fi
+      fi
+      for patron in $PQC_EXCLUIR; do args="$args --excluir $patron"; done
+      base_ref="${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_MERGE_REQUEST_TARGET_BRANCH_SHA}"
+      if [ -n "$base_ref" ]; then
+        git fetch --quiet origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" || true
+        echo "Revisando solo las líneas nuevas contra $base_ref"
+        args="$args --diff $base_ref"
+      else
+        echo "Escaneo completo de $PQC_RUTA"
+      fi
+      pqc-scan $args
+      codigo=$?
+      [ -f pqc-resumen.md ] && cat pqc-resumen.md
+
+      # Resumen para el MR (sin código): rojos nuevos contra la base, todo local.
+      case "$PQC_IDIOMA" in es|en) ;; *) PQC_IDIOMA=es ;; esac
+      resumen_ok=0
+      if [ -n "$base_ref" ] && [ -f pqc.json ]; then
+        base_dir=$(mktemp -d)
+        comunes=""
+        for patron in $PQC_EXCLUIR; do comunes="$comunes --excluir $patron"; done
+        if git archive "$base_ref" | tar -x -C "$base_dir" 2>/dev/null && [ -d "$base_dir/$PQC_RUTA" ]; then
+          exc_base=""
+          if [ -n "$PQC_EXCEPCIONES" ] && [ -f "$base_dir/$PQC_EXCEPCIONES" ]; then exc_base="--excepciones $PQC_EXCEPCIONES"; fi
+          pqc-scan codigo "$PQC_RUTA" --json pqc-completo.json $comunes $exc_pr >/dev/null 2>&1
+          (cd "$base_dir" && pqc-scan codigo "$PQC_RUTA" --json "$OLDPWD/pqc-base.json" $comunes $exc_base >/dev/null 2>&1)
+          if [ -f pqc-completo.json ] && [ -f pqc-base.json ] \
+             && pqc-scan resumen-pr --resultados pqc-completo.json --base pqc-base.json \
+                  --idioma "$PQC_IDIOMA" --salida pqc-resumen-pr.md; then
+            resumen_ok=1
+          fi
+        fi
+        rm -rf "$base_dir"
+      elif [ -f pqc.json ]; then
+        pqc-scan resumen-pr --resultados pqc.json --idioma "$PQC_IDIOMA" --salida pqc-resumen-pr.md && resumen_ok=1
+      fi
+      [ "$resumen_ok" -eq 1 ] && cat pqc-resumen-pr.md
+      exit $codigo
+  artifacts:
+    when: always
+    expose_as: "pqc-scan"
+    paths:
+      - pqc.json
+      - pqc-cbom.json
+      - pqc-resumen.md
+      - pqc-resumen-pr.md
+    reports:
+      codequality: gl-code-quality.json
+    expire_in: 30 days

@@ -1,0 +1,9 @@
+{
+  "name": "tiendita-web-avance",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Ejemplo inventado para la demo de Tepantli (a medio migrar)",
+  "dependencies": {
+    "node-forge": "0.10.0"
+  }
+}

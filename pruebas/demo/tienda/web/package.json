@@ -1,0 +1,10 @@
+{
+  "name": "tiendita-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ejemplo inventado para la demo de Tepantli",
+  "dependencies": {
+    "node-forge": "0.10.0",
+    "jsonwebtoken": "8.5.1"
+  }
+}

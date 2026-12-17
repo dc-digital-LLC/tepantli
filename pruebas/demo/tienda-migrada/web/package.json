@@ -1,0 +1,7 @@
+{
+  "name": "tiendita-web-migrada",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Ejemplo inventado para la demo de Tepantli (ya migrada): sin node-forge, solo el módulo crypto de Node",
+  "dependencies": {}
+}

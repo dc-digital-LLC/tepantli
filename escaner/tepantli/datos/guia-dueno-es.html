@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Guía del dueño | Tepantli</title>
+<meta name="description" content="Dos páginas para imprimir: qué es la letra A–E, qué hacer con un rojo, quién lo arregla y qué no promete el reporte.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .75rem}.lead{font-size:1.2rem;color:var(--mut)}
+h2{font-size:1.4rem;margin:0 0 .5rem}section{padding:1.5rem 0;border-top:1px solid var(--bd)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;overflow-wrap:anywhere}
+footer{padding:2rem 1.25rem;color:var(--mut)}
+@media print{@page{margin:14mm}:root{--bg:#fff;--fg:#000;--mut:#333;--card:#eee;--bd:#999;--ac:#000}
+body{font-size:10pt;line-height:1.4}nav,.skip,footer{display:none}header,main{max-width:none;padding:0}
+h1{font-size:20pt;margin:0 0 4pt}.lead{font-size:11pt}h2{font-size:12pt;break-after:avoid;margin:10pt 0 3pt}
+p,ul,ol{margin:3pt 0}li{break-inside:avoid}.g2{break-before:page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav aria-label="Navegación"><a href="index.html">Tepantli</a><a href="en/owner-guide.html" hreflang="en">English</a></nav></header>
+<main id="main">
+<h1>Guía del dueño</h1><p class="lead">Dos páginas para imprimir (carta o A4). Tu código nunca sale de tu computadora.</p>
+<p><b>Inventario y plan de migración; no es una certificación ni garantía de cumplimiento legal.</b></p>
+<!--guia:inicio-->
+<h2 id="letra">1. Qué es la letra A–E</h2>
+<p>La letra es una nota de prioridad que el reporte pone junto al <b>semáforo</b>: <b>A</b> es muy poca exposición y <b>E</b> es muy alta. Sirve para decidir por dónde empezar, no para presumir ni para firmar nada.</p>
+<p>Se calcula sumando puntos de riesgo (menos puntos es mejor):</p>
+<ul>
+<li>Cada <b>hallazgo</b> en rojo suma bastante más que uno en amarillo.</li>
+<li>Suma un poco más si hay lugares abiertos sin arreglo guiado o que dependen de un proveedor.</li>
+<li>Suma también por cada área que no se escaneó (código, red): lo que no se mira no mejora la nota.</li>
+</ul>
+<p>Hay dos topes. Un rojo <b>crítico</b> (algo ya roto hoy: una llave RSA de menos de 2048 bits, SHA-1 o MD5, TLS 1.0 o 1.1, DES o RC4) impide pasar de <b>C</b>. Un rojo <b>alto</b> (solo riesgo cuántico, por ejemplo TLS sin ML-KEM) suma puntos pero no pone tope. Si algo quedó sin escanear, la letra tampoco pasa de <b>B</b>. La fórmula completa viene escrita en tu reporte.</p>
+<h2 id="rojo">2. Qué hacer con un rojo</h2>
+<ol>
+<li>Empieza por los críticos: ya no hay que esperar a la computadora cuántica para que fallen.</li>
+<li>Lee la ficha del hallazgo: dice en palabras sencillas qué pasa si no se arregla y quién lo arregla.</li>
+<li>Pide una fecha. No hace falta entender la criptografía; hace falta una persona responsable y un día.</li>
+<li>Después del cambio, vuelve a escanear: el semáforo y la letra deben mejorar. Si no mejoran, el cambio no sirvió.</li>
+<li>Los amarillos se programan; los verdes no necesitan nada.</li>
+</ol>
+<div class="g2"></div>
+<h2 id="quien">3. Quién lo arregla</h2>
+<p>Cada hallazgo del reporte trae una de dos etiquetas:</p>
+<ul>
+<li><b>Lo arreglas tú</b>: está en tu código, tus servidores o tu configuración. Lo cambia tu programador o tu encargado de sistemas (la IA de tu programador también puede proponer el cambio; tú o él lo aprueban).</li>
+<li><b>Lo arregla tu proveedor</b>: depende de alguien más, como tu banco, tu PAC de facturación, tu correo o la e.firma. Tu parte es preguntar, guardar la respuesta y decidir qué hacer si tarda.</li>
+</ul>
+<h2 id="pedir">4. Cómo pedirlo</h2>
+<p><b>A tu programador:</b> «Este reporte marca un hallazgo en rojo en [archivo o servidor]. ¿Puedes cambiarlo y decirme para cuándo? Cuando termines, corre <code>pqc-scan</code> otra vez y mándame el resultado nuevo.» La lista completa de preguntas está en <a href="que-pedirle-al-programador.html">Qué pedirle a tu programador</a>.</p>
+<p><b>A tu proveedor:</b> «¿Tienen un plan para usar criptografía postcuántica en el servicio que usamos? ¿Para qué fecha? ¿Qué debemos cambiar de nuestro lado, por ejemplo cambiar una llave?» Para armar las preguntas por tipo de proveedor, corre:</p>
+<p><code>pqc-scan guia-proveedores --por fase --html guia-proveedores.html</code></p>
+<p>Genera una guía imprimible con las preguntas de cada proveedor de México (e.firma, facturación, banco, correo). Guarda cada respuesta con <code>pqc-scan seguimiento</code>.</p>
+<h2 id="no">5. Qué no promete el reporte</h2>
+<ul>
+<li>Es un inventario y un plan de migración, nada más: no certifica nada ni asegura resultados ante la ley.</li>
+<li>Una buena letra no significa que no haya riesgo: solo dice lo que el escáner pudo ver en lo que escaneó.</li>
+<li>Los datos de proveedores pueden estar por confirmar; confirma con cada proveedor.</li>
+<li>Un experto en seguridad debe revisar el plan antes de que lo uses ante un cliente, un banco o una autoridad.</li>
+<li>Tu código, tus resultados y tus llaves se quedan en tu computadora: el reporte solo es un resumen.</li>
+</ul>
+<!--guia:fin-->
+</main>
+<footer><p>Borrador local, sin cookies, sin analítica y sin recursos externos.</p></footer>
+</body>
+</html>

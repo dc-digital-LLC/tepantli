@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How to read your report | Tepantli</title>
+<meta name="description" content="Short owner guide: colors, providers and what to do first.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../como-leer-tu-reporte.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>How to read your report</h1><p class="lead">A short guide for the owner. Your code never leaves your computer.</p></section>
+<section id="colors"><h2>What each color means</h2><ul class="sem" style="flex-direction:column"><li class="card"><span class="dot r">Red</span><br>Breakable by a quantum computer or already broken today. Handle first.</li><li class="card"><span class="dot y">Yellow</span><br>Not broken, but the change needs planning.</li><li class="card"><span class="dot g">Green</span><br>Already uses something post-quantum or hybrid. Nothing to do.</li></ul></section>
+<section id="provider"><h2>What "depends on a provider" means</h2><p>Some problems are not yours to fix: they depend on someone else, such as your invoicing PAC, your bank, your email or the SAT with the e.firma. The report flags it and tells you what to ask that provider. Your part is to ask and keep their answer.</p></section>
+<section id="first"><h2>What to do first</h2><ol><li>Start with the reds that you or your developer can change.</li><li>Ask the flagged providers for their post-quantum plan.</li><li>Schedule the yellows; they are not urgent but must not be forgotten.</li><li>Scan again after each change to see the traffic light improve.</li></ol></section>
+<section id="guide"><p>To print: the <a href="owner-guide.html">owner guide</a> (2 pages).</p></section>
+<section id="glosario"><p>Unfamiliar word? See the <a href="glossary.html">glossary</a>.</p></section>
+<section id="aviso"><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources.</p></footer>
+</body>
+</html>

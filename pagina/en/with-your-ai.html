@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>With your AI | Tepantli</title>
+<meta name="description" content="How to use the MCP connector: find, let your AI change, re-verify and get the proof.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Navigation"><a href="index.html">Tepantli</a><a href="../con-tu-ia.html" hreflang="es">Español</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>With your AI</h1><p class="lead">The connector (MCP) links the scanner with the AI you already use, such as Claude Code. Your code never leaves your computer.</p></section>
+<section id="flow"><h2>The cycle</h2><ul class="sem" style="flex-direction:column"><li class="card"><strong>1. Find</strong><br>Our scanner checks your project and returns the findings (red first): rule, level, algorithm, file, line and fix. Tool: <code>escanear</code>.</li><li class="card"><strong>2. The AI changes</strong><br>Your AI explains the finding (<code>explicar_hallazgo</code>), asks for the replacement guide (<code>sugerir_cambio</code>) and edits the code. If the finding is the configuration of PostgreSQL, Redis, Postfix, Dovecot or MariaDB, <code>arreglos_servicios</code> shows the proposed diff (propose-only: it never writes). You review the change.</li><li class="card"><strong>3. Re-verify</strong><br>The scanner checks again with <code>reverificar</code> and compares: what was fixed, what remains and what appeared.</li><li class="card"><strong>4. The proof</strong><br>You get a technical summary with date, counts and a SHA-256 fingerprint, saved in your <code>.pqc/mcp/pruebas/</code> folder.</li></ul></section>
+<section id="privacy"><h2>What leaves your computer</h2><ul><li>The server runs on your computer and talks to your client over standard input and output. It does not use the network: it opens no ports.</li><li>It works only inside the folder you give it and rejects paths outside it.</li><li>It passes the AI only what it asks for, with no code by default. The line text goes only if explicitly requested.</li><li>What your AI does with that information depends on your client and your AI; review their terms.</li><li>It does not change files, except <code>arreglar_tls</code> with an explicit <code>aplicar=true</code> (with a backup, and reversible).</li></ul></section>
+<section id="connect"><h2>How to connect it to Claude Code</h2><p>You need <code>pqc-scan</code> installed. From your project folder:</p><pre class="card"><code>claude mcp add --transport stdio pqc-scan -- pqc-scan mcp --raiz . --solo-lectura</code></pre><p>Other MCP clients that use stdio also work: command <code>pqc-scan</code> and arguments <code>mcp --raiz /path/to/your/project</code>.</p></section>
+<section id="otros"><h2>Codex, Cursor, VS Code, Gemini CLI, Windsurf, Zed, JetBrains and Cline</h2><p>Codex and VS Code: configuration taken from their official documentation (read on 2026-12-11). Cursor: NOT confirmed against its official documentation. Gemini CLI, Windsurf, Zed, JetBrains and Cline: taken from their official documentation (read on 2026-12-13); the Windsurf path, the Zed path and the Cline IDE-extension path are to be confirmed. We did not install or test them; anything unconfirmed says &quot;to be confirmed&quot;.</p><h3>Codex CLI</h3><p>File: <code>~/.codex/config.toml (global) o .codex/config.toml (proyecto, solo en proyectos de confianza)</code> · Source: <code>developers.openai.com/codex/mcp (redirige a learn.chatgpt.com/docs/extend/mcp); código: openai/codex, commit 002f775, codex-rs/config/src/mcp_types.rs (campos command, args, env, cwd, startup_timeout_sec, enabled)</code> (2026-12-11) · Status: confirmado el formato; sin probar con Codex instalado</p><pre class="card"><code>[mcp_servers.pqc-scan]
+command = &quot;pqc-scan&quot;
+args = [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+</code></pre><p>Table [mcp_servers.NAME] with command, args, and optional env, cwd, startup_timeout_sec, enabled. cwd is the folder the server starts from (the docs give no default; in Codex source, without cwd it starts in the folder Codex itself runs from). --raiz . in a project .codex/config.toml works if you open Codex in that project; in the global config.toml use an absolute path in --raiz or set cwd.</p><h3>Cursor</h3><p>File: <code>.cursor/mcp.json (proyecto) o ~/.cursor/mcp.json (global)</code> · Source: <code>cursor.com/docs/mcp (hoy redirige a docs.grok.com/build/agents-window/mcp, que NO es la documentación de Cursor)</code> (2026-12-11) · Status: por confirmar</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>TO BE CONFIRMED in Cursor&#x27;s official documentation: the cursor.com/docs pages redirected to another site (docs.grok.com) and Cursor&#x27;s own page could not be read. The .cursor/mcp.json path and the mcpServers key match what that other site says it reads for compatibility, but it is not an official Cursor source. If your version asks for &quot;type&quot;: &quot;stdio&quot;, add it.</p><h3>VS Code</h3><p>File: <code>.vscode/mcp.json (espacio de trabajo) o el `mcp.json` de tu perfil (comando «MCP: Open User Configuration»)</code> · Source: <code>code.visualstudio.com/docs/agents/reference/mcp-configuration (repo microsoft/vscode-docs, commit 4a7b499, aprobado 2026-12-09)</code> (2026-12-11) · Status: confirmado el formato; sin probar en VS Code</p><pre class="card"><code>{
+  &quot;servers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>The root key is servers (not mcpServers); type is required. in VS Code the server's working folder defaults to the project folder (cwd). Also: the &quot;MCP: Add Server&quot; command → &quot;Command (stdio)&quot; (code.visualstudio.com/docs/agent-customization/mcp-servers). VS Code asks you to trust the server the first time. NOTE: VS Code's documentation (2026-12-09) says NEW Copilot configurations use .mcp.json at the workspace root (with mcpServers; needs an experimental setting) or ~/.copilot/mcp-config.json, and that .vscode/mcp.json is the editor-managed servers format (above). That Copilot change is still to be confirmed with a real test; the example above remains the documented .vscode/mcp.json format.</p><h3>Gemini CLI</h3><p>File: <code>.gemini/settings.json (proyecto) o ~/.gemini/settings.json (usuario)</code> · Source: <code>github.com/google-gemini/gemini-cli, docs/tools/mcp-server.md (rama main; `gemini mcp add [opciones] &lt;nombre&gt; &lt;comandoOUrl&gt; [args...]`, `mcpServers` con command, args, cwd, trust)</code> (2026-12-13) · Status: confirmado el formato y las dos rutas de `gemini mcp add` (ámbito proyecto por defecto, `-s user` para usuario); sin probar con Gemini CLI instalado; la línea de comandos con argumentos que empiezan con `--`: por confirmar (si falla, usa el JSON)</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>Root key mcpServers. Documented optional fields: cwd, trust (default false; do NOT set it to true: it skips tool confirmations), env. The documentation does not say which folder the server starts from: if unsure, use an absolute path in --raiz or set cwd. Or from the command line: <code>gemini mcp add pqc-scan pqc-scan mcp --raiz . --solo-lectura</code>.</p><h3>Windsurf</h3><p>File: <code>el archivo que abre la acción «Open MCP config file» de Cascade (según la documentación: ~/.config/devin/mcp_config.json en macOS y Linux, %AppData%/devin/mcp_config.json en Windows; el editor también descubre ~/.codeium/windsurf/mcp_config.json)</code> · Source: <code>docs.windsurf.com/windsurf/cascade/mcp (redirige a docs.devin.ai/windsurf/plugins/cascade/mcp; `mcpServers` con command, args, env)</code> (2026-12-13) · Status: formato confirmado; la RUTA exacta por confirmar: la documentación nombra dos archivos distintos (devin y codeium/windsurf) y no habla de configuración por proyecto; sin probar con Windsurf instalado</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>TO BE CONFIRMED path: use Cascade&#x27;s &quot;Open MCP config file&quot; action to open the right file for your version. Stdio servers do not use OAuth; the documentation allows environment variables in command, args and env (syntax &quot;env:NAME&quot; inside braces, preceded by a dollar sign). No per-project config is documented, so put an absolute path in --raiz.</p><h3>Zed</h3><p>File: <code>el settings.json de Zed (ábrelo con la acción «zed: open settings file»); la ruta exacta por sistema y la configuración por proyecto: por confirmar</code> · Source: <code>zed.dev/docs/ai/mcp (llave `context_servers`, servidor local con command, args, env)</code> (2026-12-13) · Status: formato confirmado; ruta del archivo y configuración por proyecto por confirmar (la página no las da); sin probar con Zed instalado</p><pre class="card"><code>{
+  &quot;context_servers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>Add the context_servers key to your settings.json (merge it with what you already have; do not paste a second root {}). Local server: command, args, env. The starting folder was not confirmed: use an absolute path in --raiz.</p><h3>JetBrains (AI Assistant y Junie)</h3><p>File: <code>AI Assistant: Settings | Tools | AI Assistant | Model Context Protocol (MCP) → Add → STDIO y pegar el JSON (la página no dice dónde lo guarda). Junie: .junie/mcp/mcp.json (proyecto) o ~/.junie/mcp/mcp.json (usuario)</code> · Source: <code>jetbrains.com/help/ai-assistant/configure-an-mcp-server.html (AI Assistant 2026.2) y junie.jetbrains.com/docs/junie-cli-mcp-configuration.html (Junie CLI)</code> (2026-12-13) · Status: formato y rutas de Junie confirmados; en AI Assistant se pega el JSON en un cuadro (sin archivo documentado); sin probar con un IDE de JetBrains instalado</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>Same mcpServers JSON in both. In the AI Assistant dialog you can set the working directory and choose global or this-project-only; that page does not document env. In Junie, local servers use command, args, env; a relative path resolves from the server&#x27;s working directory, so when in doubt use an absolute path in --raiz. Do not keep secrets in the project file if you commit it to git.</p><h3>Cline</h3><p>File: <code>cline_mcp_settings.json: en las extensiones de IDE, panel de Cline → icono «MCP Servers» → pestaña Configure → «Configure MCP Servers» (la ruta por sistema no está en la página); en Cline CLI: ~/.cline/data/settings/cline_mcp_settings.json (o la variable CLINE_MCP_SETTINGS_PATH)</code> · Source: <code>docs.cline.bot/mcp/adding-and-configuring-servers (`mcpServers` con command, args, env, disabled, autoApprove)</code> (2026-12-13) · Status: formato y ruta del CLI confirmados; la ruta de la extensión de IDE: por confirmar (se abre desde el botón); sin probar con Cline instalado</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;],
+      &quot;disabled&quot;: false,
+      &quot;autoApprove&quot;: []
+    }
+  }
+}
+</code></pre><p>Empty autoApprove = Cline asks you to approve each tool; leave it that way. No per-project configuration is documented: put an absolute path in --raiz.</p><p>You can also print each example with <code>pqc-scan mcp --cliente codex</code> (also: claude, cursor, vscode, gemini, windsurf, zed, jetbrains, cline).</p></section>
+<section id="example"><h2>Example prompt for your AI</h2><p class="card">Use pqc-scan to scan the project, explain the red findings and change the first one following sugerir_cambio. Then re-verify and show me the proof.</p></section>
+<section id="aviso"><p class="aviso card">Inventory and migration plan; not a certification or a guarantee of legal compliance.</p></section>
+</main>
+<footer><p>Local draft, no cookies, no analytics and no external resources. The proof is technical evidence generated on your computer.</p></footer>
+</body>
+</html>

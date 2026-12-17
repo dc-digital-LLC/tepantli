@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Con tu IA | Tepantli</title>
+<meta name="description" content="Cómo usar el conector MCP: encontrar, que tu IA cambie, reverificar y obtener la prueba.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav aria-label="Navegación"><a href="index.html">Tepantli</a><a href="en/with-your-ai.html" hreflang="en">English</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>Con tu IA</h1><p class="lead">El conector (MCP) une el escáner con la IA que ya usas, como Claude Code. Tu código nunca sale de tu computadora.</p></section>
+<section id="flujo"><h2>El ciclo</h2><ul class="sem" style="flex-direction:column"><li class="card"><strong>1. Encuentra</strong><br>Nuestro escáner revisa tu proyecto y devuelve los hallazgos (rojos primero): regla, nivel, algoritmo, archivo, línea y arreglo. Herramienta: <code>escanear</code>.</li><li class="card"><strong>2. La IA cambia</strong><br>Tu IA explica el hallazgo (<code>explicar_hallazgo</code>), pide la guía de reemplazo (<code>sugerir_cambio</code>) y edita el código. Si el hallazgo es la configuración de PostgreSQL, Redis, Postfix, Dovecot o MariaDB, <code>arreglos_servicios</code> te muestra el diff propuesto (solo propone: nunca escribe). Tú revisas el cambio.</li><li class="card"><strong>3. Reverifica</strong><br>El escáner vuelve a revisar con <code>reverificar</code> y compara: qué se arregló, qué sigue y qué apareció.</li><li class="card"><strong>4. La prueba</strong><br>Recibes un resumen técnico con fecha, conteos y huella SHA-256, guardado en tu carpeta <code>.pqc/mcp/pruebas/</code>.</li></ul></section>
+<section id="privacidad"><h2>Qué sale de tu computadora</h2><ul><li>El servidor corre en tu computadora y habla con tu cliente por entrada y salida estándar. No usa la red: no abre puertos.</li><li>Solo trabaja dentro de la carpeta que le indiques y rechaza rutas fuera de ella.</li><li>A la IA le pasa solo lo que pide y sin código por defecto. El texto de la línea solo va si se pide expresamente.</li><li>Lo que tu IA haga con esa información depende de tu cliente y de tu IA; revisa sus condiciones.</li><li>No cambia archivos, salvo <code>arreglar_tls</code> con <code>aplicar=true</code> explícito (con respaldo, y se puede deshacer).</li></ul></section>
+<section id="conectar"><h2>Cómo conectarlo con Claude Code</h2><p>Necesitas <code>pqc-scan</code> instalado. Desde la carpeta de tu proyecto:</p><pre class="card"><code>claude mcp add --transport stdio pqc-scan -- pqc-scan mcp --raiz . --solo-lectura</code></pre><p>Otros clientes MCP que usen stdio también sirven: comando <code>pqc-scan</code> y argumentos <code>mcp --raiz /ruta/a/tu/proyecto</code>.</p></section>
+<section id="otros"><h2>Codex, Cursor, VS Code, Gemini CLI, Windsurf, Zed, JetBrains y Cline</h2><p>Codex y VS Code: configuración tomada de su documentación oficial (consultada el 2026-12-11). Cursor: NO confirmada con su documentación oficial. Gemini CLI, Windsurf, Zed, JetBrains y Cline: tomadas de su documentación oficial (consultada el 2026-12-13); la ruta de Windsurf, la de Zed y la de la extensión de Cline están por confirmar. No los instalamos ni los probamos; lo no confirmado dice «por confirmar».</p><h3>Codex CLI</h3><p>Archivo: <code>~/.codex/config.toml (global) o .codex/config.toml (proyecto, solo en proyectos de confianza)</code> · Fuente: <code>developers.openai.com/codex/mcp (redirige a learn.chatgpt.com/docs/extend/mcp); código: openai/codex, commit 002f775, codex-rs/config/src/mcp_types.rs (campos command, args, env, cwd, startup_timeout_sec, enabled)</code> (2026-12-11) · Estado: confirmado el formato; sin probar con Codex instalado</p><pre class="card"><code>[mcp_servers.pqc-scan]
+command = &quot;pqc-scan&quot;
+args = [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+</code></pre><p>Tabla [mcp_servers.NOMBRE] con command, args, y opcionales env, cwd, startup_timeout_sec, enabled. cwd es la carpeta desde la que arranca el servidor (la documentación no da valor por defecto; en el código de Codex, sin cwd arranca en la carpeta desde la que corre Codex). Con --raiz . en .codex/config.toml de un proyecto funciona si abres Codex en ese proyecto; en el config.toml global usa una ruta absoluta en --raiz o pon cwd.</p><h3>Cursor</h3><p>Archivo: <code>.cursor/mcp.json (proyecto) o ~/.cursor/mcp.json (global)</code> · Fuente: <code>cursor.com/docs/mcp (hoy redirige a docs.grok.com/build/agents-window/mcp, que NO es la documentación de Cursor)</code> (2026-12-11) · Estado: por confirmar</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>POR CONFIRMAR en la documentación oficial de Cursor: las páginas de cursor.com/docs redirigieron a otro sitio (docs.grok.com) y no se pudo leer la de Cursor. La ruta .cursor/mcp.json y el campo mcpServers coinciden con lo que ese otro sitio dice leer por compatibilidad, pero no es fuente oficial de Cursor. Si tu versión pide &quot;type&quot;: &quot;stdio&quot;, agrégalo.</p><h3>VS Code</h3><p>Archivo: <code>.vscode/mcp.json (espacio de trabajo) o el `mcp.json` de tu perfil (comando «MCP: Open User Configuration»)</code> · Fuente: <code>code.visualstudio.com/docs/agents/reference/mcp-configuration (repo microsoft/vscode-docs, commit 4a7b499, aprobado 2026-12-09)</code> (2026-12-11) · Estado: confirmado el formato; sin probar en VS Code</p><pre class="card"><code>{
+  &quot;servers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>El campo raíz es servers (no mcpServers); type es obligatorio. en VS Code la carpeta de trabajo del servidor es la del proyecto por defecto (cwd). También: comando «MCP: Add Server» → «Command (stdio)» (code.visualstudio.com/docs/agent-customization/mcp-servers). VS Code te pide confiar en el servidor la primera vez. AVISO: la documentación de VS Code (2026-12-09) dice que para configuraciones NUEVAS de Copilot se usa .mcp.json en la raíz del proyecto (con mcpServers; requiere activar un ajuste experimental) o ~/.copilot/mcp-config.json, y que .vscode/mcp.json es el formato servers administrado por el editor (arriba). Ese cambio de Copilot está por confirmar con una prueba real; el ejemplo de arriba sigue siendo el formato documentado de .vscode/mcp.json.</p><h3>Gemini CLI</h3><p>Archivo: <code>.gemini/settings.json (proyecto) o ~/.gemini/settings.json (usuario)</code> · Fuente: <code>github.com/google-gemini/gemini-cli, docs/tools/mcp-server.md (rama main; `gemini mcp add [opciones] &lt;nombre&gt; &lt;comandoOUrl&gt; [args...]`, `mcpServers` con command, args, cwd, trust)</code> (2026-12-13) · Estado: confirmado el formato y las dos rutas de `gemini mcp add` (ámbito proyecto por defecto, `-s user` para usuario); sin probar con Gemini CLI instalado; la línea de comandos con argumentos que empiezan con `--`: por confirmar (si falla, usa el JSON)</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>Campo raíz mcpServers. Opcionales documentados: cwd, trust (por defecto false; NO lo pongas en true: salta las confirmaciones de herramientas), env. La documentación no dice desde qué carpeta arranca el servidor: si dudas, pon una ruta absoluta en --raiz o usa cwd. O por línea de comandos: <code>gemini mcp add pqc-scan pqc-scan mcp --raiz . --solo-lectura</code>.</p><h3>Windsurf</h3><p>Archivo: <code>el archivo que abre la acción «Open MCP config file» de Cascade (según la documentación: ~/.config/devin/mcp_config.json en macOS y Linux, %AppData%/devin/mcp_config.json en Windows; el editor también descubre ~/.codeium/windsurf/mcp_config.json)</code> · Fuente: <code>docs.windsurf.com/windsurf/cascade/mcp (redirige a docs.devin.ai/windsurf/plugins/cascade/mcp; `mcpServers` con command, args, env)</code> (2026-12-13) · Estado: formato confirmado; la RUTA exacta por confirmar: la documentación nombra dos archivos distintos (devin y codeium/windsurf) y no habla de configuración por proyecto; sin probar con Windsurf instalado</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>POR CONFIRMAR la ruta: usa la acción «Open MCP config file» de Cascade para abrir el archivo correcto de tu versión. Los servidores stdio no usan OAuth; la documentación admite variables de entorno en command, args y env (sintaxis «env:NOMBRE» entre llaves, con signo de pesos delante). Como no hay configuración por proyecto documentada, pon una ruta absoluta en --raiz.</p><h3>Zed</h3><p>Archivo: <code>el settings.json de Zed (ábrelo con la acción «zed: open settings file»); la ruta exacta por sistema y la configuración por proyecto: por confirmar</code> · Fuente: <code>zed.dev/docs/ai/mcp (llave `context_servers`, servidor local con command, args, env)</code> (2026-12-13) · Estado: formato confirmado; ruta del archivo y configuración por proyecto por confirmar (la página no las da); sin probar con Zed instalado</p><pre class="card"><code>{
+  &quot;context_servers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>Agrega la llave context_servers a tu settings.json (júntala con lo que ya tengas; no pegues otro {} raíz). Servidor local: command, args, env. No se confirmó desde qué carpeta arranca: usa una ruta absoluta en --raiz.</p><h3>JetBrains (AI Assistant y Junie)</h3><p>Archivo: <code>AI Assistant: Settings | Tools | AI Assistant | Model Context Protocol (MCP) → Add → STDIO y pegar el JSON (la página no dice dónde lo guarda). Junie: .junie/mcp/mcp.json (proyecto) o ~/.junie/mcp/mcp.json (usuario)</code> · Fuente: <code>jetbrains.com/help/ai-assistant/configure-an-mcp-server.html (AI Assistant 2026.2) y junie.jetbrains.com/docs/junie-cli-mcp-configuration.html (Junie CLI)</code> (2026-12-13) · Estado: formato y rutas de Junie confirmados; en AI Assistant se pega el JSON en un cuadro (sin archivo documentado); sin probar con un IDE de JetBrains instalado</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;]
+    }
+  }
+}
+</code></pre><p>Mismo JSON mcpServers en las dos. En el cuadro de AI Assistant puedes fijar la carpeta de trabajo y elegir nivel global o solo este proyecto; esa página no documenta env. En Junie los servidores locales usan command, args, env; una ruta relativa se resuelve desde la carpeta de trabajo del servidor, así que ante la duda pon una ruta absoluta en --raiz. No guardes secretos en el archivo del proyecto si lo subes a git.</p><h3>Cline</h3><p>Archivo: <code>cline_mcp_settings.json: en las extensiones de IDE, panel de Cline → icono «MCP Servers» → pestaña Configure → «Configure MCP Servers» (la ruta por sistema no está en la página); en Cline CLI: ~/.cline/data/settings/cline_mcp_settings.json (o la variable CLINE_MCP_SETTINGS_PATH)</code> · Fuente: <code>docs.cline.bot/mcp/adding-and-configuring-servers (`mcpServers` con command, args, env, disabled, autoApprove)</code> (2026-12-13) · Estado: formato y ruta del CLI confirmados; la ruta de la extensión de IDE: por confirmar (se abre desde el botón); sin probar con Cline instalado</p><pre class="card"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;pqc-scan&quot;: {
+      &quot;command&quot;: &quot;pqc-scan&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--raiz&quot;, &quot;.&quot;, &quot;--solo-lectura&quot;],
+      &quot;disabled&quot;: false,
+      &quot;autoApprove&quot;: []
+    }
+  }
+}
+</code></pre><p>autoApprove vacío = Cline te pide aprobar cada herramienta; déjalo así. No hay configuración por proyecto documentada: pon una ruta absoluta en --raiz.</p><p>También puedes imprimir cada ejemplo con <code>pqc-scan mcp --cliente codex</code> (también: claude, cursor, vscode, gemini, windsurf, zed, jetbrains, cline).</p></section>
+<section id="ejemplo"><h2>Ejemplo para pedirle a tu IA</h2><p class="card">Usa pqc-scan para escanear el proyecto, explícame los hallazgos rojos y cambia el primero siguiendo sugerir_cambio. Luego reverifica y enséñame la prueba.</p></section>
+<section id="aviso"><p class="aviso card">Inventario y plan de migración; no es una certificación ni garantía de cumplimiento legal.</p></section>
+</main>
+<footer><p>Borrador local, sin cookies, sin analítica y sin recursos externos. La prueba es evidencia técnica generada en tu computadora.</p></footer>
+</body>
+</html>

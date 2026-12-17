@@ -1,0 +1,21 @@
+# Receta integrada (R27.3, O-050). Licencia de esta receta: MIT.
+id = "go-crypto-md5-sha256"
+titulo_es = "Go: crypto/md5 pasa a crypto/sha256 (md5.Sum, md5.New)"
+titulo_en = "Go: crypto/md5 becomes crypto/sha256 (md5.Sum, md5.New)"
+descripcion_es = "Cambia el import \"crypto/md5\" por \"crypto/sha256\", md5.Sum( por sha256.Sum256( y md5.New( por sha256.New(. Solo se aplica si el archivo no se rompe al compilar por eso: si ya usa sha256, importa md5 con alias, usa md5.Size/md5.BlockSize, otro miembro de md5 o arreglos [16]byte, la receta NO cambia nada y queda como guía (hazlo a mano). Aun aplicada, corre `go build` y `go vet`: aquí no se compila Go."
+descripcion_en = "Changes the \"crypto/md5\" import to \"crypto/sha256\", md5.Sum( to sha256.Sum256( and md5.New( to sha256.New(. It only applies if the file will not break at compile time because of it: if it already uses sha256, imports md5 with an alias, uses md5.Size/md5.BlockSize, any other md5 member or [16]byte arrays, the recipe changes NOTHING and stays as a guide (do it by hand). Even when applied, run `go build` and `go vet`: Go is not compiled here."
+licencia = "MIT"
+extensiones = [".go"]
+buscar = ['^(\s*(?:import\s+)?)"crypto/md5"', '\bmd5\.Sum\(', '\bmd5\.New\(']
+reemplazar = ['\1"crypto/sha256"', "sha256.Sum256(", "sha256.New("]
+excepto_si = ['\bsha256\b', '^\s*(?:import\s+)?(?!import\b)[A-Za-z_.]\w*\s+"crypto/md5"', '\bmd5\.(?!Sum\(|New\()', '\[16\](?:byte|uint8)']
+aviso_es = "SHA-256 da 32 bytes (MD5, 16): revisa los lugares donde guardas, comparas o mandas ese resumen a otro sistema. Corre `go build` y tus pruebas antes de aprobar."
+aviso_en = "SHA-256 gives 32 bytes (MD5, 16): check where you store, compare or send that digest to another system. Run `go build` and your tests before approving."
+
+[[ejemplo]]
+antes = "import (\n\t\"crypto/md5\"\n\t\"fmt\"\n)\n\nfunc f(b []byte) string {\n\treturn fmt.Sprintf(\"%x\", md5.Sum(b))\n}\n"
+despues = "import (\n\t\"crypto/sha256\"\n\t\"fmt\"\n)\n\nfunc f(b []byte) string {\n\treturn fmt.Sprintf(\"%x\", sha256.Sum256(b))\n}\n"
+
+[[ejemplo]]
+antes = "import (\n\t\"crypto/md5\"\n)\n\nvar x [16]byte = md5.Sum(nil)\n"
+despues = "import (\n\t\"crypto/md5\"\n)\n\nvar x [16]byte = md5.Sum(nil)\n"

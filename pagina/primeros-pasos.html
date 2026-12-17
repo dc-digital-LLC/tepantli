@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Primeros pasos | Tepantli</title>
+<meta name="description" content="Tres caminos: dueño, programador y encargado de sistemas.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+.sem{display:flex;gap:.75rem;flex-wrap:wrap;padding:0;list-style:none}.sem li{flex:1 1 12rem}
+.dot{font-weight:700}.r{color:var(--r)}.y{color:var(--y)}.g{color:var(--g)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+details{border-bottom:1px solid var(--bd);padding:.6rem 0}summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type=number]{width:6rem;font:inherit;padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:.3rem}
+#res{font-weight:700;margin-top:1rem}.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav aria-label="Navegación"><a href="index.html">Tepantli</a><a href="en/getting-started.html" hreflang="en">English</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>Primeros pasos</h1><p class="lead">Tres caminos, según quién eres. Tu código nunca sale de tu computadora, y el primer escaneo solo mira.</p>
+<p>La lista completa de comandos y opciones está en <code>escaner/COMANDOS.md</code> (se genera con <code>pqc-scan ayuda</code>).</p>
+<p>Si eres dueño, mira también las guías en palabras sencillas (<a href="guia-windows.html">Windows</a>, <a href="guia-google-workspace.html">Google Workspace</a>, <a href="guia-microsoft-365.html">Microsoft 365</a>, <a href="guia-celulares.html">celulares</a>, <a href="guia-banco.html">banco</a> y <a href="guia-efirma.html">e.firma</a>), y empieza por <a href="que-pedirle-al-programador.html">Qué pedirle a tu programador</a>.</p>
+<p>¿Qué hace con tu código? Lee <a href="privacidad.html">Cómo protegemos tu código</a>.</p>
+<p>Ir a: <a href="#duenio">Dueño</a> · <a href="#programador">Programador</a> · <a href="#sistemas">Encargado de sistemas</a></p></section>
+<section id="duenio"><h2>Soy dueño o dueña</h2>
+<ol><li><strong>Pídele a tu programador un escaneo:</strong> que corra <code>pqc-scan codigo .</code> en el proyecto y te comparta el resumen de una página (<code>pqc-scan resumen RESULTADO.json</code>).</li>
+<li><strong>Lee el panel:</strong> <code>pqc-scan app</code> arma en tu computadora una carpeta con el panel, el asistente y los reportes. Mira <a href="como-leer-tu-reporte.html">Cómo leer tu reporte</a> y el <a href="glosario.html">glosario</a>.</li>
+<li><strong>Revisa a tus proveedores:</strong> <code>pqc-scan guia-proveedores</code> te dice qué pedirle a tu PAC, banco o correo, y <code>pqc-scan correos</code> prepara borradores que nunca se envían solos.</li></ol></section>
+<section id="programador"><h2>Soy programador o programadora</h2>
+<ol><li><strong>Instala y escanea</strong> (necesita Python 3.10 o más nuevo; desde una copia del repositorio):<pre class="card"><code>bash instalar.sh</code></pre>En Windows (PowerShell): <code>powershell -ExecutionPolicy Bypass -File .\instalar.ps1</code>. Los dos corren <code>pqc-scan doctor</code> al final para revisar que todo esté listo, sin internet y sin permisos de administrador. Para ver un resultado real con la demo incluida (menos de 5 minutos, un solo comando): <code>bash instalar.sh pruebas/demo/tienda</code>; en Windows, agrega <code>-Ruta pruebas\demo\tienda</code>.</li>
+<li><strong>Escanea tu proyecto:</strong><pre class="card"><code>pqc-scan codigo .</code></pre>Solo mira. Para revisar solo lo nuevo en un PR: <code>pqc-scan codigo . --diff origin/main</code>.</li>
+<li><strong>Aviso antes de cada commit:</strong> <code>pqc-scan gancho instalar</code> revisa lo que vas a confirmar (opcional, sin internet; <code>git commit --no-verify</code> lo salta).</li>
+<li><strong>CI en un paso:</strong> <code>pqc-scan ci --plantilla github</code> imprime la plantilla (también gitlab, jenkins, azure y bitbucket) que revisa solo lo nuevo y falla con rojos nuevos.</li>
+<li><strong>GitHub Action:</strong> pon el escáner en tu CI (ejemplos en <code>ci/</code>); escribe un resumen sin código con <code>pqc-scan resumen-pr</code>.</li>
+<li><strong>Con tu IA:</strong><pre class="card"><code>claude mcp add --transport stdio pqc-scan -- pqc-scan mcp --raiz . --solo-lectura</code></pre>Mira la <a href="con-tu-ia.html">guía Con tu IA</a>.</li>
+<li><strong>Arregla con diff primero:</strong> <code>pqc-scan arreglar tls ARCHIVO</code> propone el cambio; no cambia nada sin tu aprobación.</li>
+<li><strong>C/C++:</strong> <code>pqc-scan arreglar dependencias CMakeLists.txt</code> propone subir OpenSSL a 3.5 (también <code>vcpkg.json</code>, <code>conanfile.txt</code> y <code>meson.build</code>) como diff, con copia y deshacer; versiones exactas y SHA quedan como guía.</li>
+<li><strong>Tu código, con la versión mínima por lenguaje:</strong> <code>pqc-scan arreglar codigo servidor.go:42</code> muestra el diff sugerido para ofrecer X25519MLKEM768 primero; nunca modifica el archivo.</li>
+<li><strong>CBOM:</strong> <code>pqc-scan codigo . --cbom cbom.cdx.json</code> escribe CycloneDX 1.7 (agrega <code>--version-cbom 1.6</code> para la anterior); solo archivo y línea, nunca código.</li>
+<li><strong>Comprueba que nadie cambió la prueba:</strong> <code>pqc-scan verificar reportes.zip</code> (o la carpeta de <code>pqc-scan app</code>) funciona sin internet y también lo puede correr tu contador o un auditor; dice si los archivos coinciden con el manifiesto o qué archivo cambió, y con qué versión de las reglas se revisó. No prueba quién lo hizo (quien tenga la carpeta puede cambiar archivos y manifiesto; para probar origen hace falta una firma) y no es una certificación. Si tu auditor <strong>espera</strong> una firma, usa <code>pqc-scan verificar --exigir-firma reportes.zip</code>: sin firma, con firma inválida o con firma que no se pudo revisar (p. ej. ML-DSA sin liboqs instalado) sale con código distinto de 0. Viene apagado.</li>
+<li><strong>Malla de servicios:</strong> <code>pqc-scan arreglar malla ARCHIVO</code> propone (Istio y Consul Connect) anteponer X25519MLKEM768 a la lista de curvas, con diff, copia y deshacer.</li>
+<li><strong>En inglés:</strong> <code>pqc-scan --idioma en codigo .</code> (o <code>PQC_IDIOMA=en</code>) pone la ayuda, los errores, los avisos y lo que dice <code>arreglar</code> en inglés; los JSON y los números de regla no cambian.</li></ol></section>
+<section id="sistemas"><h2>Soy encargado o encargada de sistemas</h2>
+<ol><li><strong>Revisa un dominio tuyo:</strong><pre class="card"><code>pqc-scan dominio ejemplo.com</code></pre>Solo dominios tuyos o con permiso de su dueño. Con <code>--web</code> hace una sola petición HEAD por HTTPS y con <code>--correo</code> revisa los servidores de correo (solo EHLO y STARTTLS). Con <code>--dns</code> revisa también DNSSEC.</li>
+<li><strong>Revisa varios servidores:</strong> <code>pqc-scan red --lista servidores.txt --reanudar .pqc/red-lista</code> (sigue donde se quedó; con pausa entre conexiones; solo los que tú escribes).</li>
+<li><strong>Arregla la configuración:</strong> <code>pqc-scan arreglar tls</code>, <code>pqc-scan arreglar ssh</code> y <code>pqc-scan arreglar java</code>, <code>pqc-scan arreglar vpn</code> y <code>pqc-scan arreglar pendientes</code> (uno por uno, con diff, copia y deshacer).</li>
+<li><strong>Servicios con TLS directo:</strong> <code>pqc-scan red broker.ejemplo.com:8883</code> revisa MQTT (también AMQP en 5671, Kafka en 9093 y gRPC); nunca manda usuario ni contraseña.</li>
+<li><strong>Calendario:</strong> programa una revisión periódica en tu CI (ejemplo en <code>ci/revision-diaria.yml</code>) y guarda el resultado con <code>--historial</code>; <code>pqc-scan avance</code> muestra lo que mejoró.</li>
+<li><strong>Arma la lista desde tu inventario:</strong> <code>pqc-scan red --desde inventario.ini</code> (también tu <code>~/.ssh/config</code> o <code>known_hosts</code>) escribe un CSV sin conectarse a nada; lo revisas y luego <code>pqc-scan red --lista lista-red.csv --confirmar-objetivos</code>.</li>
+<li><strong>Tu lista de pendientes:</strong> <code>pqc-scan tareas listar</code> muestra los rojos y amarillos como tareas con estado, responsable y fecha; <code>pqc-scan tareas cambiar</code> las actualiza y <code>pqc-scan tareas csv</code> las abre en Excel. El panel (<code>pqc-scan app</code>) muestra «Mis pendientes» (las primeras 25; si hay más, dice «Se muestran 25 de N» y enlaza a <code>tareas.html</code>) y trae <code>cuestionario.html</code>, que un experto debe revisar antes de mandarlo. En <code>tareas.html</code> y en el panel puedes elegir un responsable y marcar «Solo vencidos»; el CSV siempre trae todas las filas.</li>
+<li><strong>Cuestionario de seguridad:</strong> <code>pqc-scan cuestionario resultado.json --html cuestionario.html</code> responde con datos las preguntas de cifrado de un cliente o aseguradora; es inventario y plan, no una promesa de cumplimiento.</li>
+<li><strong>Kubernetes sin conectarte:</strong> <code>pqc-scan red --desde ~/.kube/config</code> lista los servidores y revisa los certificados que trae el archivo; nunca lee llaves privadas, tokens ni contraseñas. Un <code>certificate-authority</code> o <code>client-certificate</code> con ruta se lee solo si está dentro de la carpeta del kubeconfig (con <code>--raiz CARPETA</code> eliges otra); si el cluster trae <code>insecure-skip-tls-verify: true</code>, la regla <code>PQC-K8S-001</code> te avisa y te da el arreglo. Tu IA puede pedir lo mismo con la herramienta <code>inventario_sin_red</code> del conector (solo lectura). El resumen del dueño (<code>pqc-scan resumen</code>) cuenta lo visto en «Servidores y llaves vistos sin conectarse».</li>
+<li><strong>Dependencias de Python, Node y Java:</strong> <code>pqc-scan arreglar dependencias requirements.txt</code> (o <code>package.json</code>, <code>pom.xml</code>, <code>build.gradle</code>) propone el cambio como diff; solo cambia lo que tiene fuente y no ejecuta pip, npm, mvn ni gradle. También lee <code>libs.versions.toml</code> y las variables de Gradle; <code>arreglar pendientes</code> y <code>arreglar plan</code> los incluyen. También cubre NuGet (<code>*.csproj</code>, <code>packages.config</code>) y Cargo (<code>Cargo.toml</code>): solo BouncyCastle de C# y rustls con versión simple se proponen, con diff y copia; no ejecuta dotnet, nuget ni cargo. Las variables de Gradle se buscan también en el build raíz y en <code>buildSrc</code>. En Gradle, <code>arreglar</code> cambia BouncyCastle donde está escrita la versión (<code>libs.versions.toml</code>, <code>gradle.properties</code> o <code>ext</code>), con diff y copia; si otra librería usa la misma variable, queda como guía.</li>
+<li><strong>Importa un escaneo de nmap que ya hiciste:</strong> <code>pqc-scan red --desde-nmap salida.xml</code> toma los servidores del XML (nunca corre nmap) y los revisa con pausa y confirmación.</li>
+<li><strong>Prueba por grupo:</strong> <code>pqc-scan red servidor.ejemplo.com</code> ahora anota qué grupos postcuánticos acepta el servidor, cuáles rechaza y cuál prefiere (un saludo por grupo; no completa la conexión ni manda datos).</li>
+<li><strong>Llaves de host de SSH:</strong> <code>pqc-scan arreglar ssh sshd_config --llaves-host</code> solo da la guía para generar la llave nueva y avisar a tus clientes; no genera nada.</li></ol></section>
+<section id="aviso"><p class="aviso card">Inventario y plan de migración; no es una certificación ni garantía de cumplimiento legal.</p></section>
+</main>
+<footer><p>Borrador local, sin cookies, sin analítica y sin recursos externos.</p></footer>
+</body>
+</html>

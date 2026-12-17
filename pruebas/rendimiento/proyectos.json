@@ -1,0 +1,57 @@
+{
+  "nota": "Solo conteos y huellas (SHA-256 de regla, nivel, algoritmo, archivo, línea y contexto) del resultado de `pqc-scan codigo` ANTES de acelerar (R8.17). No hay código ajeno. Se repite con pruebas/rendimiento/medir.sh.",
+  "proyectos": [
+    {
+      "proyecto": "golang/go (solo src/crypto)",
+      "licencia": "BSD-3-Clause",
+      "commit": "8b66a5f",
+      "archivos_con_hallazgos": 636,
+      "hallazgos": 6405,
+      "resumen": {
+        "rojo": 5052,
+        "amarillo": 142,
+        "verde": 1211
+      },
+      "sha256": "118f17ed8e8d60e120bfd283ca1760b0f1ec745e5a603551ac2e5a7db72dc51d"
+    },
+    {
+      "proyecto": "rustls/rustls",
+      "licencia": "Apache-2.0 / MIT / ISC",
+      "commit": "96b105b",
+      "archivos_con_hallazgos": 189,
+      "hallazgos": 2096,
+      "resumen": {
+        "rojo": 1741,
+        "amarillo": 177,
+        "verde": 178
+      },
+      "sha256": "cc401aba207e2a1f769f52619e5422fd920eae15c508fcd55839f71b44652794"
+    },
+    {
+      "proyecto": "phpseclib/phpseclib",
+      "licencia": "MIT",
+      "commit": "245ea9b",
+      "archivos_con_hallazgos": 154,
+      "hallazgos": 1466,
+      "resumen": {
+        "rojo": 1444,
+        "amarillo": 22,
+        "verde": 0
+      },
+      "sha256": "0f3f418cad2340bedca1118570e342c8f941994bef6f6a245ff8643f8250b797"
+    },
+    {
+      "proyecto": "jwtk/jjwt",
+      "licencia": "Apache-2.0",
+      "commit": "fb71496",
+      "archivos_con_hallazgos": 149,
+      "hallazgos": 986,
+      "resumen": {
+        "rojo": 971,
+        "amarillo": 15,
+        "verde": 0
+      },
+      "sha256": "6cb98761376e534495d38b2cd317d5cef50c11578a5ea738e618c265806e624a"
+    }
+  ]
+}

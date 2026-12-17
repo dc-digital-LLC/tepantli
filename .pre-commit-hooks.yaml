@@ -1,0 +1,23 @@
+# Hook para el framework pre-commit (https://pre-commit.com): revisa lo que entra en cada commit con pqc-scan.
+# `language: unsupported` (antes `system`) y `minimum_pre_commit_version` existen desde pre-commit 4.4.0; el alias `system` se va a quitar.
+# Necesita tener `pqc-scan` instalado en tu computadora (ver README: instalar.sh / instalar.ps1).
+# Sin red: no manda tu código a ningún lado. Bloquea rojos NUEVOS de producción; se salta con `git commit --no-verify`.
+#
+# En tu .pre-commit-config.yaml:
+#   repos:
+#     - repo: local            # o la URL del repositorio cuando el titular del proyecto lo publique (todavía NO está público)
+#       hooks:
+#         - id: pqc-scan
+#           name: pqc-scan
+#           entry: pqc-scan gancho ejecutar
+#           language: unsupported
+#           pass_filenames: false
+#           always_run: true
+- id: pqc-scan
+  name: pqc-scan (criptografía vieja en lo que entra al commit)
+  description: Bloquea rojos nuevos de criptografía no postcuántica (RSA, curvas elípticas, SHA-1, MD5, TLS viejo) en los archivos del commit.
+  entry: pqc-scan gancho ejecutar
+  language: unsupported
+  minimum_pre_commit_version: "4.4.0"
+  pass_filenames: false
+  always_run: true

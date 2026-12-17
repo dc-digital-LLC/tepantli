@@ -1,0 +1,43 @@
+{
+  "_aviso_es": "Perfiles TLS «moderno» e «intermedio» tecleados por Tepantli a partir de lo que publica TLSRef 6.0 (https://data.tlsref.org/guidelines/6.0.json, leído el 2026-12-17). TLSRef es MPL-2.0: NO se copió ningún archivo, solo se citan los datos técnicos y la fuente. Los nombres «moderno» e «intermedio» son los de los perfiles de Mozilla Server Side TLS. Es una vara de medir, no una certificación ni una promesa de cumplimiento.",
+  "_aviso_en": "TLS profiles \"modern\" and \"intermediate\" typed by Tepantli from what TLSRef 6.0 publishes (https://data.tlsref.org/guidelines/6.0.json, read on 2026-12-17). TLSRef is MPL-2.0: no file was copied, only the technical facts and the source are cited. The names \"modern\" and \"intermediate\" are those of the Mozilla Server Side TLS profiles. It is a yardstick, not a certification or a promise of compliance.",
+  "fuente": "TLSRef 6.0",
+  "fuente_url": "https://data.tlsref.org/guidelines/6.0.json",
+  "fuente_licencia": "MPL-2.0 (referencia citada, sin copiar archivo)",
+  "leido": "2026-12-17",
+  "perfiles": {
+    "moderno": {
+      "nombre_es": "Moderno", "nombre_en": "Modern",
+      "versiones": ["1.3"],
+      "suites_tls13": ["TLS_AES_128_GCM_SHA256", "TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256"],
+      "suites_tls12": [],
+      "grupos": ["X25519MLKEM768", "X25519", "prime256v1", "secp384r1"],
+      "certificado": {"tipos": ["ecdsa"], "curvas": ["prime256v1", "secp384r1"], "rsa_min": null,
+                      "firmas": ["ecdsa-with-SHA256", "ecdsa-with-SHA384", "ecdsa-with-SHA512"]},
+      "deja_fuera_es": "Clientes que no hablan TLS 1.3 (por ejemplo, sistemas y navegadores muy viejos, y algunas herramientas de integración antiguas). Por confirmar contra la tabla de compatibilidad de Mozilla.",
+      "deja_fuera_en": "Clients that do not speak TLS 1.3 (for example very old systems and browsers, and some old integration tools). To be confirmed against Mozilla's compatibility table."
+    },
+    "intermedio": {
+      "nombre_es": "Intermedio", "nombre_en": "Intermediate",
+      "versiones": ["1.2", "1.3"],
+      "suites_tls13": ["TLS_AES_128_GCM_SHA256", "TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256"],
+      "suites_tls12": ["TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+                       "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                       "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256", "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"],
+      "grupos": ["X25519MLKEM768", "X25519", "prime256v1", "secp384r1"],
+      "dh_min_bits": 2048,
+      "certificado": {"tipos": ["ecdsa", "rsa"], "curvas": ["prime256v1", "secp384r1"], "rsa_min": 2048,
+                      "firmas": ["sha256WithRSAEncryption", "ecdsa-with-SHA256", "ecdsa-with-SHA384", "ecdsa-with-SHA512"]},
+      "deja_fuera_es": "Clientes que solo hablan TLS 1.0 o 1.1, o que no soportan ECDHE con cifrado AEAD (sistemas y dispositivos muy viejos). Por confirmar contra la tabla de compatibilidad de Mozilla.",
+      "deja_fuera_en": "Clients that only speak TLS 1.0 or 1.1, or that lack ECDHE with AEAD ciphers (very old systems and devices). To be confirmed against Mozilla's compatibility table."
+    }
+  },
+  "openssl_a_iana": {
+    "ECDHE-ECDSA-AES128-GCM-SHA256": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+    "ECDHE-RSA-AES128-GCM-SHA256": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+    "ECDHE-ECDSA-AES256-GCM-SHA384": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+    "ECDHE-RSA-AES256-GCM-SHA384": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+    "ECDHE-ECDSA-CHACHA20-POLY1305": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+    "ECDHE-RSA-CHACHA20-POLY1305": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+  }
+}

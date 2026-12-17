@@ -1,0 +1,44 @@
+# Tepantli
+
+> Escáner gratis y de código abierto que encuentra criptografía vieja (RSA, curvas elípticas) en tu código, dependencias, certificados, TLS y SSH, y ayuda a planear el paso a criptografía postcuántica de NIST. Tu código nunca sale de tu computadora. Inventario y plan de migración; no es una certificación ni garantía de cumplimiento legal.
+
+## Páginas
+
+- [Página en español](index.html): qué es la amenaza cuántica, qué hace el escáner, semáforo, proveedores de México y calculadora de riesgo.
+- [Page in English](en/index.html): same content in English.
+- [Primeros pasos](primeros-pasos.html): tres caminos (dueño, programador, encargado de sistemas) con los comandos de `pqc-scan`.
+- [Getting started](en/getting-started.html): the three paths in English.
+- [Qué revisa el escáner](que-revisa.html): lenguajes, archivos de configuración y servicios de red que revisa, con cuántas reglas hay por familia (generada del código).
+- [What the scanner checks](en/what-we-scan.html): the same list in English.
+- [Cómo protegemos tu código](privacidad.html): qué lee, qué guarda en .pqc/, qué comandos usan la red y la prueba que vigila cada promesa.
+- [How we protect your code](en/privacy.html): the privacy page in English.
+- [Qué pedirle a tu programador](que-pedirle-al-programador.html): lista de verificación para el dueño, con el comando que responde cada pregunta.
+- [What to ask your developer](en/what-to-ask-your-developer.html): the owner checklist in English.
+- [Preguntas frecuentes](preguntas.html): amenaza cuántica ("guardar ahora, descifrar después"), privacidad, qué hace el primer escaneo, ML-KEM y ML-DSA, proveedores de México y por qué no es una certificación.
+- [Frequently asked questions](en/faq.html): same content in English.
+- [Con tu IA](con-tu-ia.html): cómo usar el conector MCP (encontrar, la IA cambia, reverificar, prueba) con Claude Code.
+- [With your AI](en/with-your-ai.html): the MCP connector guide in English.
+- [Cómo leer tu reporte](como-leer-tu-reporte.html): qué significa cada color, "depende de un proveedor" y qué hacer primero.
+- [How to read your report](en/how-to-read-your-report.html): the owner guide in English.
+- [Guía del dueño](guia-dueno.html): dos páginas para imprimir: qué es la letra A–E, qué hacer con un rojo, quién lo arregla, cómo pedirlo y qué no promete el reporte.
+- [Owner guide](en/owner-guide.html): the two-page printable guide in English.
+- [Glosario](glosario.html): términos de criptografía postcuántica en palabras de todos los días.
+- [Glossary](en/glossary.html): the glossary in English.
+- [Si tu empresa usa Windows](guia-windows.html): guía corta para el dueño: qué revisar, qué pedirle al proveedor y qué hace pqc-scan.
+- [If your company uses Windows](en/guide-windows.html): the same short guide in English.
+- [Si tu empresa usa Google Workspace](guia-google-workspace.html): guía corta para el dueño: qué revisar, qué pedirle al proveedor y qué hace pqc-scan.
+- [If your company uses Google Workspace](en/guide-google-workspace.html): the same short guide in English.
+- [Si tu empresa usa Microsoft 365](guia-microsoft-365.html): guía corta para el dueño: qué revisar, qué pedirle al proveedor y qué hace pqc-scan.
+- [If your company uses Microsoft 365](en/guide-microsoft-365.html): the same short guide in English.
+- [Si tu empresa usa iPhone y Android](guia-celulares.html): guía corta para el dueño: qué revisar, qué pedirle al proveedor y qué hace pqc-scan.
+- [If your company uses iPhone and Android](en/guide-phones.html): the same short guide in English.
+- [Si tu empresa trabaja con un banco mexicano](guia-banco.html): guía corta para el dueño: qué revisar, qué pedirle al proveedor y qué hace pqc-scan.
+- [If your company works with a Mexican bank](en/guide-bank.html): the same short guide in English.
+- [Si facturas con e.firma](guia-efirma.html): guía corta para el dueño: qué revisar, qué pedirle al proveedor y qué hace pqc-scan.
+- [If you invoice with the e.firma](en/guide-efirma.html): the same short guide in English.
+
+## Notas
+
+- Borrador local; aún no está publicado.
+- Por defecto no se envía nada a internet.
+- Comandos de `pqc-scan` y su lista de cambios: CHANGELOG.md; reglas: escaner/REGLAS.md (en el repositorio, no en esta carpeta).

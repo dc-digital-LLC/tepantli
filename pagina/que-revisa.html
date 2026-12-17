@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Qué revisa el escáner | Tepantli</title>
+<meta name="description" content="Lenguajes, archivos de configuración y servicios de red que revisa el escáner, con cuántas reglas hay por familia.">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#4b5b69;--card:#f3f6f9;--bd:#d3dce4;--ac:#0b5cad;--r:#b3261e;--y:#8a5a00;--g:#1b6e3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#a9b8c5;--card:#17202a;--bd:#2c3b49;--ac:#7db8f5;--r:#ff8a80;--y:#ffd166;--g:#7fd99a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:.5rem;z-index:9}
+header,main,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:2rem 0 1rem}
+h2{font-size:1.6rem;margin:0 0 .5rem}section{padding:2rem 0;border-top:1px solid var(--bd)}
+.lead{font-size:1.25rem;color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:.75rem;padding:1rem 1.25rem}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--bd)}th{color:var(--mut)}td.n{text-align:right;white-space:nowrap}
+.aviso{font-weight:600}footer{padding:2rem 1.25rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav aria-label="Navegación"><a href="index.html">Tepantli</a><a href="en/what-we-scan.html" hreflang="en">English</a></nav></header>
+<main id="main">
+<section style="border:0"><h1>Qué revisa el escáner</h1><p class="lead">Tu código nunca sale de tu computadora. El escáner solo mira: esta lista sale directo de sus reglas, así que siempre está al día.</p>
+<p>Hoy hay <strong>388 reglas</strong> en 31 familias. Cada fila dice qué busca y cuántas reglas tiene.</p></section>
+<section id="lenguajes"><h2>Lenguajes de programación</h2><p>Busca RSA, curvas elípticas y otra criptografía vieja en estos archivos. 40 reglas comunes sirven para todos y hay 61 reglas propias de cada lenguaje (las que tienen se muestran en la tabla).</p><div class="tabla"><table>
+<tr><th scope="col">Lenguaje</th><th scope="col">Extensiones</th><th scope="col">Reglas propias</th></tr>
+<tr><td>Bash / Zsh</td><td><code>.bash .sh .zsh</code></td><td class="n">comunes</td></tr>
+<tr><td>C / C++ / Objective-C</td><td><code>.c .cc .cpp .cxx .h .hh .hpp .m .mm</code></td><td class="n">10</td></tr>
+<tr><td>C#</td><td><code>.cs</code></td><td class="n">7</td></tr>
+<tr><td>Clojure</td><td><code>.clj .cljc .cljs .edn</code></td><td class="n">1</td></tr>
+<tr><td>Dart</td><td><code>.dart</code></td><td class="n">2</td></tr>
+<tr><td>Delphi</td><td><code>.dpr .pas</code></td><td class="n">14</td></tr>
+<tr><td>Elixir</td><td><code>.ex .exs</code></td><td class="n">3</td></tr>
+<tr><td>Erlang</td><td><code>.erl .escript .hrl</code></td><td class="n">3</td></tr>
+<tr><td>Go</td><td><code>.go</code></td><td class="n">comunes</td></tr>
+<tr><td>Groovy / Gradle</td><td><code>.gradle .groovy</code></td><td class="n">4</td></tr>
+<tr><td>Java</td><td><code>.java</code></td><td class="n">5</td></tr>
+<tr><td>JavaScript / TypeScript</td><td><code>.cjs .cts .js .jsx .mjs .mts .ts .tsx</code></td><td class="n">comunes</td></tr>
+<tr><td>Jupyter</td><td><code>.ipynb</code></td><td class="n">comunes</td></tr>
+<tr><td>Kotlin</td><td><code>.kt .kts</code></td><td class="n">6</td></tr>
+<tr><td>Lua</td><td><code>.lua</code></td><td class="n">6</td></tr>
+<tr><td>Perl</td><td><code>.pl .pm .t</code></td><td class="n">4</td></tr>
+<tr><td>PHP</td><td><code>.php .phtml</code></td><td class="n">8</td></tr>
+<tr><td>PowerShell</td><td><code>.ps1</code></td><td class="n">comunes</td></tr>
+<tr><td>Python</td><td><code>.py .pyi .pyw</code></td><td class="n">comunes</td></tr>
+<tr><td>Ruby</td><td><code>.gemspec .rake .rb</code></td><td class="n">5</td></tr>
+<tr><td>Rust</td><td><code>.rs</code></td><td class="n">3</td></tr>
+<tr><td>Scala</td><td><code>.sbt .sc .scala</code></td><td class="n">4</td></tr>
+<tr><td>SQL</td><td><code>.sql</code></td><td class="n">comunes</td></tr>
+<tr><td>Swift</td><td><code>.swift</code></td><td class="n">5</td></tr>
+<tr><td>Vb6</td><td><code>.bas .cls .frm</code></td><td class="n">5</td></tr>
+<tr><td>Vbnet</td><td><code>.vb</code></td><td class="n">12</td></tr>
+<tr><td>Windows (bat / cmd)</td><td><code>.bat .cmd</code></td><td class="n">comunes</td></tr>
+<tr><td>Otros</td><td><code>.bas .cls .dpr .erl .escript .frm .hrl .lua .pas .pl .pm .t .vb</code></td><td class="n">comunes</td></tr>
+</table></div></section>
+<section id="archivos"><h2>Configuración, nube y dependencias</h2><p>Servidores, nube, Kubernetes, malla de servicios, scripts, móvil, SBOM, JWT y almacenes de llaves.</p><p>Extensiones de configuración y de llaves que lee: <code>.bicep .caddyfile .cfg .cnf .conf .env .hcl .ini .ovpn .plist .properties .reg .service .tf .toml .xml .yaml .yml .zone .cer .crt .csr .key .pem .pub</code>.</p><p>Nombres de archivo especiales: <code>.htaccess apache2.conf applicationhost.config authorized_keys caddyfile dockerfile httpd.conf id_dsa id_ecdsa id_ed25519 id_rsa java.security jenkinsfile known_hosts main.cf makefile master.cf nginx.conf openssl.cnf ssh_config sshd_config vagrantfile web.config</code>.</p><div class="tabla"><table>
+<tr><th scope="col">Familia</th><th scope="col">Qué busca</th><th scope="col">Reglas</th></tr>
+<tr><td>Cifrado simétrico débil (DES, 3DES, RC4, RC2, IDEA, CAST5, RC5, Blowfish, modo ECB) y hashes MD2/MD4</td><td>DES, 3DES, RC4, RC2, Blowfish y el modo ECB en el código de todos los lenguajes (solo llamadas y nombres de cifrado conocidos).</td><td class="n">10</td></tr>
+<tr><td>Mal uso de cifrado en el código (IV o nonce fijo, sal fija, llave escrita en el código)</td><td>Cifrado bien elegido pero mal usado en Python, Java, Node y Go: IV o nonce fijo, sal fija y llave escrita en el código (el valor nunca se muestra).</td><td class="n">4</td></tr>
+<tr><td>Dependencias</td><td>Librerías de criptografía clásica o de borrador en tus dependencias, SBOM y Dockerfile; y las postcuánticas, en verde.</td><td class="n">15</td></tr>
+<tr><td>Infraestructura como código (nginx, Apache, HAProxy, SSH, Kubernetes, Terraform, nube)</td><td>nginx, Apache, HAProxy, sshd, openssl.cnf, Kubernetes, Terraform y nube: protocolos TLS viejos, cifrados débiles y si falta un grupo ML-KEM.</td><td class="n">18</td></tr>
+<tr><td>Móvil y contenedores (Android, iOS, Dockerfile, docker-compose, Helm)</td><td>Android, iOS, Dockerfile, docker-compose y Helm: tráfico sin cifrar, validación apagada y llaves en la configuración.</td><td class="n">13</td></tr>
+<tr><td>Servicios: correo, bases de datos, Redis y Java</td><td>Correo (Postfix, Dovecot), bases de datos, Redis y Java: TLS apagado o viejo y si falta el grupo híbrido.</td><td class="n">25</td></tr>
+<tr><td>Malla de servicios y proxys (Istio, Envoy, Linkerd, Consul, Traefik, Caddy)</td><td>Istio, Envoy, Linkerd, Traefik y Caddy: versión mínima de TLS, cifrados y grupos de intercambio.</td><td class="n">22</td></tr>
+<tr><td>Scripts y cuadernos (Bash, PowerShell, Makefile, Dockerfile, SQL, Jupyter)</td><td>Bash, PowerShell, Makefile, SQL y cuadernos Jupyter: comandos que generan llaves viejas o apagan la verificación.</td><td class="n">8</td></tr>
+<tr><td>JWT y llaves en configuración de apps (JWKS, Keycloak, Auth0)</td><td>Tokens JWT y llaves en la configuración de tus apps (JWKS, Keycloak, Auth0): algoritmo de firma; los secretos siempre se ocultan.</td><td class="n">10</td></tr>
+<tr><td>Almacenes de llaves y certificados (PKCS#12, JKS, PEM, DER)</td><td>Archivos PKCS#12, JKS, PEM y DER: qué algoritmo guardan (sus llaves privadas nunca se leen).</td><td class="n">8</td></tr>
+<tr><td>VPN (strongSwan, OpenVPN, WireGuard)</td><td>VPN (strongSwan, OpenVPN, WireGuard)</td><td class="n">12</td></tr>
+<tr><td>Llaves en servicios de llaves de la nube (AWS KMS, Google Cloud KMS, Azure Key Vault)</td><td>Llaves en servicios de llaves de la nube (AWS KMS, Google Cloud KMS, Azure Key Vault)</td><td class="n">8</td></tr>
+<tr><td>Azure en Bicep y plantillas ARM (Application Gateway, política de llaves de Key Vault)</td><td>Azure en Bicep y plantillas ARM (Application Gateway, política de llaves de Key Vault)</td><td class="n">4</td></tr>
+<tr><td>DNSSEC en archivos de zona y BIND (named.conf, dnssec-keygen)</td><td>DNSSEC en archivos de zona y BIND (named.conf, dnssec-keygen)</td><td class="n">13</td></tr>
+<tr><td>Llaves OpenPGP en el repositorio (.asc, .gpg, .pgp)</td><td>Llaves OpenPGP en el repositorio (.asc, .gpg, .pgp)</td><td class="n">9</td></tr>
+<tr><td>PKI de la empresa (Vault, cert-manager con CA propia, step-ca)</td><td>PKI de la empresa (Vault, cert-manager con CA propia, step-ca)</td><td class="n">9</td></tr>
+<tr><td>Credenciales y CA administradas en la nube (AWS Private CA, Google CA Service, Azure Key Vault)</td><td>Credenciales y CA administradas en la nube (AWS Private CA, Google CA Service, Azure Key Vault)</td><td class="n">9</td></tr>
+<tr><td>Grupos TLS fijados en el código (Go, Node, Python, Java)</td><td>Grupos TLS fijados en el código (Go, Node, Python, Java)</td><td class="n">3</td></tr>
+<tr><td>Windows y IIS (Schannel: archivos .reg, PowerShell del módulo TLS, applicationHost.config)</td><td>Windows y IIS (Schannel: archivos .reg, PowerShell del módulo TLS, applicationHost.config)</td><td class="n">10</td></tr>
+<tr><td>Agilidad criptográfica (algoritmo fijo en el código o que llega por variable)</td><td>Agilidad criptográfica (algoritmo fijo en el código o que llega por variable)</td><td class="n">2</td></tr>
+<tr><td>Resultados importados (CBOM, testssl.sh, ssh-audit, sslyze: pqc-scan importar)</td><td>Resultados importados (CBOM, testssl.sh, ssh-audit, sslyze: pqc-scan importar)</td><td class="n">3</td></tr>
+</table></div></section>
+<section id="red"><h2>Red: servidores y dominios</h2><p>Solo lo que tú escribes (servidores propios o con permiso); por defecto no se conecta a nada.</p><p>Con STARTTLS también revisa: <code>smtp imap pop3 postgres mysql ldap ftp rdp</code>.</p><p>También lee una captura de red propia (<code>pqc-scan captura</code>, pcap o pcapng, incluido QUIC/HTTP3) sin conectarse a nada.</p><div class="tabla"><table>
+<tr><th scope="col">Familia</th><th scope="col">Qué busca</th><th scope="col">Reglas</th></tr>
+<tr><td>Servidores: TLS</td><td>La versión de TLS que acepta cada servidor y si ofrece el intercambio híbrido con ML-KEM.</td><td class="n">19</td></tr>
+<tr><td>Servidores: credenciales digitales (X.509)</td><td>Algoritmo de llave y de firma de los certificados, la cadena y los días para vencer.</td><td class="n">12</td></tr>
+<tr><td>Servidores: SSH</td><td>El intercambio de llaves y la llave del servidor SSH: si es clásica o ya postcuántica.</td><td class="n">8</td></tr>
+<tr><td>Dominio: DNSSEC</td><td>Los algoritmos de DNSSEC de tu dominio (solo si pides --dns).</td><td class="n">7</td></tr>
+<tr><td>Dominio: correo (MX, STARTTLS, MTA-STS, TLS-RPT)</td><td>Los servidores de correo del dominio: STARTTLS, versión de TLS, ML-KEM, MTA-STS y TLS-RPT.</td><td class="n">7</td></tr>
+<tr><td>Dominio: cabeceras web (HSTS y HTTP/3)</td><td>Una sola petición HEAD por HTTPS: cabecera HSTS y si anuncia HTTP/3 (solo con --web).</td><td class="n">6</td></tr>
+</table></div></section>
+<section id="otros"><h2>Alertas y proveedores</h2><p>Avisos que se arman con lo anterior.</p><div class="tabla"><table>
+<tr><th scope="col">Familia</th><th scope="col">Qué busca</th><th scope="col">Reglas</th></tr>
+<tr><td>Alertas</td><td>Credenciales digitales vencidas o por vencer y algoritmos vulnerables nuevos desde la revisión anterior.</td><td class="n">12</td></tr>
+<tr><td>Proveedores</td><td>Proveedores conocidos (facturación, banco, correo, nube) y si ya tienen plan postcuántico.</td><td class="n">1</td></tr>
+</table></div></section>
+<section id="aviso"><p class="aviso card">Inventario y plan de migración; no es una certificación ni garantía de cumplimiento legal.</p><p>Esta página se genera con <code>python pagina/generar_cobertura.py</code>. Todas las reglas, una por una, están en <code>escaner/REGLAS.md</code>.</p></section>
+</main>
+<footer><p>Borrador local, sin cookies, sin analítica y sin recursos externos.</p></footer>
+</body>
+</html>

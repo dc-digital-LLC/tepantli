@@ -1,0 +1,743 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-13",
+  "nota": "Solo fuentes oficiales. Lo no confirmado va en por_confirmar. No es asesoría legal ni dice que alguien cumpla.",
+  "requisitos": [
+    {
+      "id": "fips-203",
+      "nombre": "FIPS 203 - ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism)",
+      "emisor": "NIST",
+      "tipo": "estándar",
+      "estado": "final",
+      "que_pide": "Estándar de intercambio de llaves postcuántico (ML-KEM, antes CRYSTALS-Kyber). Es el reemplazo de RSA/ECDH para establecer llaves.",
+      "aplica_a": "Agencias federales y, por referencia del EO 14412, el cumplimiento de FIPS que se exigirá a contratistas cubiertos (regla FAR pendiente).",
+      "fechas_clave": [
+        {
+          "fecha": "2023-08-24",
+          "que": "Borrador publicado (junto con FIPS 204 y 205)",
+          "que_en": "Draft published (together with FIPS 204 and 205)"
+        },
+        {
+          "fecha": "2024-08-13",
+          "que": "Versión final (historial de la ficha de NIST: \"08/13/24: FIPS 203 (Final)\")",
+          "que_en": "Final version (NIST page history: \"08/13/24: FIPS 203 (Final)\")"
+        },
+        {
+          "fecha": "2025-11-17",
+          "que": "NIST anota que corregirá un problema en una futura revisión (no es reemplazo; hay hoja de erratas en la ficha)",
+          "que_en": "NIST notes it will fix an issue in a future revision (not a replacement; an errata sheet is on the NIST page)"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://csrc.nist.gov/pubs/fips/203/final",
+          "titulo": "NIST CSRC: FIPS 203 (Final), ficha leída el 2026-12-11",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547",
+          "titulo": "NIST: anuncio de IR 8547 (menciona los estándares de agosto 2024)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+          "titulo": "EO 14412 (referencia a FIPS 203 en sus definiciones)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "FIPS 203"
+    },
+    {
+      "id": "fips-204",
+      "nombre": "FIPS 204 - ML-DSA (Module-Lattice-Based Digital Signature Algorithm)",
+      "emisor": "NIST",
+      "tipo": "estándar",
+      "estado": "final",
+      "que_pide": "Estándar de firma digital postcuántico (ML-DSA, antes CRYSTALS-Dilithium). Reemplaza RSA/ECDSA/EdDSA para firmas.",
+      "aplica_a": "Agencias federales; base técnica de los plazos de firmas digitales (2031) del EO 14412.",
+      "fechas_clave": [
+        {
+          "fecha": "2023-08-24",
+          "que": "Borrador publicado",
+          "que_en": "Draft published"
+        },
+        {
+          "fecha": "2024-08-13",
+          "que": "Versión final",
+          "que_en": "Final version"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://csrc.nist.gov/pubs/fips/204/final",
+          "titulo": "NIST CSRC: FIPS 204 (Final)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "FIPS 204"
+    },
+    {
+      "id": "fips-205",
+      "nombre": "FIPS 205 - SLH-DSA (Stateless Hash-Based Digital Signature Algorithm)",
+      "emisor": "NIST",
+      "tipo": "estándar",
+      "estado": "final",
+      "que_pide": "Estándar de firma digital postcuántico basado en funciones hash (SLH-DSA, antes SPHINCS+). Alternativa a ML-DSA con otra base matemática.",
+      "aplica_a": "Agencias federales.",
+      "fechas_clave": [
+        {
+          "fecha": "2023-08-24",
+          "que": "Borrador publicado",
+          "que_en": "Draft published"
+        },
+        {
+          "fecha": "2024-08-13",
+          "que": "Versión final",
+          "que_en": "Final version"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://csrc.nist.gov/pubs/fips/205/final",
+          "titulo": "NIST CSRC: FIPS 205 (Final)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "FIPS 205"
+    },
+    {
+      "id": "nist-ir-8547",
+      "nombre": "NIST IR 8547 - Transition to Post-Quantum Cryptography Standards",
+      "emisor": "NIST",
+      "tipo": "guía",
+      "estado": "final",
+      "que_pide": "Calendario de transición: RSA, ECDSA, EdDSA, DH y ECDH (todo tamaño aprobado: >=112 bits; EdDSA >=128) quedan 'deprecated' después de 2030 y 'disallowed' después de 2035. Recomienda empezar con inventarios criptográficos, plan de migración y despliegues tempranos; pide a proveedores actualizar bibliotecas, protocolos, hardware y PKI.",
+      "aplica_a": "Agencias federales, industria y organismos de estándares; los proveedores del gobierno lo siguen como referencia de calendario.",
+      "fechas_clave": [
+        {
+          "fecha": "2024-11-12",
+          "que": "Borrador inicial público (ipd)",
+          "que_en": "Initial public draft (ipd)"
+        },
+        {
+          "fecha": "2026-10-21",
+          "que": "Aprobado por el comité editorial de NIST",
+          "que_en": "Approved by the NIST editorial board"
+        },
+        {
+          "fecha": "2026-10-27",
+          "que": "Publicado como FINAL",
+          "que_en": "Published as FINAL"
+        },
+        {
+          "fecha": "2030",
+          "que": "RSA, ECDSA, EdDSA, DH y ECDH: 'Deprecated after 2030' (tabla 2 y 4 del PDF; no trae día exacto)",
+          "que_en": "RSA, ECDSA, EdDSA, DH and ECDH: 'Deprecated after 2030' (tables 2 and 4 of the PDF; no exact day)"
+        },
+        {
+          "fecha": "2035",
+          "que": "Los mismos algoritmos: 'Disallowed after 2035' (sin día exacto). Los días 2030-12-31 y 2031-12-31 son de EO 14412 y M-26-15 para sistemas federales de alto valor/alto impacto, no de esta tabla",
+          "que_en": "The same algorithms: 'Disallowed after 2035' (no exact day). The dates 2030-12-31 and 2031-12-31 come from EO 14412 and M-26-15 for federal high-value/high-impact systems, not from this table"
+        }
+      ],
+      "por_confirmar": [
+        "Revisado 2026-12-13 (R19.34): sin cambios. Leído en el PDF: RSA, ECDSA y EdDSA 'deprecated after 2030' y 'disallowed after 2035'; DH/ECDH igual. R35.2a (2026-12-17): CSA, Encryption Consulting y postquantum.com coinciden en que el final cubre todos los tamaños (el borrador solo los de 112 bits). Extracto del PDF en el buscador: 'deprecate all quantum-vulnerable digital signature algorithms after 2030'. PDF no reabierto en esta sesión (nist.gov bloqueado)."
+      ],
+      "fuentes": [
+        {
+          "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+          "titulo": "NIST IR 8547 (Final) - ficha en CSRC",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "titulo": "NIST IR 8547 (PDF, octubre 2026; tablas leídas el 2026-12-12)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+          "titulo": "NIST: noticia del informe final (27-oct-2026)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://csrc.nist.gov/news/2026/transition-to-pqc-standards-nist-ir-8547",
+          "titulo": "NIST CSRC: noticia del informe final (2026-10-27), revisada de nuevo",
+          "fecha_consulta": "2026-12-13"
+        }
+      ],
+      "etiqueta": "NIST IR 8547"
+    },
+    {
+      "id": "nsm-10",
+      "nombre": "NSM-10 - Promoting U.S. Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems",
+      "emisor": "Casa Blanca (Presidente Biden)",
+      "tipo": "memo",
+      "estado": "final",
+      "que_pide": "Meta: mitigar tanto riesgo cuántico como sea factible para 2035. Las agencias civiles (FCEB) entregan cada año un inventario de sistemas con criptografía vulnerable (prioridad: activos de alto valor y sistemas de alto impacto); OMB fija los requisitos de inventario.",
+      "aplica_a": "Agencias civiles federales (FCEB) y sistemas de seguridad nacional (NSA); por extensión, sus proveedores.",
+      "fechas_clave": [
+        {
+          "fecha": "2022-05-04",
+          "que": "Fecha del memorándum",
+          "que_en": "Date of the memorandum"
+        },
+        {
+          "fecha": "2035",
+          "que": "Meta de mitigar el riesgo cuántico 'para 2035' (el memo da el año, no un día)",
+          "que_en": "Goal to mitigate quantum risk 'by 2035' (the memo gives the year, not a day)"
+        }
+      ],
+      "por_confirmar": [
+        "Vigencia formal: el texto leído del EO 14412 no lo deroga ni lo cambia, y OMB M-26-15 (jun-2026) lo cita en su nota 5 como fuente de la definición de 'sistema de alto impacto'. No se encontró una derogación, pero no hay un documento oficial que diga 'sigue vigente'. R14.5 (2026-12-12): el NSPM-12 de la Casa Blanca (2026-06-12, ciberseguridad de sistemas de seguridad nacional) deroga el NSM-8 y el NSD-42 pero no menciona ni deroga al NSM-10."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202200355/html/DCPD-202200355.htm",
+          "titulo": "NSM-10, 4-may-2022 (Compilation of Presidential Documents)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.whitehouse.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
+          "titulo": "Casa Blanca: NSM-10",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/06/national-security-presidential-memorandum-nspm-12/",
+          "titulo": "Casa Blanca: NSPM-12, 2026-06-12 (deroga NSM-8 y NSD-42; no menciona NSM-10)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://www.nist.gov/cryptography/nist-role-and-activities-relative-post-quantum-cryptography-white-house-memo",
+          "titulo": "NIST: papel de NIST frente al memo (meta 2035, sec. 3(a); página de mayo-2022)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "NSM-10"
+    },
+    {
+      "id": "omb-m-23-02",
+      "nombre": "OMB M-23-02 - Migrating to Post-Quantum Cryptography",
+      "emisor": "OMB",
+      "tipo": "memo",
+      "estado": "final",
+      "que_pide": "Inventario criptográfico anual de sistemas de alto impacto, activos de alto valor (HVA) y sistemas especialmente vulnerables. Campos por sistema: identificador FISMA, categoría FIPS 199, algoritmo, servicio y largo de llave, software y proveedor, versión de SO, hospedaje, vida útil del dato. Evaluación de fondos 30 días después de cada inventario. Relación con M-26-15: leído el texto de M-26-15 (2026-12-11); no menciona ni deroga a M-23-02.",
+      "aplica_a": "Agencias federales (no sistemas de seguridad nacional).",
+      "fechas_clave": [
+        {
+          "fecha": "2022-11-18",
+          "que": "Fecha del memo",
+          "que_en": "Date of the memo"
+        },
+        {
+          "fecha": "2023-05-04",
+          "que": "Primer inventario; después cada año hasta 2035",
+          "que_en": "First inventory; then every year until 2035"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf",
+          "titulo": "OMB M-23-02",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "OMB M-23-02"
+    },
+    {
+      "id": "qccpa",
+      "nombre": "Quantum Computing Cybersecurity Preparedness Act (Public Law 117-260)",
+      "emisor": "Congreso de EUA",
+      "tipo": "ley",
+      "estado": "final",
+      "que_pide": "OMB debe emitir guía para que cada agencia mantenga un inventario priorizado de TI vulnerable al descifrado cuántico, lo reporte a OMB, CISA y al Director Cibernético Nacional, y (un año después de los estándares de NIST) priorice y planee la migración. OMB reporta al Congreso.",
+      "aplica_a": "Agencias federales; no aplica a sistemas de seguridad nacional.",
+      "fechas_clave": [
+        {
+          "fecha": "2022-12-21",
+          "que": "Ley aprobada (H.R. 7535)",
+          "que_en": "Act passed (H.R. 7535)"
+        },
+        {
+          "fecha": "2023-12-21",
+          "que": "Agencias entregan inventario (1 año)",
+          "que_en": "Agencies deliver their inventory (1 year)"
+        },
+        {
+          "fecha": "2024-03-21",
+          "que": "Primer reporte de OMB al Congreso (15 meses, aprox.)",
+          "que_en": "First OMB report to Congress (15 months, approximate)"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ260/html/PLAW-117publ260.htm",
+          "titulo": "Public Law 117-260 (govinfo)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "QCCPA"
+    },
+    {
+      "id": "cnsa-2-0",
+      "nombre": "CNSA 2.0 - Commercial National Security Algorithm Suite 2.0 (NSA)",
+      "emisor": "NSA",
+      "tipo": "guía",
+      "estado": "final",
+      "que_pide": "Para sistemas de seguridad nacional: ML-KEM-1024 y ML-DSA-87 para uso general; AES-256; SHA-384/512; LMS o XMSS para firma de firmware/software. Calendario por tipo de sistema (lo de abajo es de la versión 2.0 de abril 2024): firma de software/firmware: apoyar y preferir 2025, uso exclusivo 2030; navegadores/servidores y nube: 2025 / 2033; equipo de red tradicional (VPN, routers): 2026 / 2030; sistemas operativos: 2027 / 2033; equipo de nicho: 2030 / 2033; aplicaciones a la medida y equipo heredado: actualizar o reemplazar para 2033. Híbridos no son obligatorios.",
+      "aplica_a": "Dueños, operadores y proveedores de sistemas de seguridad nacional (NSS). Quien vende a defensa/inteligencia lo recibe por contrato.",
+      "fechas_clave": [
+        {
+          "fecha": "2025",
+          "que": "Apoyar y preferir CNSA 2.0: firma de software/firmware y navegadores/servidores/nube",
+          "que_en": "Support and prefer CNSA 2.0: software/firmware signing and browsers/servers/cloud"
+        },
+        {
+          "fecha": "2026",
+          "que": "Apoyar y preferir: equipo de red tradicional",
+          "que_en": "Support and prefer: traditional network equipment"
+        },
+        {
+          "fecha": "2027",
+          "que": "Apoyar y preferir: sistemas operativos",
+          "que_en": "Support and prefer: operating systems"
+        },
+        {
+          "fecha": "2027-01-01",
+          "que": "Nuevas adquisiciones de NSS deben ser CNSA 2.0 (según FAQ v2.1, dic-2024)",
+          "que_en": "New NSS acquisitions must be CNSA 2.0 (per FAQ v2.1, Dec 2024)"
+        },
+        {
+          "fecha": "2030",
+          "que": "Uso exclusivo: firma de software/firmware y equipo de red; apoyar y preferir: equipo de nicho",
+          "que_en": "Exclusive use: software/firmware signing and network equipment; support and prefer: niche equipment"
+        },
+        {
+          "fecha": "2030-12-31",
+          "que": "FAQ v2.1: retirar equipo que no soporte CNSA 2.0; transición de equipo en servicio",
+          "que_en": "FAQ v2.1: retire equipment that does not support CNSA 2.0; transition of equipment in service"
+        },
+        {
+          "fecha": "2031-12-31",
+          "que": "FAQ v2.1: algoritmos CNSA 2.0 obligatorios",
+          "que_en": "FAQ v2.1: CNSA 2.0 algorithms mandatory"
+        },
+        {
+          "fecha": "2033",
+          "que": "Uso exclusivo: navegadores/servidores/nube, sistemas operativos, nicho; reemplazar apps a la medida y heredado",
+          "que_en": "Exclusive use: browsers/servers/cloud, operating systems, niche; replace custom and legacy applications"
+        },
+        {
+          "fecha": "2035",
+          "que": "Meta de NSA: todos los NSS resistentes a cuánticas",
+          "que_en": "NSA goal: all NSS quantum-resistant"
+        }
+      ],
+      "por_confirmar": [
+        "FAQ v2.2: la página oficial de la NSA (Post-Quantum Cryptography Resource Hub) la lista como 'October 2026 Update', fechada 10/13/2026, con el archivo CSI_CNSA_2.0__FAQ_v2.2.PDF; el PDF no abrió desde esta sesión (error del sitio; se reintentó el 2026-12-12 en R14.5 con el mismo resultado). Un blog de terceros (no oficial, no se usa como fuente) resume la v2.2 con las mismas fechas de la v2.1 (2027-01-01 adquisiciones nuevas de NSS, 2030-12-31, 2031-12-31) y dice que quita la regla de la v2.1 de que un producto validado queda aprobado de por vida; sin confirmar en el PDF. Así que sus fechas por tipo de sistema no se pudieron leer ni comparar con las de la v2.0. La tabla de abajo sigue siendo la de la v2.0 (abril 2024).",
+        "La v2.1 (dic-2024) da otras fechas (2027-01-01, 2030-12-31, 2031-12-31) que no se reconciliaron con la tabla por tipo de sistema.",
+        "Revisado 2026-12-13 (R19.34): la página oficial de la NSA confirma el título 'CSI: Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (October 2026 Update)' (archivo CSI_CNSA_2.0__FAQ_v2.2.PDF), pero el PDF sigue sin abrir (error del sitio), así que la tabla de fechas sigue siendo la de la v2.0/v2.1."
+      ],
+      "fuentes": [
+        {
+          "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+          "titulo": "NSA CSI: CNSA 2.0 and Quantum Computing FAQ (v2.0, abr-2024)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+          "titulo": "NSA CSI: CNSA 2.0 FAQ (v2.1, dic-2024)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.nsa.gov/Press-Room/Digital-Media-Center/Document-Gallery/igphoto/2003071836/",
+          "titulo": "NSA: FAQ, actualización octubre 2026 (solo título; PDF no leído)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.nsa.gov/resources/cnsa-suite/",
+          "titulo": "NSA: página CNSA Suite (calendario CSfC 2026-2030)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf",
+          "titulo": "NSA: FAQ en la carpeta 'CNSA Suite documents 09-2026' (se lee como v2.1, dic-2024)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.nsa.gov/cybersecurity/post-quantum-cryptography-resource-hub/",
+          "titulo": "NSA: Post-Quantum Cryptography Resource Hub (lista el FAQ 'October 2026 Update', 10/13/2026)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF",
+          "titulo": "NSA: CNSA 2.0 FAQ v2.2 (enlace tomado del Resource Hub; PDF no abierto)",
+          "fecha_consulta": "2026-12-12"
+        },
+        {
+          "url": "https://www.nsa.gov/Press-Room/Digital-Media-Center/Document-Gallery/igphoto/2003071836/",
+          "titulo": "NSA: ficha de la FAQ CNSA 2.0 'October 2026 Update' (v2.2)",
+          "fecha_consulta": "2026-12-13"
+        }
+      ],
+      "etiqueta": "CNSA 2.0"
+    },
+    {
+      "id": "nsa-accion-inmediata-2026",
+      "nombre": "NSA: aviso de transición inmediata a criptografía postcuántica",
+      "emisor": "NSA",
+      "tipo": "guía",
+      "estado": "final",
+      "que_pide": "Pide a dueños, operadores y proveedores de sistemas de seguridad nacional: priorizar CNSA 2.0, inventariar dependencias criptográficas (llaves públicas, firmas, validación de firmware), priorizar firmas de firmware cuántico-resistentes y raíces de confianza en hardware, exigir CNSA 2.0 en adquisiciones, planear reemplazo de equipo, poder cambiar algoritmos después, y rastrear y reportar sistemas vulnerables.",
+      "aplica_a": "Dueños, operadores y proveedores de sistemas de seguridad nacional.",
+      "fechas_clave": [
+        {
+          "fecha": "2026-12-02",
+          "que": "Comunicado de prensa de NSA y aviso 'CSA: Immediate Actions to Push Toward Post-Quantum' (el Resource Hub de NSA lo fecha 12/2/2026). Del comunicado: no fija fechas límite nuevas",
+          "que_en": "NSA press release and advisory 'CSA: Immediate Actions to Push Toward Post-Quantum' (NSA's Resource Hub dates it 12/2/2026). The release sets no new deadlines"
+        }
+      ],
+      "por_confirmar": [
+        "El PDF del aviso (CSA_Immediate_Actions_Push_Toward_PQC.PDF) existe y está fechado 12/2/2026 en el Resource Hub de la NSA, pero no abrió desde esta sesión (error del sitio); solo se leyó el comunicado, que no trae fechas límite nuevas.",
+        "Revisado 2026-12-13 (R19.34): comunicado del 2-dic-2026 releído: dice que los dueños de NSS 'must prioritize implementation' de CNSA 2.0 y lista acciones (inventario, firmas de firmware, adquisiciones, agilidad, reporte); no fija fechas nuevas. El PDF sigue sin abrir."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "titulo": "NSA: comunicado, 2-dic-2026",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+          "titulo": "NSA: aviso en PDF (enlace tomado del comunicado; no abierto)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.nsa.gov/cybersecurity/post-quantum-cryptography-resource-hub/",
+          "titulo": "NSA: Post-Quantum Cryptography Resource Hub (lista el aviso con fecha 12/2/2026)",
+          "fecha_consulta": "2026-12-12"
+        }
+      ],
+      "etiqueta": "NSA advisory"
+    },
+    {
+      "id": "eo-14306",
+      "nombre": "Executive Order 14306 - Sustaining Select Efforts to Strengthen the Nation's Cybersecurity",
+      "emisor": "Casa Blanca",
+      "tipo": "memo",
+      "estado": "final",
+      "que_pide": "Reemplaza la sección 4(f) del EO 14144: CISA, con NSA, publica y actualiza una lista de categorías de producto donde ya hay productos con criptografía postcuántica; agencias deben soportar TLS 1.3 o sucesor.",
+      "aplica_a": "Agencias federales (CISA, NSA, OMB); los proveedores se ven afectados por las categorías de producto.",
+      "fechas_clave": [
+        {
+          "fecha": "2025-06-06",
+          "que": "Firmado",
+          "que_en": "Signed"
+        },
+        {
+          "fecha": "2025-12-01",
+          "que": "Plazo para la lista de categorías de CISA y los requisitos de TLS 1.3 de NSA/OMB",
+          "que_en": "Deadline for the CISA category list and the NSA/OMB TLS 1.3 requirements"
+        },
+        {
+          "fecha": "2030-01-02",
+          "que": "TLS 1.3 o sucesor a más tardar",
+          "que_en": "TLS 1.3 or a successor, at the latest"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://www.whitehouse.gov/presidential-actions/2025/06/sustaining-select-efforts-to-strengthen-the-nations-cybersecurity-and-amending-executive-order-13694-and-executive-order-14144/",
+          "titulo": "Casa Blanca: EO 14306",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "EO 14306"
+    },
+    {
+      "id": "cisa-categorias-producto",
+      "nombre": "CISA - Product Categories for Technologies That Use Post-Quantum Cryptography Standards",
+      "emisor": "CISA",
+      "tipo": "guía",
+      "estado": "final",
+      "que_pide": "Lista de categorías de producto donde ya hay opciones con PQC ampliamente disponibles. OMB M-26-15 pide que los requisitos de compra en esas categorías incluyan PQC.",
+      "aplica_a": "Agencias que compran tecnología y, por lo tanto, proveedores en esas categorías.",
+      "fechas_clave": [
+        {
+          "fecha": "2025-12-01",
+          "que": "Plazo del EO 14306 para publicarla",
+          "que_en": "EO 14306 deadline to publish it"
+        },
+        {
+          "fecha": "2026-01-23",
+          "que": "CISA la publicó (boletín oficial de CISA enviado el 01/23/2026)",
+          "que_en": "CISA published it (official CISA bulletin sent 01/23/2026)"
+        }
+      ],
+      "por_confirmar": [
+        "Lista oficial completa: la página de cisa.gov sigue sin abrir (error del sitio). Una nota de prensa especializada (ExecutiveGov, 2026-01-26; fuente no oficial) menciona cuatro categorías: servicios en la nube, software web, hardware y software de red, y productos de seguridad de equipos finales. Sin nombres oficiales exactos. Reintentado el 2026-12-12 (R14.5): ni la página de la lista ni la nota de prensa de CISA abrieron (error del sitio).",
+        "Revisado 2026-12-13 (R19.34): la página de cisa.gov sigue sin abrir (error del sitio); sin novedad."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards",
+          "titulo": "CISA: lista de categorías (página no abierta; fecha de publicación leída en el boletín de CISA)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+          "titulo": "OMB M-26-15 (la cita)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/405c246",
+          "titulo": "Boletín de CISA (cuenta oficial USDHSCISA), 2026-01-23",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "CISA categories"
+    },
+    {
+      "id": "eo-14412",
+      "nombre": "Executive Order 14412 - Securing the Nation Against Advanced Cryptographic Attacks",
+      "emisor": "Casa Blanca",
+      "tipo": "memo",
+      "estado": "final",
+      "que_pide": "Cada agencia nombra un responsable de migración PQC. Activos de alto valor y sistemas de alto impacto: llaves (key establishment) con PQC antes del 31-dic-2030 y firmas digitales antes del 31-dic-2031. El Consejo FAR propone regla para que contratistas cubiertos cumplan FIPS de NIST, incluidos los de PQC, antes del 31-dic-2030, y otra sobre divulgación de vulnerabilidades criptográficas. CISA, con NIST, publica guía de elementos mínimos de un CBOM (lista de materiales criptográfica). Los plazos de 30/90/180/270 días son los del texto (leído el 2026-12-11); las fechas se calculan desde el 2026-06-22.",
+      "aplica_a": "Agencias federales (directo); contratistas y proveedores cubiertos (vía reglas FAR); infraestructura crítica (apoyo, no obligación). Excluye sistemas de seguridad nacional en la sec. 4(b).",
+      "fechas_clave": [
+        {
+          "fecha": "2026-06-22",
+          "que": "Firmado (91 FR 38483, publicado 2026-06-25)",
+          "que_en": "Signed (91 FR 38483, published 2026-06-25)"
+        },
+        {
+          "fecha": "2026-07-22",
+          "que": "Sec. 4(a), 30 días: agencias nombran responsable PQC (fecha calculada)",
+          "que_en": "Sec. 4(a), 30 days: agencies name a PQC lead (calculated date)"
+        },
+        {
+          "fecha": "2026-09-20",
+          "que": "Sec. 4(b), 90 días: OMB emite guía de revisión de inventarios, sin sistemas de seguridad nacional (fecha calculada)",
+          "que_en": "Sec. 4(b), 90 days: OMB issues inventory-review guidance, excluding national security systems (calculated date)"
+        },
+        {
+          "fecha": "2026-12-19",
+          "que": "180 días (fecha calculada): sec. 6(c) propuesta de regla FAR (FIPS/PQC para contratistas cubiertos); sec. 4(c) piloto de NIST; sec. 6(b) NIST ajusta validación CMVP; sec. 5(c) NSA informa al Presidente sobre NSS",
+          "que_en": "180 days (calculated date): sec. 6(c) proposed FAR rule (FIPS/PQC for covered contractors); sec. 4(c) NIST pilot; sec. 6(b) NIST adjusts CMVP validation; sec. 5(c) NSA reports to the President on NSS"
+        },
+        {
+          "fecha": "2027-03-19",
+          "que": "270 días (fecha calculada): sec. 5(d) guía de CISA con NIST sobre elementos mínimos de un CBOM; sec. 6(d) propuesta FAR de divulgación de vulnerabilidades",
+          "que_en": "270 days (calculated date): sec. 5(d) CISA guidance with NIST on minimum elements of a CBOM; sec. 6(d) proposed FAR vulnerability-disclosure rule"
+        },
+        {
+          "fecha": "2027-12-31",
+          "que": "Sec. 4(c): el piloto de migración PQC de NIST termina a más tardar",
+          "que_en": "Sec. 4(c): the NIST PQC migration pilot ends no later than this date"
+        },
+        {
+          "fecha": "2030-12-31",
+          "que": "Llaves PQC en HVA y alto impacto; contratistas cubiertos con FIPS (según la regla FAR)",
+          "que_en": "PQC keys in HVA and high-impact systems; covered contractors on FIPS (per the FAR rule)"
+        },
+        {
+          "fecha": "2031-12-31",
+          "que": "Firmas digitales PQC en HVA y alto impacto",
+          "que_en": "PQC digital signatures in HVA and high-impact systems"
+        }
+      ],
+      "por_confirmar": [
+        "Definición de 'contratista cubierto': el EO no la da (leído en el Federal Register y en el PDF de la Casa Blanca); quedará en la regla FAR, que aún no se encontró publicada."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+          "titulo": "Federal Register: EO 14412 (91 FR 38483)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/06/fact-sheet-president-donald-j-trump-secures-the-nation-against-advanced-cryptographic-attacks/",
+          "titulo": "Casa Blanca: hoja informativa, 22-jun-2026",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf",
+          "titulo": "Casa Blanca: texto del EO 14412 (PDF)",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "EO 14412"
+    },
+    {
+      "id": "omb-m-26-15",
+      "nombre": "OMB M-26-15 - Execution of the Migration to Post-Quantum Cryptography",
+      "emisor": "OMB",
+      "tipo": "memo",
+      "estado": "final",
+      "que_pide": "Agencias: plan de migración PQC a OMB y ONCD (120 días); inventario criptográfico continuo, de preferencia automatizado, que alimente un CBOM; priorizar sistemas de alto impacto y HVA; TLS 1.3 a más tardar 2-ene-2030; criptoagilidad; requisitos PQC en compras (usar la lista de CISA); plan con fases 2026-2027 inventario, 2027-2028 pilotos, 2028-2030 llaves PQC, 2031 firmas PQC, 2035 resto. Alinear con NIST IR 8547. Sistemas que no soporten PQC o híbrido: priorizar reemplazo. No menciona a M-23-02 ni lo deroga; cita a NSM-10 solo en la nota 5.",
+      "aplica_a": "Agencias del Poder Ejecutivo (no sistemas de seguridad nacional); sus proveedores reciben los requisitos en compras.",
+      "fechas_clave": [
+        {
+          "fecha": "2026-06-24",
+          "que": "Fecha del memo",
+          "que_en": "Date of the memo"
+        },
+        {
+          "fecha": "2026-08-23",
+          "que": "GSA crea el grupo FICAM de PQC (60 días de la publicación; fecha calculada)",
+          "que_en": "GSA creates the PQC FICAM group (60 days from publication; calculated date)"
+        },
+        {
+          "fecha": "2026-10-22",
+          "que": "Agencias entregan plan de migración a OMB y ONCD (120 días del memo, texto; fecha calculada)",
+          "que_en": "Agencies deliver a migration plan to OMB and ONCD (120 days from the memo, per text; calculated date)"
+        },
+        {
+          "fecha": "2030-01-02",
+          "que": "TLS 1.3 o sucesor, 'a más tardar' (texto del memo)",
+          "que_en": "TLS 1.3 or a successor, 'no later than' (memo text)"
+        },
+        {
+          "fecha": "2030-12-31",
+          "que": "Mitigar el riesgo cuántico que sea factible (Acción uno)",
+          "que_en": "Mitigate the quantum risk that is feasible (Action one)"
+        },
+        {
+          "fecha": "2035",
+          "que": "Fase 5: migración total de los demás sistemas",
+          "que_en": "Phase 5: full migration of the remaining systems"
+        }
+      ],
+      "por_confirmar": [],
+      "fuentes": [
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+          "titulo": "OMB M-26-15",
+          "fecha_consulta": "2026-12-11"
+        }
+      ],
+      "etiqueta": "OMB M-26-15"
+    },
+    {
+      "id": "far-contratistas-pqc",
+      "nombre": "Regla FAR para contratistas (FIPS/PQC y divulgación de vulnerabilidades) - pendiente",
+      "emisor": "Consejo FAR (por EO 14412 sec. 6)",
+      "tipo": "guía",
+      "estado": "por_confirmar",
+      "que_pide": "Por ahora solo se sabe el mandato: propuestas de regla para que contratistas cubiertos cumplan FIPS de NIST (incl. PQC) antes del 31-dic-2030 y tengan programas de divulgación de vulnerabilidades criptográficas.",
+      "aplica_a": "Contratistas cubiertos (el EO 14412 no define el término; lo definirá la regla). Es el requisito que más toca a quien vende al gobierno.",
+      "fechas_clave": [
+        {
+          "fecha": "2026-12-19",
+          "que": "Propuesta de regla FIPS/PQC (sec. 6(c), 180 días del 2026-06-22; fecha calculada; aún no vence)",
+          "que_en": "Proposed FIPS/PQC rule (sec. 6(c), 180 days from 2026-06-22; calculated date; not yet due)"
+        },
+        {
+          "fecha": "2027-03-19",
+          "que": "Propuesta de regla de divulgación de vulnerabilidades (sec. 6(d), 270 días; fecha calculada)",
+          "que_en": "Proposed vulnerability-disclosure rule (sec. 6(d), 270 days; calculated date)"
+        },
+        {
+          "fecha": "2030-12-31",
+          "que": "Contratistas cubiertos deben cumplir con los FIPS de NIST (texto de sec. 6(c))",
+          "que_en": "Covered contractors must follow the NIST FIPS (text of sec. 6(c))"
+        }
+      ],
+      "por_confirmar": [
+        "R15.7 (2026-12-12): sin novedad. Búsquedas: 'FAR proposed rule post-quantum cryptography contractors executive order 14412 Federal Register'; 'FAR Council post-quantum cryptography proposed rule December 2026 FAR case'; la misma limitada a federalregister.gov, acquisition.gov, regulations.gov, govconwire.com y federalnewsnetwork.com. Ninguna devolvió una propuesta FAR publicada ni número de caso. Lo más reciente (prensa, no oficial): samsearch.co 2026-12-02, que solo dice que la fecha 2030-12-31 es propuesta y no final, sin número de caso (https://samsearch.co/government-contracting-news/federal-quantum-orders-put-contractors-on-a-post-quantum-cryptography-readiness-path-264401, consultada 2026-12-12). Plazo ~2026-12-19 aún no vence.",
+        "R22.4 (2026-12-13): sin novedad al 2026-12-13. Búsqueda web 'FAR rule post-quantum cryptography federal contractors proposed rule December 2026' (modo estándar): ninguna propuesta FAR publicada ni número de caso; solo prensa y bufetes (skadden.com 2026-06, bipc.com, ionq.com, samsearch.co). Plazo 2026-12-19 aún no vence; revisar ese día.",
+        "Estado al 2026-12-12 (R14.5, reintento): no se encontró ninguna propuesta publicada; el buscador de federalregister.gov bloquea a los robots y acquisition.gov/far-cases no se pudo abrir (permiso no concedido). Una nota jurídica del 2026-07-21 solo repite el mandato, sin número de caso FAR ni plazo de comentarios. Estado al 2026-12-11: no se encontró ninguna propuesta publicada (la búsqueda web en federalregister.gov, regulations.gov, acquisition.gov y whitehouse.gov no devolvió una; la consulta por API del Federal Register no se pudo hacer). Falta de resultado no prueba que no exista: revisar el 19-dic-2026 y después.",
+        "Definición de 'contratista cubierto': pendiente de la regla.",
+        "Revisado 2026-12-13 (R19.34): el texto del EO 14412 en federalregister.gov (91 FR 38483, 2026-06-25) confirma sec. 6(c) a 180 días y 6(d) a 270 días. Búsqueda web: ninguna propuesta FAR publicada ni número de caso; una página de seguimiento (qramm.org, actualizada 2026-11-13) solo repite que vence el 2026-12-19. El plazo aún no vence al 2026-12-13; volver a revisar el 2026-12-19 y después. Las fuentes de prensa no son oficiales."
+      ],
+      "fuentes": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+          "titulo": "EO 14412, sec. 6",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf",
+          "titulo": "Casa Blanca: texto del EO 14412, sec. 6(c) y 6(d)",
+          "fecha_consulta": "2026-12-11"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+          "titulo": "Federal Register: EO 14412 (91 FR 38483), sec. 6(c) y 6(d)",
+          "fecha_consulta": "2026-12-13"
+        }
+      ],
+      "etiqueta": "FAR rule"
+    },
+    {
+      "id": "fips-206-fn-dsa",
+      "nombre": "NIST FIPS 206 - FN-DSA (basado en FALCON)",
+      "emisor": "NIST",
+      "tipo": "estándar",
+      "estado": "por_confirmar",
+      "que_pide": "Todavía no hay borrador público: la página de estandarización de NIST dice que FALCON 'will be published in FIPS 206 (in development)'. No hay fecha oficial. Mientras no haya texto, el reporte no pide ni recomienda FN-DSA; las firmas que se recomiendan son ML-DSA (FIPS 204) y SLH-DSA (FIPS 205).",
+      "aplica_a": "Informativo: quien siga los estándares de NIST. No hay obligación derivada de un texto que aún no existe.",
+      "fechas_clave": [
+        {
+          "fecha": "2026-12-10",
+          "que": "Última modificación de la página de NIST que lo lista como 'en desarrollo'",
+          "que_en": "Last modification of the NIST page listing it as 'in development'"
+        }
+      ],
+      "por_confirmar": [
+        "Revisado 2026-12-13 (R19.34): no se encontró borrador (IPD) publicado. En el foro pqc-forum de NIST (no es fuente oficial para este archivo) el 13-abr-2026 NIST dijo que estaba 'en la cadena de aprobación administrativa' y que esperaba que fuera pronto; sin fecha."
+      ],
+      "fuentes": [
+        {
+          "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+          "titulo": "NIST CSRC: estandarización PQC (modificada 2026-12-10)",
+          "fecha_consulta": "2026-12-13"
+        },
+        {
+          "url": "https://csrc.nist.gov/Presentations/2025/fips-206-fn-dsa-(falcon)",
+          "titulo": "NIST CSRC: presentación FIPS 206 FN-DSA (2025)",
+          "fecha_consulta": "2026-12-13"
+        }
+      ],
+      "etiqueta": "NIST FIPS 206 - FN-DSA"
+    },
+    {
+      "id": "hqc-fips-207",
+      "nombre": "NIST HQC (FIPS 207, nombre esperado HQC-KEM)",
+      "emisor": "NIST",
+      "tipo": "estándar",
+      "estado": "por_confirmar",
+      "que_pide": "NIST escogió HQC el 2025-03-11 como algoritmo de respaldo a ML-KEM (NIST IR 8545). No se encontró borrador de FIPS 207. Hoy el estándar vigente para intercambio de llaves es ML-KEM (FIPS 203).",
+      "aplica_a": "Informativo: quien siga los estándares de NIST. No hay obligación derivada de un texto que aún no existe.",
+      "fechas_clave": [
+        {
+          "fecha": "2025-03-11",
+          "que": "NIST selecciona HQC para estandarización (NIST IR 8545)",
+          "que_en": "NIST selects HQC for standardization (NIST IR 8545)"
+        }
+      ],
+      "por_confirmar": [
+        "Revisado 2026-12-13 (R19.34): la ficha de NIST de la presentación 'FIPS 207 HQC-KEM' (sexta conferencia PQC, sept-2025) no da estado ni fechas; no se encontró borrador público ni fecha de comentarios."
+      ],
+      "fuentes": [
+        {
+          "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+          "titulo": "NIST CSRC: estandarización PQC (modificada 2026-12-10)",
+          "fecha_consulta": "2026-12-13"
+        },
+        {
+          "url": "https://csrc.nist.gov/Presentations/2025/fips-207-hqc-kem",
+          "titulo": "NIST CSRC: presentación FIPS 207 HQC-KEM (sept-2025)",
+          "fecha_consulta": "2026-12-13"
+        }
+      ],
+      "etiqueta": "NIST HQC"
+    }
+  ]
+}

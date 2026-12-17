@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "fuente_de_verdad": "pagina/glosario.html y pagina/en/glossary.html",
+  "nota": "Un nombre por concepto. 'es' y 'en' son los nombres canónicos; 'es_evitar' y 'en_evitar' son las variantes que no deben aparecer en texto para el lector (páginas, reportes del dueño, README, PRIVACIDAD, CHANGELOG, ayuda de la línea de comandos y mensajes del CLI). El texto entre comillas invertidas, <code> y <pre> es cita técnica y no se revisa. No cambia identificadores de código, ids de regla ni salidas JSON.",
+  "equivalencias": [
+    {"concepto": "semaforo", "es": "semáforo", "en": "traffic light",
+     "es_evitar": ["semaforo", "luz de tráfico", "luces de tráfico"],
+     "en_evitar": ["stoplight", "traffic-light", "semaphore"]},
+    {"concepto": "hallazgo", "es": "hallazgo", "en": "finding",
+     "es_evitar": ["detecciones", "descubrimiento", "descubrimientos", "incidencia", "incidencias"],
+     "en_evitar": ["detections"]},
+    {"concepto": "llave", "es": "llave", "en": "key",
+     "es_evitar": ["clave", "claves"],
+     "en_evitar": []},
+    {"concepto": "escaner", "es": "escáner", "en": "scanner",
+     "es_evitar": ["escaneador", "escaneadores", "escanner", "scanner"],
+     "en_evitar": ["scaner"]},
+    {"concepto": "postcuantica", "es": "postcuántica", "en": "post-quantum",
+     "es_evitar": ["poscuántica", "poscuántico", "poscuánticos", "poscuánticas", "post-cuántica", "post cuántica"],
+     "en_evitar": ["postquantum", "post quantum", "quantum-proof"]},
+    {"concepto": "cifrar", "es": "cifrar", "en": "encrypt",
+     "es_evitar": ["encriptar", "encriptado", "encriptada", "encriptados", "encriptadas"],
+     "en_evitar": ["ciphered"]}
+  ],
+  "solo_con_otro_idioma": {
+    "nota": "Palabras del otro idioma (el nombre del producto, Tepantli, se escribe igual en inglés) que no deben aparecer en texto del idioma contrario (se calcula con 'es' y 'en' de cada equivalencia, sin las que son iguales).",
+    "excepciones_es": ["key"],
+    "excepciones_en": ["llave", "postcuántica"]
+  },
+  "citas_permitidas": {
+    "nota": "Texto que cita una fuente oficial o la entrada del asistente y puede decir 'clave' tal cual. Vacío a propósito: hoy no hace falta ninguna.",
+    "frases": []
+  },
+  "fuera_del_alcance": [
+    "reporte técnico y reporte EUA: citan fuentes oficiales con sus propias palabras",
+    "escaner/tepantli/asistente/entender.py: vocabulario con el que la gente escribe sus preguntas",
+    "docstrings y comentarios de código"
+  ]
+}

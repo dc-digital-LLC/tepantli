@@ -1,0 +1,8 @@
+# sshd de la tiendita (EJEMPLO a medio migrar: intercambio de llaves híbrido postcuántico primero)
+Port 22
+PermitRootLogin no
+PasswordAuthentication no
+# La llave de host híbrida ssh-mldsa44-ed25519 llega en OpenSSH 10.6; este servidor todavía usa Ed25519 (pendiente conocido).
+# The hybrid host key ssh-mldsa44-ed25519 arrives in OpenSSH 10.6; this server still uses Ed25519 (known pending item).
+HostKey /etc/ssh/ssh_host_ed25519_key
+KexAlgorithms mlkem768x25519-sha256,curve25519-sha256
