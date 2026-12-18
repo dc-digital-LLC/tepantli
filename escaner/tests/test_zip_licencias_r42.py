@@ -15,7 +15,7 @@ ESCANER = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ESCANER))
 sys.path.insert(0, str(ESCANER / "tests"))
 import hacer_zip_windows as H   # noqa: E402
-from test_zip_windows import armado, _leer, RUEDAS, PSF_FALSA   # noqa: E402,F401
+from test_zip_windows import armado, _leer, RUEDAS, PSF_FALSA, requiere_py_del_zip   # noqa: E402,F401
 
 def z_nombres(ruta):
     with zipfile.ZipFile(ruta) as z:
@@ -59,6 +59,7 @@ def test_avisos_de_piezas_son_solo_licencias_aprobadas():
         assert texto.strip()
 
 
+@requiere_py_del_zip
 def test_nupkg_a_acomodo_embebible_sin_tkinter_ni_pruebas():
     import io
     buf = io.BytesIO()

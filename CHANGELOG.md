@@ -7,6 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 ### Añadido (publicación 0.1.0, O-097)
 
 - Enlaces del paquete en PyPI (`[project.urls]`): Homepage, Source, Issues y Changelog hacia el repo público de la organización `dc-digital-LLC/tepantli` (plan B: repo nuevo con un solo commit).
+- Las pruebas que arman el zip de escritorio se saltan, en vez de fallar, cuando el Python no es 3.13, que es el que va dentro del zip (el CI con Python 3.10 fallaba).
 
 ### Añadido (ronda 44)
 

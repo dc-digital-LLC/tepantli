@@ -77,8 +77,18 @@ def _hay_repo_git() -> bool:
         return False
 
 
+# R45: precompilar los .pyc del zip (O-093) solo se puede con el mismo Python que va dentro (3.13).
+# En otro Python (p. ej. el CI con 3.10) las pruebas que arman el zip se saltan, no fallan.
+SIN_PY_DEL_ZIP = sys.version_info[:2] != (3, int(H.PY_ETIQUETA[1:]))
+MOTIVO_PY = (f"el zip se precompila con Python 3.{H.PY_ETIQUETA[1:]} (este es {sys.version.split()[0]}) / "
+             f"the zip is precompiled with Python 3.{H.PY_ETIQUETA[1:]}")
+requiere_py_del_zip = pytest.mark.skipif(SIN_PY_DEL_ZIP, reason=MOTIVO_PY)
+
+
 @pytest.fixture(scope="module")
 def armado(tmp_path_factory):
+    if SIN_PY_DEL_ZIP:
+        pytest.skip(MOTIVO_PY)
     if not _hay_repo_git():
         pytest.skip("sin repositorio git (copia limpia pública): el zip se arma desde el repo / no git repository (clean public copy): the zip is built from the repo")
     d = tmp_path_factory.mktemp("descargas")
@@ -562,6 +572,7 @@ def test_s52_e6_respaldo_por_atributos_reparse_point(tmp_path, monkeypatch):
     assert L.carpeta_valida(str(d), "en") == d.resolve()
 
 
+@requiere_py_del_zip
 def test_pyc_reproducible_y_sin_revisar_fuente():
     """R44/O-093: el .pyc es de huella (UNCHECKED_HASH): mismo resultado siempre y no depende de la fecha del .py."""
     import importlib.util
