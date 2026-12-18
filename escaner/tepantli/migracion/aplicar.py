@@ -18,8 +18,8 @@ import secrets
 import stat
 from pathlib import Path
 
-from ..seguro import (EscrituraInsegura, RutaNoEncontrada, RutaNoPermitida, crear_exclusivo, escribir_atomico, leer_sin_enlaces,
-                      limpio, resolver_en_raiz)
+from ..seguro import (EscrituraInsegura, RutaNoEncontrada, RutaNoPermitida, abrir_sin_enlaces, crear_exclusivo, escribir_atomico,
+                      leer_sin_enlaces, limpio, resolver_en_raiz)
 
 REGISTRO_DEFECTO = ".pqc/arreglos.json"
 SUFIJO = ".pqc-respaldo-"
@@ -100,8 +100,7 @@ def aplicar(archivo: str | Path, nuevo: bytes, tipo: str, cambios: list[str],
         except (RutaNoPermitida, RutaNoEncontrada) as e:
             raise RutaNoPermitida(f"No cambié nada: {e} / I changed nothing: {e}") from e
     archivo = Path(archivo).resolve()
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-    fd_leer = os.open(archivo, flags)
+    fd_leer = abrir_sin_enlaces(archivo, os.O_RDONLY)   # R45: O_NOFOLLOW, o su respaldo donde no existe (Windows)
     with os.fdopen(fd_leer, "rb") as fl:
         st0 = os.fstat(fl.fileno())
         original = fl.read()
@@ -122,7 +121,7 @@ def aplicar(archivo: str | Path, nuevo: bytes, tipo: str, cambios: list[str],
         pass
     if leer_sin_enlaces(respaldo) != original:
         raise OSError(f"el respaldo {respaldo} no quedó idéntico; no se cambió nada")
-    fd = os.open(archivo, os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0))   # misma ruta: conserva dueño y permisos
+    fd = abrir_sin_enlaces(archivo, os.O_WRONLY)   # misma ruta: conserva dueño y permisos
     with os.fdopen(fd, "wb") as f:
         st1 = os.fstat(f.fileno())
         if (st1.st_dev, st1.st_ino) != (st0.st_dev, st0.st_ino):
@@ -173,7 +172,7 @@ def deshacer(archivo: str | Path, registro: str | Path = REGISTRO_DEFECTO, forza
         if archivo.exists() and _sha(archivo.read_bytes()) != entrada["sha256_despues"] and not forzar:
             raise RuntimeError(f"{archivo} cambió después del arreglo; no lo toco. "
                                f"El respaldo sigue en {respaldo} (usa --forzar si de verdad quieres volver a él)")
-    fd = os.open(archivo, os.O_WRONLY | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0))
+    fd = abrir_sin_enlaces(archivo, os.O_WRONLY | os.O_TRUNC)
     with os.fdopen(fd, "wb") as f:
         f.write(datos)
     if entrada is not None:

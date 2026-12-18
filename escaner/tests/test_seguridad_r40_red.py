@@ -66,8 +66,12 @@ def test_limpiar_viejas_solo_las_propias(tmp_path):
     destino = tmp_path / "destino"; destino.mkdir(); (destino / "f").write_text("x")
     enlace = tmp_path / (L.PREFIJO + "enlace")
     enlace.symlink_to(destino)
-    for d in (viejo, ajeno, enlace):
-        os.utime(d, (1, 1), follow_symlinks=False)
+    # R45: en Windows `os.utime(follow_symlinks=False)` no existe. Lo que no es enlace se envejece con utime normal; el
+    # destino también, para que seguir el enlace por error lo hiciera ver «viejo» y la prueba lo notara en cualquier sistema.
+    for d in (viejo, ajeno, destino):
+        os.utime(d, (1, 1))
+    if os.utime in os.supports_follow_symlinks:
+        os.utime(enlace, (1, 1), follow_symlinks=False)
     assert L.limpiar_viejas(tmp_path, edad=60) == 1
     assert not viejo.exists() and nuevo.exists() and ajeno.exists()
     assert enlace.is_symlink() and (destino / "f").exists()   # no se siguen enlaces

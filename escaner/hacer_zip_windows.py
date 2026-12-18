@@ -33,7 +33,6 @@ import py_compile
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
 import zipfile
 import zlib
@@ -397,14 +396,14 @@ def _entradas(datos: bytes, origen: str) -> list[tuple[str, bytes]]:
     return res
 
 
-def _git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(AQUI), *args], capture_output=True, check=False)
+def _git(*args: str, entrada: bytes | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(AQUI), *args], capture_output=True, check=False, input=entrada)
 
 
 def _tepantli_git() -> list[tuple[str, bytes]]:
-    """S52-E5: `escaner/tepantli` EXACTAMENTE como está en el commit HEAD (`git archive HEAD`), no lo que haya en la copia
+    """S52-E5: `escaner/tepantli` EXACTAMENTE como está en el commit HEAD (los objetos de git de HEAD), no lo que haya en la copia
     de trabajo. Falla si hay cambios sin commitear o archivos sin seguimiento en `escaner/tepantli` (se nombran).
-    The package exactly as committed (`git archive HEAD`); fails if there are uncommitted or untracked changes there."""
+    The package exactly as committed (HEAD's git objects); fails if there are uncommitted or untracked changes there."""
     st = _git("status", "--porcelain", "--untracked-files=all", "--", "tepantli")
     if st.returncode != 0:
         raise ErrorArmado("no pude leer el estado de git (¿es un repositorio?) / could not read git status: "
@@ -413,15 +412,36 @@ def _tepantli_git() -> list[tuple[str, bytes]]:
     if sucio:
         raise ErrorArmado("hay cambios sin commitear en escaner/tepantli; haz commit o descártalos / uncommitted changes in "
                           "escaner/tepantli; commit or discard them:\n" + "\n".join(sucio.splitlines()[:10]))
-    ar = _git("archive", "--format=tar", "HEAD", "--", "tepantli")
-    if ar.returncode != 0:
-        raise ErrorArmado("git archive HEAD falló / git archive HEAD failed: " + ar.stderr.decode("utf-8", "replace").strip()[:200])
-    res = []
-    with tarfile.open(fileobj=io.BytesIO(ar.stdout)) as t:
-        for m in sorted(t.getmembers(), key=lambda m: m.name):
-            if _omitir(pathlib.PurePosixPath(m.name)) or not m.isfile():
-                continue
-            res.append((m.name, t.extractfile(m).read()))
+    # R45: se leen los bytes de cada objeto de git tal cual (`ls-tree` + `cat-file --batch`), sin los filtros de salida de
+    # `git archive` (core.autocrlf, eol, export-subst). Así el zip es el mismo en Windows (autocrlf=true) y en Linux.
+    # R45: raw git object bytes, without `git archive` output filters (autocrlf/eol), so the zip is identical on any OS.
+    ls = _git("ls-tree", "-r", "-z", "HEAD", "--", "tepantli")
+    if ls.returncode != 0:
+        raise ErrorArmado("git ls-tree HEAD falló / git ls-tree HEAD failed: " + ls.stderr.decode("utf-8", "replace").strip()[:200])
+    archivos = []
+    for linea in ls.stdout.split(b"\0"):
+        if not linea:
+            continue
+        cabeza, _, nombre = linea.partition(b"\t")
+        modo, tipo, objeto = cabeza.split(b" ")
+        nombre_txt = nombre.decode("utf-8")
+        # solo archivos normales (100644/100755): ni enlaces simbólicos (120000) ni submódulos, igual que antes con tar
+        if tipo != b"blob" or modo not in (b"100644", b"100755") or _omitir(pathlib.PurePosixPath(nombre_txt)):
+            continue
+        archivos.append((nombre_txt, objeto))
+    archivos.sort()
+    cf = _git("cat-file", "--batch", entrada=b"".join(o + b"\n" for _, o in archivos))
+    if cf.returncode != 0:
+        raise ErrorArmado("git cat-file falló / git cat-file failed: " + cf.stderr.decode("utf-8", "replace").strip()[:200])
+    res, pos, salida = [], 0, cf.stdout
+    for nombre_txt, objeto in archivos:
+        fin = salida.index(b"\n", pos)
+        enc = salida[pos:fin].split(b" ")
+        if len(enc) != 3 or enc[0] != objeto or enc[1] != b"blob":
+            raise ErrorArmado(f"git cat-file no devolvió {nombre_txt} / git cat-file did not return {nombre_txt}")
+        largo = int(enc[2])
+        res.append((nombre_txt, salida[fin + 1:fin + 1 + largo]))
+        pos = fin + 1 + largo + 1   # el contenido termina con un salto de línea extra
     return res
 
 

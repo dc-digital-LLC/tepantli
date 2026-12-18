@@ -21,7 +21,7 @@ import binascii
 import datetime as _dt
 import json
 import os
-from ..seguro import cargar_json_texto
+from ..seguro import abrir_sin_enlaces, cargar_json_texto
 import stat
 from dataclasses import dataclass, field
 
@@ -138,7 +138,7 @@ def verificar_archivo(ruta, llave_publica: bytes | None = LLAVE_PUBLICA_PRODUCCI
     """Lee el archivo (tope de tamaño, sin seguir enlaces simbólicos) y lo verifica."""
     try:
         # R41 (F41-01): O_NONBLOCK + S_ISREG: una FIFO en lugar del archivo no deja esperando
-        fd = os.open(os.fspath(ruta), os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+        fd = abrir_sin_enlaces(os.fspath(ruta), os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))   # R45: también sin O_NOFOLLOW
     except FileNotFoundError:
         return Resultado(AUSENTE)
     except OSError:

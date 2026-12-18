@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ## [0.1.0] - sin publicar
 
+### Arreglado (ronda 45, Windows)
+
+- Seguridad: en Windows no existe `O_NOFOLLOW` y la licencia, la lista de clientes del simulador, los respaldos y los archivos de estado se podían leer o escribir a través de un enlace simbólico. Ahora todo pasa por `seguro.abrir_sin_enlaces`: rechaza enlaces y puntos de reanálisis antes de abrir y compara el archivo abierto con el revisado. También abre en modo binario en Windows (sin cambiar saltos de línea ni cortar en Ctrl-Z).
+- `red --lista --reanudar` volvía a revisar todo si un servidor ya revisado tenía un hallazgo rojo o gris; ahora lo reusa.
+- El armado del zip de Windows lee los archivos tal como están guardados en git, sin la conversión de saltos de línea de `core.autocrlf`: el zip sale igual en cualquier sistema.
+- Pruebas que dependían del sistema (bash de WSL, OpenSSL sin ML-KEM, `utime` sin `follow_symlinks`, salida en cp1252) ya son correctas en Windows sin esconder fallas.
+
+### Añadido (ronda 45, Pineal Fase 0)
+
+- Plan de «Prioridades» (Pineal) y su Fase 0, solo documentos: medición de las cubetas sobre las demos, decisiones de diseño y glosario ES/EN. No cambia el programa.
+
 ### Añadido (publicación 0.1.0, O-097)
 
 - Enlaces del paquete en PyPI (`[project.urls]`): Homepage, Source, Issues y Changelog hacia el repo público de la organización `dc-digital-LLC/tepantli` (plan B: repo nuevo con un solo commit).

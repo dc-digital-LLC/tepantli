@@ -100,6 +100,13 @@ class Hallazgo:
         if self.contexto not in CONTEXTOS:
             raise ValueError(f"contexto inválido: {self.contexto}")
 
+    @classmethod
+    def desde_dict(cls, d: dict) -> "Hallazgo":
+        """R45: lo contrario de `a_dict`. Ignora los campos que `a_dict` calcula (`gravedad`, `estado`) y cualquier otro
+        que no sea del hallazgo; antes `Hallazgo(**d)` fallaba con un rojo (traía `gravedad`) y `--reanudar` lo perdía."""
+        campos = {f.name for f in dataclasses.fields(cls)}
+        return cls(**{k: v for k, v in d.items() if k in campos})
+
     @property
     def es_gris(self) -> bool:
         """True si el hallazgo dice «no se pudo confirmar» (ver REGLAS_GRIS)."""

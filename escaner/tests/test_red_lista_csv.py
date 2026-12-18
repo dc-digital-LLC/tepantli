@@ -208,3 +208,21 @@ def test_lista_editada_solo_reusa_lo_que_sigue_en_la_lista(tres, tmp_path, capsy
     llam = contar(monkeypatch)
     main(["red", "--lista", f, "--confirmar-objetivos", "--reanudar", carpeta])
     assert llam == [ss[2].puerto]
+
+
+# ------------------------------------------------------------------ R45: --reanudar con hallazgos rojos y grises
+def test_avance_con_rojo_y_gris_se_reusa(tmp_path):
+    """R45 (CI de Windows): con un OpenSSL sin ML-KEM el servidor de prueba da un ROJO; `a_dict` le agrega `gravedad`
+    (y a un gris `estado`) y `Hallazgo(**d)` fallaba, así que `--reanudar` volvía a revisar todo. Ahora se reusa."""
+    from tepantli.modelo import Hallazgo
+    rojo = Hallazgo(regla="PQC-TLS-KEX-002", nivel="rojo", categoria="tls", algoritmo="X25519",
+                    explicacion_es="e", arreglo_es="a", objetivo="h:1")
+    gris = Hallazgo(regla="PQC-RED-CONN-001", nivel="amarillo", categoria="tls", algoritmo="?",
+                    explicacion_es="e", arreglo_es="a", objetivo="h:2")
+    assert "gravedad" in rojo.a_dict() and gris.a_dict().get("estado") == "no_confirmado"
+    o1, o2 = inventario.Objetivo("tls", "h", 1, "g"), inventario.Objetivo("tls", "h", 2, "")
+    ruta = str(tmp_path / "avance" / "x.json")
+    inventario.guardar_avance(ruta, [(o1, [rojo]), (o2, [gris])], False)
+    previos = inventario.cargar_avance(ruta, False)
+    assert previos == {("tls", "h", 1): [rojo], ("tls", "h", 2): [gris]}
+    assert previos[("tls", "h", 2)][0].es_gris and previos[("tls", "h", 1)][0].a_dict() == rojo.a_dict()

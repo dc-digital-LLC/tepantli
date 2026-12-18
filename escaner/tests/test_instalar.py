@@ -74,7 +74,10 @@ def test_instalacion_limpia_cronometrada(tmp_path):
 def _sh(env_extra, *args, cwd=None):
     import os
     env = {**os.environ, **env_extra}
-    return subprocess.run(["bash", str(RAIZ / "instalar.sh"), *args], cwd=cwd, env=env, capture_output=True,
+    bash = bash_real()   # R45: en Windows, el de Git for Windows (el de WSL sin distribución no sirve)
+    if bash is None:
+        pytest.skip("hace falta un bash que funcione (en Windows, el de Git for Windows; el de WSL sin distribución no sirve)")
+    return subprocess.run([bash, str(RAIZ / "instalar.sh"), *args], cwd=cwd, env=env, capture_output=True,
                           text=True, encoding="utf-8", timeout=120)
 
 

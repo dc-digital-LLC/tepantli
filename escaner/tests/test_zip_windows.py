@@ -480,7 +480,7 @@ def test_dll_endurecida_solo_en_windows(proyecto, monkeypatch):
 def _repo_falso(tmp_path):
     r = tmp_path / "repo"
     (r / "tepantli").mkdir(parents=True)
-    (r / "tepantli" / "a.py").write_text("x = 1\n")
+    (r / "tepantli" / "a.py").write_bytes(b"x = 1\n")   # R45: bytes, no texto (en Windows write_text pone CRLF)
     env = ["-c", "user.name=t", "-c", "user.email=t@t"]
     for c in (["init", "-q"], ["add", "."], [*env, "commit", "-qm", "x"]):
         subprocess.run(["git", "-C", str(r), *c], check=True, capture_output=True)
@@ -499,6 +499,17 @@ def test_armado_toma_tepantli_de_git_y_falla_si_esta_sucio(tmp_path, monkeypatch
     (r / "tepantli" / "a.py").write_text("x = 2\n")
     with pytest.raises(H.ErrorArmado, match="sin commitear"):
         H._tepantli()
+
+
+def test_armado_da_los_mismos_bytes_con_autocrlf(tmp_path, monkeypatch):
+    """R45: con core.autocrlf=true (lo normal en Git for Windows) `git archive` convertía LF en CRLF; el armado lee los
+    objetos de git tal cual, así que el zip es igual en Windows y en Linux."""
+    r = _repo_falso(tmp_path)
+    subprocess.run(["git", "-C", str(r), "config", "core.autocrlf", "true"], check=True, capture_output=True)
+    ar = subprocess.run(["git", "-C", str(r), "archive", "--format=tar", "HEAD"], check=True, capture_output=True).stdout
+    assert b"x = 1\r\n" in ar          # así se ve en Windows lo que daba `git archive`
+    monkeypatch.setattr(H, "AQUI", r)
+    assert H._tepantli() == [("tepantli/a.py", b"x = 1\n")]
 
 
 def test_armado_sin_git_falla(tmp_path, monkeypatch):

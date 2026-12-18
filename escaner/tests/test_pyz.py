@@ -15,7 +15,9 @@ DEMO = ESCANER.parent / "pruebas" / "demo" / "tienda"
 def _correr(args, env_extra=None, **kw):
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
     env.update(env_extra or {})
-    return subprocess.run([sys.executable, *args], capture_output=True, text=True, encoding="utf-8", env=env, timeout=120, **kw)
+    # R45: en Windows el hijo puede escribir en cp1252 (é = 0xe9); errors="replace" evita el error en el hilo lector
+    return subprocess.run([sys.executable, *args], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
+                          timeout=120, **kw)
 
 
 @pytest.fixture(scope="module")

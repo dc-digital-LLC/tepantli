@@ -9,14 +9,19 @@ decide qué ruta es segura:
 - `escribir_atomico`: escribe un archivo de estado sin seguir enlaces (temporal con nombre al azar,
   `O_EXCL|O_NOFOLLOW`, `os.replace`), y rechaza si `.pqc` o cualquier componente de la ruta es un enlace.
 - `crear_exclusivo`: crea un archivo nuevo (respaldo) con `O_EXCL|O_NOFOLLOW`.
+- `abrir_sin_enlaces`: el único `os.open` que no sigue un enlace en el último componente, también donde no existe
+  `O_NOFOLLOW` (Windows): ahí revisa con `lstat` antes de abrir y compara `fstat` contra ese `lstat` después (R45).
 Solo biblioteca estándar; no usa red.
 """
 from __future__ import annotations
 
+import errno
 import json
 import os
 import re
 import secrets
+import stat
+import sys
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -24,6 +29,9 @@ from typing import Any
 MAX_RUTA = 1024
 _NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 _CLOEXEC = getattr(os, "O_CLOEXEC", 0)
+_BINARY = getattr(os, "O_BINARY", 0)    # Windows: sin O_BINARY, os.open abre en modo texto (CRLF y Ctrl-Z como fin)
+_REPARSE = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+_MASCARA_INO = (1 << 64) - 1
 
 
 class RutaNoPermitida(ValueError):
@@ -173,9 +181,66 @@ def verificar_salida(carpeta: str | Path, arbol: bool = True) -> Path:
     return carpeta
 
 
+def _es_enlace(st: os.stat_result) -> bool:
+    """Enlace simbólico, o cualquier punto de reanálisis de Windows (enlace, unión de carpetas, etc.)."""
+    return stat.S_ISLNK(st.st_mode) or bool(getattr(st, "st_file_attributes", 0) & _REPARSE)
+
+
+def _mismo_archivo(a: os.stat_result, b: os.stat_result) -> bool:
+    # En Windows `st_dev` puede salir del número de serie de 32 o de 64 bits según la llamada; se compara solo el
+    # número de archivo (64 bits bajos). En los demás sistemas, dispositivo e inodo.
+    if sys.platform == "win32":
+        return (a.st_ino & _MASCARA_INO) == (b.st_ino & _MASCARA_INO)
+    return (a.st_dev, a.st_ino) == (b.st_dev, b.st_ino)
+
+
+def _err_enlace(ruta: Any) -> OSError:
+    return OSError(errno.ELOOP, "es un enlace simbólico o cambió al abrirlo / is a symbolic link or changed while opening",
+                   os.fspath(ruta))
+
+
+def abrir_sin_enlaces(ruta: str | os.PathLike, flags: int, modo: int = 0o600) -> int:
+    """`os.open` que NO sigue un enlace simbólico en el último componente de `ruta`. Devuelve el descriptor.
+
+    Con `O_NOFOLLOW` (Linux, macOS) lo hace el sistema. Sin él (Windows), R45: se rechaza si `os.lstat` dice que es
+    enlace o punto de reanálisis; se abre; y se compara `os.fstat` del descriptor con ese `lstat` (o con un `lstat`
+    nuevo si el archivo se acaba de crear) para cerrar la carrera de cambiar el archivo por un enlace entre las dos
+    llamadas. `O_TRUNC` se hace con `ftruncate` DESPUÉS de comprobar, para no vaciar el destino de un enlace.
+    Enlace = `OSError(ELOOP)`; ya existe con `O_CREAT|O_EXCL` = `FileExistsError`; no existe = `FileNotFoundError`.
+    Siempre agrega `O_BINARY` (Windows) y `O_CLOEXEC`."""
+    flags |= _CLOEXEC | _BINARY
+    if _NOFOLLOW:
+        return os.open(ruta, flags | _NOFOLLOW, modo)
+    truncar = bool(flags & os.O_TRUNC)
+    flags &= ~os.O_TRUNC
+    try:
+        antes: os.stat_result | None = os.lstat(ruta)
+    except FileNotFoundError:
+        if not flags & os.O_CREAT:
+            raise
+        antes = None
+    if antes is not None:
+        if flags & os.O_CREAT and flags & os.O_EXCL:   # como O_EXCL|O_NOFOLLOW: un enlace (aunque esté roto) ya «existe»
+            raise FileExistsError(errno.EEXIST, "ya existe / already exists", os.fspath(ruta))
+        if _es_enlace(antes):
+            raise _err_enlace(ruta)
+    fd = os.open(ruta, flags, modo)
+    try:
+        despues = os.fstat(fd)
+        ref = antes if antes is not None else os.lstat(ruta)
+        if _es_enlace(ref) or not _mismo_archivo(ref, despues):
+            raise _err_enlace(ruta)
+        if truncar:
+            os.ftruncate(fd, 0)
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
 def crear_exclusivo(ruta: Path, datos: bytes, modo: int = 0o600) -> None:
     """Crea `ruta` NUEVA (falla si existe, aunque sea un enlace roto) y escribe `datos`."""
-    fd = os.open(ruta, os.O_CREAT | os.O_EXCL | _NOFOLLOW | os.O_WRONLY | _CLOEXEC, modo)
+    fd = abrir_sin_enlaces(ruta, os.O_CREAT | os.O_EXCL | os.O_WRONLY, modo)
     try:
         with os.fdopen(fd, "wb") as f:
             fd = -1
@@ -242,14 +307,13 @@ def leer_estado_tope(ruta: str | Path, tope: int) -> bytes:
 
 
 def leer_sin_enlaces(ruta: str | Path, tope: int | None = None) -> bytes:
-    """Lee un archivo regular sin seguir un enlace en el último componente (O_NOFOLLOW)."""
+    """Lee un archivo regular sin seguir un enlace en el último componente (`abrir_sin_enlaces`)."""
     try:
         # R41 (F41-01): O_NONBLOCK para que una FIFO no deje esperando el `open` (después se rechaza por no ser S_ISREG)
-        fd = os.open(ruta, os.O_RDONLY | _NOFOLLOW | _CLOEXEC | getattr(os, "O_NONBLOCK", 0))
+        fd = abrir_sin_enlaces(ruta, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     except OSError as e:
         raise _err(f"No leo {limpio(ruta)}: {e.strerror or e}", f"I do not read {limpio(ruta)}: {e.strerror or e}") from e
     with os.fdopen(fd, "rb") as f:
-        import stat
         if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
             raise _err(f"{limpio(ruta)} no es un archivo normal", f"{limpio(ruta)} is not a regular file")
         return f.read() if tope is None else f.read(tope)

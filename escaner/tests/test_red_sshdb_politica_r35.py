@@ -183,7 +183,14 @@ def test_red_servidor_local_da_renglon_de_intercambio_y_de_certificado(srv, tmp_
     d = json.loads(salida.read_text(encoding="utf-8"))
     r = d["servidores"][0]
     assert r["servidor"] == f"127.0.0.1:{s.puerto}"
-    assert r["intercambio"]["estado"] in ("verde", "amarillo", "gris") and r["certificado"]["estado"] in ("verde", "amarillo", "rojo")
+    # R45: el servidor de prueba es el `ssl` de Python; solo ofrece ML-KEM si su OpenSSL es 3.5+. Con un OpenSSL más viejo
+    # (p. ej. el runner de Windows) el servidor de verdad no tiene intercambio postcuántico y «rojo» es la respuesta correcta.
+    if ssl.OPENSSL_VERSION_INFO >= (3, 5) and not ssl.OPENSSL_VERSION.startswith("LibreSSL"):
+        assert r["intercambio"]["estado"] in ("verde", "amarillo", "gris")
+    else:
+        assert r["intercambio"]["estado"] == "rojo"
+        assert any(h["regla"] == "PQC-TLS-KEX-002" for h in d["hallazgos"])
+    assert r["certificado"]["estado"] in ("verde", "amarillo", "rojo")
     assert code in (0, 1, 3)
     if any(h["regla"] == "PQC-TLS-KEX-001" for h in d["hallazgos"]):
         assert r["acepta_solo_clasicos"] is True        # el servidor de prueba también acepta X25519 solo

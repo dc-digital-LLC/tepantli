@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 from ..modelo import Hallazgo
+from ..seguro import abrir_sin_enlaces
 from . import escaner as E
 from . import openpgp
 
@@ -434,7 +435,7 @@ def _a_disco(estado: _Estado, carpeta: str) -> list[str]:
         destino = os.path.join(carpeta, *ruta.split("/"))
         try:
             os.makedirs(os.path.dirname(destino), mode=0o700, exist_ok=True)
-            fd = os.open(destino, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
+            fd = abrir_sin_enlaces(destino, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         except OSError:
             choques.append(ruta)
             continue

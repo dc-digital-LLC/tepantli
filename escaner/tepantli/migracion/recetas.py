@@ -38,6 +38,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..seguro import abrir_sin_enlaces
 from . import toml_min
 
 LICENCIAS = ("MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC0-1.0")
@@ -431,7 +432,7 @@ def _carpeta_usuario(raiz: Path, carga: Carga) -> None:
             continue
         try:
             p.resolve().relative_to(raiz_real)
-            fd = os.open(p, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+            fd = abrir_sin_enlaces(p, os.O_RDONLY)   # R45: también donde no hay O_NOFOLLOW
             with os.fdopen(fd, "rb") as f:
                 contenido = f.read(MAX_RECETA_BYTES + 1)
         except (ValueError, OSError):

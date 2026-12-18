@@ -188,10 +188,15 @@ def test_action_expone_fallar_con_e_insignia_sin_inyeccion():
 
 
 def test_action_valida_la_letra_solo_a_e():
+    # R45: en Windows `bash` del PATH es el de WSL (sin distribución solo imprime un aviso); se usa el de Git for Windows.
+    from _bash import bash_real
+    bash = bash_real()
+    if bash is None:
+        pytest.skip("hace falta un bash que funcione (en Windows, el de Git for Windows; el de WSL sin distribución no sirve)")
     _, paso = _paso_escaneo()
     script = paso["run"].split("args=(codigo")[0]
     for valor, esperado in (("D", 0), ("d", 0), ("", 0), ("F", 2), ("A; touch pwn", 2), ("$(id)", 2), ("AB", 2)):
-        r = subprocess.run(["bash", "-c", script + "\necho OK:$letra"], capture_output=True, text=True,
+        r = subprocess.run([bash, "-c", script + "\necho OK:$letra"], capture_output=True, text=True, encoding="utf-8",
                            env={"PATH": os.environ["PATH"], "PQC_FALLAR_CON": valor})
         assert r.returncode == esperado, (valor, r.stdout, r.stderr)
         if esperado == 0:

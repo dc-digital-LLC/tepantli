@@ -239,7 +239,7 @@ def cargar_avance(ruta: str, versiones: bool) -> dict[tuple, list[Hallazgo]]:
         d = cargar_json_tope(ruta)
         if d.get("version") != 1 or d.get("versiones") != versiones:
             return {}
-        return {(x["tipo"], x["host"], x["puerto"]): [Hallazgo(**h) for h in x["hallazgos"]] for x in d["hechos"]}
+        return {(x["tipo"], x["host"], x["puerto"]): [Hallazgo.desde_dict(h) for h in x["hallazgos"]] for x in d["hechos"]}
     except (OSError, ValueError, KeyError, TypeError):
         return {}
 
